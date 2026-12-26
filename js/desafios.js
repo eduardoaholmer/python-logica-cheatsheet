@@ -71,7 +71,7 @@ function criarDesafio(ex, aoResolver) {
     corpo.append(editor.raiz, el('div', { classe: 'acoes' }, conferir, dica, solucao, recomecar), resultado, extra);
   }
 
-  // São 16 editores: cada um só é montado quando o desafio abre
+  // São muitos editores: cada um só é montado quando o desafio abre
   cartao.addEventListener('toggle', () => {
     if (cartao.open && !corpo.hasChildNodes()) montar();
   });
@@ -92,11 +92,16 @@ function atualizarPainel(exercicios) {
   else link.removeAttribute('href');
   document.getElementById('progresso').hidden = false;
 
-  for (const ex of feitos) {
-    const item = document.querySelector(`nav a[href="#${ex.secao}"]`);
-    if (!item || item.classList.contains('feito')) continue;
-    item.classList.add('feito');
-    item.append(el('span', { classe: 'sr-only', texto: ' (desafio resolvido)' }));
+  // No menu: "1/3" enquanto falta desafio na seção, "✓" quando ela fecha
+  for (const secao of new Set(feitos.map(ex => ex.secao))) {
+    const item = document.querySelector(`nav a[href="#${secao}"]`);
+    if (!item) continue;
+    const total = exercicios.filter(ex => ex.secao === secao).length;
+    const resolvidos = feitos.filter(ex => ex.secao === secao).length;
+    item.classList.toggle('feito', resolvidos === total);
+    item.dataset.feitos = resolvidos === total ? '✓' : `${resolvidos}/${total}`;
+    item.querySelector('.sr-only')?.remove();
+    item.append(el('span', { classe: 'sr-only', texto: ` (${resolvidos} de ${total} desafios resolvidos)` }));
   }
 }
 

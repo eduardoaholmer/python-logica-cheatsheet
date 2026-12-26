@@ -48,6 +48,22 @@
     ]
   },
   {
+    "id": "soma-dos-pares",
+    "titulo": "Soma dos pares",
+    "secao": "loops",
+    "nivel": "fácil",
+    "enunciado": "`soma_dos_pares` soma todos os números pares de 1 até `n`, com o próprio `n` incluído. Para 6, a conta é 2 + 4 + 6.",
+    "dica": "O fim do `range` fica de fora, então ele precisa ir até `n + 1`. Par é quem tem `% 2 == 0`.",
+    "inicial": "def soma_dos_pares(n):\n    total = 0\n    ...\n    return total",
+    "solucao": "def soma_dos_pares(n):\n    total = 0\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            total += i\n    return total",
+    "testes": [
+      "soma_dos_pares(6) == 12",
+      "soma_dos_pares(7) == 12",
+      "soma_dos_pares(100) == 2550",
+      "soma_dos_pares(1) == 0"
+    ]
+  },
+  {
     "id": "fizzbuzz",
     "titulo": "FizzBuzz",
     "secao": "loops",
@@ -61,6 +77,23 @@
       "fizzbuzz(15)[-1] == \"FizzBuzz\"",
       "len(fizzbuzz(30)) == 30",
       "fizzbuzz(0) == []"
+    ]
+  },
+  {
+    "id": "numeros-primos",
+    "titulo": "Números primos",
+    "secao": "loops",
+    "nivel": "difícil",
+    "enunciado": "`primos` devolve a lista dos números primos de 2 até `n`, com o próprio `n` incluído. Primo só divide por 1 e por ele mesmo.",
+    "dica": "Use um loop dentro do outro: o de fora escolhe o número, o de dentro procura um divisor de 2 até ele. Achou um, `break`: aquele não é primo.",
+    "inicial": "def primos(n):\n    encontrados = []\n    ...\n    return encontrados",
+    "solucao": "def primos(n):\n    encontrados = []\n    for numero in range(2, n + 1):\n        eh_primo = True\n        for divisor in range(2, numero):\n            if numero % divisor == 0:\n                eh_primo = False\n                break\n        if eh_primo:\n            encontrados.append(numero)\n    return encontrados",
+    "testes": [
+      "primos(10) == [2, 3, 5, 7]",
+      "primos(11) == [2, 3, 5, 7, 11]",
+      "primos(2) == [2]",
+      "primos(1) == []",
+      "len(primos(100)) == 25"
     ]
   },
   {

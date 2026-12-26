@@ -9,6 +9,7 @@ from playwright.sync_api import expect
 
 pytestmark = pytest.mark.navegador
 CARREGAR_PYTHON = 60_000
+TOTAL = len(json.loads((RAIZ / "exercicios.json").read_text()))
 
 
 def escrever(area, codigo):
@@ -76,7 +77,7 @@ def test_resolver_desafio_guarda_o_progresso(pagina):
     expect(desafio.locator(".saida")).to_contain_text("Resolvido!")
 
     pagina.reload()
-    expect(pagina.locator("#progresso-contagem")).to_have_text("1 de 16 desafios resolvidos.")
+    expect(pagina.locator("#progresso-contagem")).to_have_text(f"1 de {TOTAL} desafios resolvidos.")
     expect(desafio).to_have_class(re.compile("resolvido"))
     expect(pagina.locator('nav a[href="#variaveis"]')).to_have_class(re.compile("feito"))
 
@@ -106,8 +107,12 @@ def test_funciona_offline_depois_do_primeiro_uso(pagina):
 @pytest.mark.parametrize("largura", [360, 768, 1280])
 def test_nada_vaza_para_o_lado(pagina, largura):
     pagina.set_viewport_size({"width": largura, "height": 800})
-    pagina.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")
-    expect(pagina.locator(".desafio textarea")).to_have_count(16)
+    pagina.evaluate("""() => {
+        document.querySelectorAll('details').forEach(d => { d.open = true; });
+        document.querySelectorAll('.aula-abrir').forEach(b => b.click());
+    }""")
+    expect(pagina.locator(".aula-decorar")).to_have_count(pagina.locator(".aula-abrir").count())
+    expect(pagina.locator(".desafio textarea")).to_have_count(TOTAL)
     assert pagina.evaluate("document.documentElement.scrollWidth") <= largura
 
 
@@ -148,3 +153,35 @@ def test_errar_uma_pergunta_explica_e_leva_ao_trecho_da_aula(pagina):
 
     cartao.get_by_role("button", name="Próxima pergunta").click()
     expect(cartao).to_contain_text("Pergunta 2 de 4")
+
+
+def test_menu_mostra_quantos_desafios_da_secao_faltam(pagina):
+    exercicios = json.loads((RAIZ / "exercicios.json").read_text())
+    dos_loops = [ex["id"] for ex in exercicios if ex["secao"] == "loops"]
+    item = pagina.locator('nav a[href="#loops"]')
+    for quantos, marca in ((1, "1/3"), (3, "✓")):
+        progresso = {i: {"resolvido": True} for i in dos_loops[:quantos]}
+        pagina.evaluate("p => localStorage.setItem('cola:desafios', p)", json.dumps(progresso))
+        pagina.reload()
+        expect(item).to_have_attribute("data-feitos", marca)
+
+
+def test_mexer_na_formula_muda_o_codigo_e_o_resultado(pagina):
+    formula = pagina.locator("#loops .formula")
+    formula.get_by_role("button", name="Rodar").click()
+    expect(formula).to_contain_text("→ [1, 3, 5, 7, 9]", timeout=CARREGAR_PYTHON)
+
+    formula.get_by_label("passo").fill("3")
+    expect(formula.locator("pre")).to_have_text("list(range(1, 10, 3))")
+    expect(formula).to_contain_text("→ [1, 4, 7]")
+    expect(formula.locator(".regua .dentro")).to_have_text(["1", "4", "7"])
+
+    formula.get_by_label("passo").press("ArrowUp")
+    expect(formula).to_contain_text("→ [1, 5, 9]")
+
+    formula.get_by_role("button", name="Contra a mão").click()
+    expect(formula).to_contain_text("Lista vazia")
+    formula.get_by_role("button", name="Passo zero").click()
+    expect(formula).to_contain_text("ValueError")
+    formula.get_by_label("fim").fill("999")
+    expect(formula).to_contain_text("de -10 a 20")
