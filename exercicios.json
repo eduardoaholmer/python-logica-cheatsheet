@@ -15,6 +15,52 @@
     ]
   },
   {
+    "id": "fahrenheit",
+    "titulo": "Celsius para Fahrenheit",
+    "secao": "variaveis",
+    "nivel": "médio",
+    "enunciado": "`fahrenheit` recebe a temperatura em Celsius como texto, tipo `\"36.6\"`, e devolve em Fahrenheit com uma casa decimal. A conta é C × 9 / 5 + 32.",
+    "dica": "O texto tem ponto, então converta com `float()`. `round(valor, 1)` deixa uma casa.",
+    "inicial": "def fahrenheit(texto):\n    ...",
+    "solucao": "def fahrenheit(texto):\n    celsius = float(texto)\n    return round(celsius * 9 / 5 + 32, 1)",
+    "testes": [
+      "fahrenheit(\"0\") == 32.0",
+      "fahrenheit(\"100\") == 212.0",
+      "fahrenheit(\"36.6\") == 97.9",
+      "fahrenheit(\"-40\") == -40.0"
+    ]
+  },
+  {
+    "id": "duracao-do-filme",
+    "titulo": "Duração do filme",
+    "secao": "variaveis",
+    "nivel": "difícil",
+    "enunciado": "`duracao` recebe os minutos como texto, tipo `\"135\"`, e devolve `\"2h15min\"`.",
+    "dica": "Converta para `int`. `// 60` dá as horas inteiras e `% 60` dá os minutos que sobram. Para juntar com texto, volte para `str()` ou use uma f-string.",
+    "inicial": "def duracao(minutos):\n    ...",
+    "solucao": "def duracao(minutos):\n    total = int(minutos)\n    horas = total // 60\n    resto = total % 60\n    return f\"{horas}h{resto}min\"",
+    "testes": [
+      "duracao(\"135\") == \"2h15min\"",
+      "duracao(\"45\") == \"0h45min\"",
+      "duracao(\"120\") == \"2h0min\""
+    ]
+  },
+  {
+    "id": "balas-que-sobram",
+    "titulo": "Balas que sobram",
+    "secao": "operadores",
+    "nivel": "fácil",
+    "enunciado": "`sobra` recebe o total de balas e o número de crianças. Cada criança ganha a mesma quantidade inteira. Devolva quantas balas sobram.",
+    "dica": "O que sobra de uma divisão inteira é o resto: `%`.",
+    "inicial": "def sobra(balas, criancas):\n    ...",
+    "solucao": "def sobra(balas, criancas):\n    return balas % criancas",
+    "testes": [
+      "sobra(17, 5) == 2",
+      "sobra(20, 5) == 0",
+      "sobra(3, 5) == 3"
+    ]
+  },
+  {
     "id": "ano-bissexto",
     "titulo": "Ano bissexto",
     "secao": "operadores",
@@ -28,6 +74,22 @@
       "bissexto(2023) == False",
       "bissexto(1900) == False",
       "bissexto(2000) == True"
+    ]
+  },
+  {
+    "id": "cedulas-do-troco",
+    "titulo": "Cédulas do troco",
+    "secao": "operadores",
+    "nivel": "difícil",
+    "enunciado": "`troco` recebe um valor inteiro em reais e devolve uma lista com quantas notas de 50, de 10 e moedas de 1 entregar, usando o menor número possível. Para 87: `[1, 3, 7]`.",
+    "dica": "`valor // 50` dá as notas de 50 e `valor % 50` dá o que ainda falta entregar. Repita com o 10.",
+    "inicial": "def troco(valor):\n    ...",
+    "solucao": "def troco(valor):\n    notas_50 = valor // 50\n    falta = valor % 50\n    notas_10 = falta // 10\n    moedas = falta % 10\n    return [notas_50, notas_10, moedas]",
+    "testes": [
+      "troco(87) == [1, 3, 7]",
+      "troco(100) == [2, 0, 0]",
+      "troco(9) == [0, 0, 9]",
+      "troco(0) == [0, 0, 0]"
     ]
   },
   {
@@ -45,6 +107,42 @@
       "situacao(6.9) == \"recuperação\"",
       "situacao(5) == \"recuperação\"",
       "situacao(2) == \"reprovado\""
+    ]
+  },
+  {
+    "id": "preco-do-ingresso",
+    "titulo": "Preço do ingresso",
+    "secao": "condicionais",
+    "nivel": "médio",
+    "enunciado": "`ingresso` recebe a idade e se a pessoa é estudante. Até 5 anos não paga: `0`. Estudante ou quem tem 60 anos ou mais paga `20`. O resto paga `40`.",
+    "dica": "Comece por quem não paga. A segunda pergunta junta duas condições com `or`.",
+    "inicial": "def ingresso(idade, estudante):\n    ...",
+    "solucao": "def ingresso(idade, estudante):\n    if idade <= 5:\n        return 0\n    elif estudante or idade >= 60:\n        return 20\n    return 40",
+    "testes": [
+      "ingresso(30, False) == 40",
+      "ingresso(20, True) == 20",
+      "ingresso(60, False) == 20",
+      "ingresso(5, True) == 0",
+      "ingresso(6, False) == 40"
+    ]
+  },
+  {
+    "id": "tipo-de-triangulo",
+    "titulo": "Tipo de triângulo",
+    "secao": "condicionais",
+    "nivel": "difícil",
+    "enunciado": "`triangulo` recebe três lados. Devolva `\"inválido\"` se algum lado for maior ou igual à soma dos outros dois. Senão, `\"equilátero\"` (três iguais), `\"isósceles\"` (só dois iguais) ou `\"escaleno\"`.",
+    "dica": "Teste o inválido primeiro, com `or`. Depois `a == b == c` pega os três iguais, e só então procure dois iguais.",
+    "inicial": "def triangulo(a, b, c):\n    ...",
+    "solucao": "def triangulo(a, b, c):\n    if a >= b + c or b >= a + c or c >= a + b:\n        return \"inválido\"\n    elif a == b == c:\n        return \"equilátero\"\n    elif a == b or b == c or a == c:\n        return \"isósceles\"\n    return \"escaleno\"",
+    "testes": [
+      "triangulo(3, 3, 3) == \"equilátero\"",
+      "triangulo(5, 5, 3) == \"isósceles\"",
+      "triangulo(3, 5, 5) == \"isósceles\"",
+      "triangulo(5, 3, 5) == \"isósceles\"",
+      "triangulo(3, 4, 5) == \"escaleno\"",
+      "triangulo(1, 2, 3) == \"inválido\"",
+      "triangulo(1, 1, 5) == \"inválido\""
     ]
   },
   {
@@ -110,6 +208,36 @@
       "media(10) == 10.0",
       "media(1, 2, 3, 4) == 2.5",
       "media() == 0"
+    ]
+  },
+  {
+    "id": "aplicar-varias-vezes",
+    "titulo": "Aplicar várias vezes",
+    "secao": "funcoes",
+    "nivel": "médio",
+    "enunciado": "`aplicar` recebe uma função, um valor e um número de vezes. Ela chama a função repetidamente, passando sempre o último resultado, e devolve o valor final.",
+    "dica": "Função também é um valor: dentro de `aplicar`, basta escrever `funcao(valor)`. Guarde o resultado de volta em `valor` a cada volta do loop.",
+    "inicial": "def aplicar(funcao, valor, vezes):\n    ...",
+    "solucao": "def aplicar(funcao, valor, vezes):\n    for _ in range(vezes):\n        valor = funcao(valor)\n    return valor",
+    "testes": [
+      "aplicar(lambda x: x * 2, 1, 3) == 8",
+      "aplicar(lambda x: x + 5, 10, 2) == 20",
+      "aplicar(lambda x: x + 1, 7, 0) == 7"
+    ]
+  },
+  {
+    "id": "fabrica-de-funcoes",
+    "titulo": "Fábrica de funções",
+    "secao": "funcoes",
+    "nivel": "difícil",
+    "enunciado": "`multiplicador` recebe um número e devolve uma função. Essa função recebe outro número e devolve os dois multiplicados. Assim, `triplo = multiplicador(3)` e `triplo(5)` dá 15.",
+    "dica": "Defina uma função dentro da outra e devolva o nome dela, sem parênteses. A de dentro enxerga o parâmetro da de fora.",
+    "inicial": "def multiplicador(n):\n    ...",
+    "solucao": "def multiplicador(n):\n    def multiplicar(x):\n        return x * n\n    return multiplicar",
+    "testes": [
+      "multiplicador(3)(5) == 15",
+      "multiplicador(2)(10) == 20",
+      "[f(10) for f in [multiplicador(2), multiplicador(3)]] == [20, 30]"
     ]
   },
   {

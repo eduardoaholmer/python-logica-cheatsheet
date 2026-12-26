@@ -1,0 +1,74 @@
+<div class="aula-parte" id="aula-variaveis-pense">
+  <h3>Pense assim</h3>
+  <p>No celular você toca em "Mãe", não decora o número. Se ela trocar de número, você corrige o contato uma vez e continua tocando em "Mãe".</p>
+  <p>Variável é isso: um nome que leva a um valor. O valor muda, o nome fica.</p>
+</div>
+
+<div class="aula-parte" id="aula-variaveis-definicao">
+  <h3>Definição</h3>
+  <p>Uma variável é um <strong>nome ligado a um valor</strong>. Quem liga os dois é o <code>=</code>, que não é o "igual" da matemática. Ele tem duas etapas: primeiro calcula o lado direito, depois guarda no nome da esquerda.</p>
+</div>
+
+<div class="aula-parte" id="aula-variaveis-atribuicao">
+  <h3>O lado direito vem primeiro</h3>
+  <p>Por isso <code>pontos = pontos + 5</code>, que seria absurdo numa equação, faz sentido aqui:</p>
+  <pre><code class="language-python">pontos = 10
+pontos = pontos + 5  # calcula 10 + 5, depois guarda
+print(pontos)  # → 15</code></pre>
+  <p>E quem recebeu o valor antes não acompanha a mudança:</p>
+  <pre><code class="language-python">preco = 50
+antigo = preco  # antigo recebe 50
+preco = 80      # só preco muda
+print(antigo)  # → 50</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-variaveis-tipo">
+  <h3>O tipo decide o que a conta faz</h3>
+  <p>O mesmo <code>+</code> soma números e cola textos. Quem escolhe é o tipo do valor, não a aparência dele:</p>
+  <pre><code class="language-python">2 + 3      # → 5
+"2" + "3"  # → "23"
+type("2").__name__  # → "str"</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-variaveis-nomes">
+  <h3>Sem e com nomes</h3>
+  <p>A conta abaixo está certa, mas ninguém sabe do que ela trata:</p>
+  <pre><code class="language-python"># sem nomes
+print(1200 * 0.9 + 35)  # → 1115.0</code></pre>
+  <p>Com nomes, o código se explica, e mudar o frete é mexer em um lugar só:</p>
+  <pre><code class="language-python"># com nomes
+preco = 1200
+desconto = 0.9
+frete = 35
+print(preco * desconto + frete)  # → 1115.0</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-variaveis-escolher">
+  <h3>Número ou texto?</h3>
+  <table>
+    <tr><th>Dado</th><th>Tipo</th><th>Por quê</th></tr>
+    <tr><td>idade, quantidade</td><td><code>int</code></td><td>conta inteira, sem vírgula</td></tr>
+    <tr><td>altura, temperatura</td><td><code>float</code></td><td>tem casa decimal</td></tr>
+    <tr><td>CEP, telefone, CPF</td><td><code>str</code></td><td>ninguém soma CEP, e o zero da frente sumiria</td></tr>
+    <tr><td>está ativo?</td><td><code>bool</code></td><td>só existem duas respostas</td></tr>
+  </table>
+  <p>A pergunta que resolve: <strong>vou fazer conta com isso?</strong> Se não, é texto.</p>
+</div>
+
+<div class="aula-parte" id="aula-variaveis-cuidado">
+  <h3>Cuidado: parece número, mas é texto</h3>
+  <p>Tudo que vem de <code>input()</code> chega como texto, mesmo que a pessoa digite 22. Somar 1 direto lança <code>TypeError</code>. Converta antes:</p>
+  <pre><code class="language-python">idade = "22"  # é assim que chega do input()
+int(idade) + 1  # → 23</code></pre>
+  <p>O <code>int()</code> só aceita texto de número inteiro. <code>int("3.90")</code> lança <code>ValueError</code>; para esse caso, use <code>float("3.90")</code>.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-variaveis-decorar">
+  <h3>Para decorar</h3>
+  <p><code>=</code> guarda, <code>==</code> pergunta. Veio do <code>input()</code>? É texto.</p>
+</div>
+
+<div class="aula-parte" id="aula-variaveis-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/introduction.html#using-python-as-a-calculator" target="_blank" rel="noopener noreferrer">Tutorial oficial: números, textos e variáveis</a></p>
+</div>

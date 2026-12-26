@@ -1,0 +1,72 @@
+<div class="aula-parte" id="aula-operadores-pense">
+  <h3>Pense assim</h3>
+  <p>Alguns operadores respondem <strong>quanto?</strong>: 7 dividido por 2 dá quanto? Outros respondem <strong>sim ou não?</strong>: 7 é maior que 2?</p>
+  <p>Os booleanos juntam respostas de sim ou não numa só. "Tem ingresso <strong>e</strong> tem mais de 18?" é uma pergunta única, com uma resposta única.</p>
+</div>
+
+<div class="aula-parte" id="aula-operadores-definicao">
+  <h3>Definição</h3>
+  <p>Um operador pega valores e devolve um valor novo. Ele não muda os originais: depois de <code>a + b</code>, <code>a</code> e <code>b</code> continuam iguais. Para ficar com o resultado, guarde numa variável.</p>
+</div>
+
+<div class="aula-parte" id="aula-operadores-resto">
+  <h3>Divisão inteira e resto</h3>
+  <p>17 balas para 5 crianças: cada uma recebe 3, e sobram 2. O <code>//</code> responde a primeira parte e o <code>%</code>, a segunda:</p>
+  <pre><code class="language-python">17 // 5  # → 3
+17 % 5   # → 2
+17 / 5   # → 3.4</code></pre>
+  <p>O resto serve para muito mais que divisão. Resto 0 quer dizer "divide certinho", e é assim que se descobre se um número é par:</p>
+  <pre><code class="language-python">8 % 2 == 0  # → True
+7 % 2 == 0  # → False</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-operadores-ordem">
+  <h3>Quem é calculado primeiro</h3>
+  <p>A ordem é a da matemática: potência, depois <code>* / // %</code>, depois <code>+ -</code>. Em seguida vêm as comparações, e por último <code>not</code>, <code>and</code> e <code>or</code>, nessa ordem.</p>
+  <pre><code class="language-python">2 + 3 * 4    # → 14
+(2 + 3) * 4  # → 20
+True or False and False    # → True
+(True or False) and False  # → False</code></pre>
+  <p>Ficou na dúvida? Use parênteses. Eles não custam nada, e quem lê agradece.</p>
+</div>
+
+<div class="aula-parte" id="aula-operadores-intervalo">
+  <h3>Sem e com comparação encadeada</h3>
+  <p>Para saber se um valor está entre dois limites, muita gente repete a variável:</p>
+  <pre><code class="language-python">idade = 30
+idade &gt;= 18 and idade &lt;= 65  # → True</code></pre>
+  <p>O Python aceita a forma da matemática:</p>
+  <pre><code class="language-python">idade = 30
+18 &lt;= idade &lt;= 65  # → True</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-operadores-comparacao">
+  <h3>and ou or?</h3>
+  <table>
+    <tr><th></th><th><code>and</code></th><th><code>or</code></th></tr>
+    <tr><td>Dá <code>True</code> quando</td><td>todas são verdadeiras</td><td>pelo menos uma é</td></tr>
+    <tr><td>Para de olhar</td><td>no primeiro falso</td><td>no primeiro verdadeiro</td></tr>
+    <tr><td>Exemplo</td><td>tem login <strong>e</strong> senha certa</td><td>paga em dinheiro <strong>ou</strong> cartão</td></tr>
+  </table>
+  <p>"Parar de olhar" é útil: em <code>b != 0 and a / b &gt; 2</code>, se <code>b</code> for zero a divisão nem acontece.</p>
+</div>
+
+<div class="aula-parte" id="aula-operadores-cuidado">
+  <h3>Cuidado: a comparação precisa se repetir</h3>
+  <p>Em português dá para dizer "se o dia for sábado ou domingo". Em Python, cada lado do <code>or</code> é uma pergunta completa. Um texto sozinho conta como verdadeiro:</p>
+  <pre><code class="language-python">dia = "terça"
+bool(dia == "sábado" or "domingo")         # → True  — errado: "domingo" sozinho vale True
+dia == "sábado" or dia == "domingo"        # → False
+dia in ["sábado", "domingo"]               # → False  — mais curto</code></pre>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-operadores-decorar">
+  <h3>Para decorar</h3>
+  <p><code>//</code> é quantas vezes cabe, <code>%</code> é o que sobra. <code>and</code> exige todos, <code>or</code> aceita um.</p>
+</div>
+
+<div class="aula-parte" id="aula-operadores-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/introduction.html#numbers" target="_blank" rel="noopener noreferrer">Tutorial oficial: números e operadores</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/library/stdtypes.html#boolean-operations-and-or-not" target="_blank" rel="noopener noreferrer">Referência: and, or e not</a></p>
+</div>

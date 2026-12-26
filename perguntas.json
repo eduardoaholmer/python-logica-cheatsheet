@@ -1,5 +1,207 @@
 [
   {
+    "id": "condicionais-dois-ifs",
+    "secao": "condicionais",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-condicionais-separados",
+    "codigo": "pontos = 85\n\nif pontos > 50:\n    print(\"bronze\")\nif pontos > 80:\n    print(\"prata\")\nelse:\n    print(\"nada\")",
+    "certa": {
+      "texto": "bronze\nprata",
+      "porque": "São duas decisões. O primeiro `if` mostra bronze; o segundo é outra pergunta, também verdadeira, e mostra prata."
+    },
+    "erradas": [
+      {
+        "texto": "bronze",
+        "porque": "Isso aconteceria se o segundo `if` fosse um `elif`. Como é um `if` novo, ele também é testado."
+      },
+      {
+        "texto": "prata",
+        "porque": "O Python não procura a melhor opção. O primeiro `if` é verdadeiro, então o bloco dele roda."
+      },
+      {
+        "texto": "bronze\nprata\nnada",
+        "porque": "O `else` pertence ao segundo `if`, que deu verdadeiro. Por isso ele não roda."
+      }
+    ]
+  },
+  {
+    "id": "condicionais-ternario",
+    "secao": "condicionais",
+    "tipo": "complete",
+    "enunciado": "O que falta para mostrar a faixa certa de quem tem 15 anos?",
+    "aula": "aula-condicionais-comparacao",
+    "codigo": "idade = 15\nfaixa = ____\nprint(faixa)",
+    "certa": {
+      "texto": "\"adulto\" if idade >= 18 else \"menor\"",
+      "porque": "No ternário, o valor do caso verdadeiro vem antes do `if`, e o `else` é obrigatório."
+    },
+    "erradas": [
+      {
+        "texto": "\"menor\" if idade >= 18 else \"adulto\"",
+        "porque": "Os valores estão trocados: o primeiro é o do caso verdadeiro."
+      },
+      {
+        "texto": "if idade >= 18: \"adulto\" else: \"menor\"",
+        "porque": "Essa é a forma do bloco. Depois de um `=` o Python espera um valor e dá erro de sintaxe."
+      },
+      {
+        "texto": "\"adulto\" if idade >= 18",
+        "porque": "Falta o `else`. Sem ele, `faixa` ficaria sem valor no caso falso, e o Python não aceita."
+      }
+    ],
+    "mostra": "menor"
+  },
+  {
+    "id": "condicionais-ordem-errada",
+    "secao": "condicionais",
+    "tipo": "erro",
+    "enunciado": "Compras acima de 200 deveriam ter frete 0, mas esta de 250 paga 10. Como corrigir?",
+    "aula": "aula-condicionais-cuidado",
+    "codigo": "total = 250\n\nif total > 50:\n    frete = 10\nelif total > 200:\n    frete = 0\nelse:\n    frete = 20\n\nprint(frete)",
+    "certa": {
+      "texto": "Testar `total > 200` antes de `total > 50`",
+      "porque": "250 também é maior que 50, então o primeiro bloco vence e o `elif` nem é lido. A condição mais exigente vem primeiro."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar `>` por `>=`",
+        "porque": "Só mudaria os valores exatos, 50 e 200. O 250 continuaria parando na primeira pergunta."
+      },
+      {
+        "texto": "Trocar o `elif` por `else`",
+        "porque": "O `else` não aceita condição. Daria erro de sintaxe."
+      },
+      {
+        "texto": "Tirar o `else`",
+        "porque": "O 250 nem chega no `else`, então nada mudaria para ele."
+      }
+    ]
+  },
+  {
+    "id": "condicionais-menu-de-opcoes",
+    "secao": "condicionais",
+    "tipo": "quando",
+    "enunciado": "Um menu compara o mesmo texto digitado com oito opções fixas. O que deixa o código mais claro?",
+    "aula": "aula-condicionais-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`match / case`",
+      "porque": "É um valor só contra várias opções fixas. O texto aparece uma vez, no `match`, e cada `case` mostra só a opção."
+    },
+    "erradas": [
+      {
+        "texto": "Ternário",
+        "porque": "Serve para escolher entre dois valores. Com oito, viraria uma linha ilegível."
+      },
+      {
+        "texto": "Oito `if` separados",
+        "porque": "O Python testaria todos, mesmo depois de achar a opção certa, e a variável se repetiria oito vezes."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-sem-return",
+    "secao": "funcoes",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-funcoes-retorno",
+    "codigo": "def cumprimentar():\n    print(\"oi\")\n\nresposta = cumprimentar()\nprint(resposta)",
+    "certa": {
+      "texto": "oi\nNone",
+      "porque": "Chamar a função imprime `oi`. Como ela não tem `return`, devolve `None`, e é isso que `resposta` guarda."
+    },
+    "erradas": [
+      {
+        "texto": "oi",
+        "porque": "O segundo `print` também roda e mostra o que a função devolveu."
+      },
+      {
+        "texto": "oi\noi",
+        "porque": "O texto foi impresso, não devolvido. Ele não está dentro de `resposta`."
+      },
+      {
+        "texto": "None",
+        "porque": "A função roda na hora da chamada, mesmo dentro de um `=`. O `oi` aparece antes."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-devolver-valor",
+    "secao": "funcoes",
+    "tipo": "complete",
+    "enunciado": "Qual linha faz a função servir para a conta do final?",
+    "aula": "aula-funcoes-retorno",
+    "codigo": "def preco_final(valor, desconto=0):\n    ____\n\nprint(preco_final(100, 20) + 5)",
+    "certa": {
+      "texto": "return valor - desconto",
+      "porque": "O `return` entrega o 80 para quem chamou, e aí dá para somar o frete."
+    },
+    "erradas": [
+      {
+        "texto": "print(valor - desconto)",
+        "porque": "O 80 aparece na tela, mas a função devolve `None`. Somar 5 a `None` lança `TypeError`."
+      },
+      {
+        "texto": "valor - desconto",
+        "porque": "A conta é feita e jogada fora. Sem `return`, a função devolve `None`."
+      },
+      {
+        "texto": "total = valor - desconto",
+        "porque": "`total` existe só dentro da função e some quando ela acaba."
+      }
+    ],
+    "mostra": "85"
+  },
+  {
+    "id": "funcoes-return-no-loop",
+    "secao": "funcoes",
+    "tipo": "erro",
+    "enunciado": "A lista tem um 7, mas o código mostra `True`. Como corrigir?",
+    "aula": "aula-funcoes-cuidado",
+    "codigo": "def todos_pares(nums):\n    for n in nums:\n        if n % 2 != 0:\n            return False\n        return True\n\nprint(todos_pares([2, 4, 7]))",
+    "certa": {
+      "texto": "Tirar o `return True` de dentro do `for`",
+      "porque": "Ele encerra a função logo no primeiro número, sem olhar os outros. Com o recuo do `for`, só roda depois de conferir todos."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar `!=` por `==`",
+        "porque": "Isso inverte a pergunta: a função passaria a recusar os pares."
+      },
+      {
+        "texto": "Trocar `return False` por `break`",
+        "porque": "A função continuaria acabando no primeiro número, por causa do `return True`."
+      },
+      {
+        "texto": "Trocar `return True` por `print(True)`",
+        "porque": "Mostraria `True` a cada par e, sem um `return`, a função não entregaria a resposta."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-quantos-argumentos",
+    "secao": "funcoes",
+    "tipo": "quando",
+    "enunciado": "A função `somar` deve aceitar `somar(1, 2)` e também `somar(1, 2, 3, 4)`. Como escrever o parâmetro?",
+    "aula": "aula-funcoes-parametros",
+    "codigo": "",
+    "certa": {
+      "texto": "`*nums`",
+      "porque": "O `*` junta todos os valores soltos numa tupla, sejam quantos forem."
+    },
+    "erradas": [
+      {
+        "texto": "`nums=0`",
+        "porque": "Isso é um valor padrão para um único argumento. O segundo número já daria erro."
+      },
+      {
+        "texto": "`**nums`",
+        "porque": "Dois asteriscos juntam argumentos com nome, como `somar(a=1, b=2)`. Valores soltos dão erro."
+      }
+    ]
+  },
+  {
     "id": "loops-break-continue",
     "secao": "loops",
     "tipo": "aparece",
@@ -98,6 +300,209 @@
       {
         "texto": "`if`",
         "porque": "O `if` confere uma vez só. Quem erra não ganha outra chance."
+      }
+    ]
+  },
+  {
+    "id": "operadores-divisao-e-resto",
+    "secao": "operadores",
+    "tipo": "aparece",
+    "enunciado": "São 20 fotos em páginas de 6. O que aparece ao rodar?",
+    "aula": "aula-operadores-resto",
+    "codigo": "print(20 // 6, 20 % 6)",
+    "certa": {
+      "texto": "3 2",
+      "porque": "O 6 cabe 3 vezes inteiras no 20, que dá 18. Sobram 2."
+    },
+    "erradas": [
+      {
+        "texto": "2 3",
+        "porque": "A ordem está trocada: o `//` vem primeiro e diz quantas vezes cabe."
+      },
+      {
+        "texto": "3.33 2",
+        "porque": "Quem devolve casa decimal é o `/`. O `//` descarta essa parte."
+      },
+      {
+        "texto": "4 2",
+        "porque": "O `//` não arredonda para cima. A quarta página não ficaria cheia."
+      }
+    ]
+  },
+  {
+    "id": "operadores-numero-par",
+    "secao": "operadores",
+    "tipo": "complete",
+    "enunciado": "Qual condição faz o código mostrar só os números pares?",
+    "aula": "aula-operadores-resto",
+    "codigo": "for n in [7, 8, 10]:\n    if ____:\n        print(n)",
+    "certa": {
+      "texto": "n % 2 == 0",
+      "porque": "Par é quem divide por 2 sem sobrar nada, ou seja, com resto 0."
+    },
+    "erradas": [
+      {
+        "texto": "n % 2",
+        "porque": "O resto do 7 é 1, que conta como verdadeiro. Mostraria justamente os ímpares."
+      },
+      {
+        "texto": "n / 2",
+        "porque": "A metade do 7 é 3.5, que também conta como verdadeiro. Mostraria todos."
+      },
+      {
+        "texto": "n // 2 == 0",
+        "porque": "Isso pergunta se o 2 cabe zero vezes no número. Só valeria para 0 e 1."
+      }
+    ],
+    "mostra": "8\n10"
+  },
+  {
+    "id": "operadores-or-incompleto",
+    "secao": "operadores",
+    "tipo": "erro",
+    "enunciado": "É terça, mas o código mostra `fim de semana`. Por quê?",
+    "aula": "aula-operadores-cuidado",
+    "codigo": "dia = \"terça\"\nif dia == \"sábado\" or \"domingo\":\n    print(\"fim de semana\")",
+    "certa": {
+      "texto": "`\"domingo\"` sozinho conta como verdadeiro",
+      "porque": "O `or` recebe duas perguntas separadas, e a segunda é só um texto não vazio. O certo é `dia == \"sábado\" or dia == \"domingo\"`."
+    },
+    "erradas": [
+      {
+        "texto": "O `or` deveria ser `and`",
+        "porque": "Nenhum dia é sábado e domingo ao mesmo tempo. Trocar o operador não conserta a pergunta."
+      },
+      {
+        "texto": "O `==` deveria ser `=`",
+        "porque": "O `=` guarda um valor, não compara. Dentro do `if`, daria erro de sintaxe."
+      },
+      {
+        "texto": "Falta um `else`",
+        "porque": "O `else` cuida do caso falso, mas aqui a condição nunca é falsa."
+      }
+    ]
+  },
+  {
+    "id": "operadores-duas-exigencias",
+    "secao": "operadores",
+    "tipo": "quando",
+    "enunciado": "O brinquedo aceita quem tem 12 anos ou mais e pelo menos 1,40 m. Qual condição libera a entrada?",
+    "aula": "aula-operadores-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`idade >= 12 and altura >= 1.40`",
+      "porque": "As duas exigências precisam valer juntas, então é `and`. O `>=` inclui quem está bem no limite."
+    },
+    "erradas": [
+      {
+        "texto": "`idade >= 12 or altura >= 1.40`",
+        "porque": "Com `or`, bastaria cumprir uma: uma criança alta de 9 anos entraria."
+      },
+      {
+        "texto": "`idade > 12 and altura > 1.40`",
+        "porque": "O `>` barra quem tem exatamente 12 anos ou exatamente 1,40 m."
+      }
+    ]
+  },
+  {
+    "id": "variaveis-copia-do-valor",
+    "secao": "variaveis",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-variaveis-atribuicao",
+    "codigo": "a = 5\nb = a\na = 8\nprint(b)",
+    "certa": {
+      "texto": "5",
+      "porque": "`b` recebeu o 5 naquele momento. Mudar `a` depois não mexe em `b`."
+    },
+    "erradas": [
+      {
+        "texto": "8",
+        "porque": "`b = a` não cria um vínculo entre os nomes. Ele entrega o valor que `a` tinha na hora."
+      },
+      {
+        "texto": "a",
+        "porque": "Sem aspas, `a` é o nome da variável. O Python usa o valor dela, não a letra."
+      },
+      {
+        "texto": "13",
+        "porque": "Nada foi somado. A última linha de `a` troca o valor, não acrescenta."
+      }
+    ]
+  },
+  {
+    "id": "variaveis-converter-antes",
+    "secao": "variaveis",
+    "tipo": "complete",
+    "enunciado": "A idade veio do `input()`. Qual linha calcula a idade no próximo aniversário?",
+    "aula": "aula-variaveis-cuidado",
+    "codigo": "idade = \"22\"\n____\nprint(proxima)",
+    "certa": {
+      "texto": "proxima = int(idade) + 1",
+      "porque": "`int(idade)` transforma o texto em número, e só então o `+ 1` vira uma soma."
+    },
+    "erradas": [
+      {
+        "texto": "proxima = idade + 1",
+        "porque": "`idade` ainda é texto. Somar texto com número lança `TypeError`."
+      },
+      {
+        "texto": "proxima = idade + \"1\"",
+        "porque": "Entre dois textos, o `+` cola. Daria 221."
+      },
+      {
+        "texto": "proxima = int(idade + 1)",
+        "porque": "A soma dentro dos parênteses roda antes do `int()`, então o `TypeError` acontece do mesmo jeito."
+      }
+    ],
+    "mostra": "23"
+  },
+  {
+    "id": "variaveis-int-com-decimal",
+    "secao": "variaveis",
+    "tipo": "erro",
+    "enunciado": "Este código lança `ValueError`. Qual é a correção?",
+    "aula": "aula-variaveis-cuidado",
+    "codigo": "preco = \"3.90\"\ntotal = int(preco) * 2\nprint(total)",
+    "certa": {
+      "texto": "Trocar `int` por `float`",
+      "porque": "O texto tem casa decimal, e `int()` só aceita texto de número inteiro. `float(\"3.90\")` funciona."
+    },
+    "erradas": [
+      {
+        "texto": "Tirar o `int()`",
+        "porque": "O erro some, mas o resultado fica errado: texto vezes 2 repete o texto, `3.903.90`."
+      },
+      {
+        "texto": "Trocar `int` por `round`",
+        "porque": "`round()` arredonda números. Com texto, lança `TypeError`."
+      },
+      {
+        "texto": "Trocar `* 2` por `+ preco`",
+        "porque": "O problema acontece antes da conta, na hora de converter."
+      }
+    ],
+    "lanca": "ValueError"
+  },
+  {
+    "id": "variaveis-tipo-do-cep",
+    "secao": "variaveis",
+    "tipo": "quando",
+    "enunciado": "Você vai guardar o CEP 01310-100. Qual tipo usar?",
+    "aula": "aula-variaveis-escolher",
+    "codigo": "",
+    "certa": {
+      "texto": "`str`",
+      "porque": "Ninguém faz conta com CEP, e texto preserva o zero da frente e o traço."
+    },
+    "erradas": [
+      {
+        "texto": "`int`",
+        "porque": "Número inteiro não guarda zero à esquerda nem traço. O 01310 viraria 1310."
+      },
+      {
+        "texto": "`float`",
+        "porque": "É para medidas com casa decimal. O zero da frente também se perderia."
       }
     ]
   }
