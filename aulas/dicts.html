@@ -1,0 +1,78 @@
+<div class="aula-parte" id="aula-dicts-pense">
+  <h3>Pense assim</h3>
+  <p>Num dicionário de papel, você procura pela <strong>palavra</strong>, não pela página. Ninguém lê do começo até achar: vai direto.</p>
+  <p>O dict funciona igual. A chave é a palavra, o valor é o que está escrito ao lado dela.</p>
+</div>
+
+<div class="aula-parte" id="aula-dicts-definicao">
+  <h3>Definição</h3>
+  <p>Um dicionário guarda pares <code>chave: valor</code>. Três regras explicam quase tudo:</p>
+  <ul>
+    <li><strong>Cada chave aparece uma vez só.</strong> Gravar numa chave que já existe troca o valor.</li>
+    <li><strong>A chave precisa ser imutável:</strong> texto, número ou tupla. Lista não serve. O valor pode ser qualquer coisa.</li>
+    <li><strong>A ordem é a de chegada.</strong> Ao percorrer, os pares saem na ordem em que entraram.</li>
+  </ul>
+</div>
+
+<div class="aula-parte" id="aula-dicts-buscar">
+  <h3>Colchetes ou .get()?</h3>
+  <table>
+    <tr><th></th><th><code>d["x"]</code></th><th><code>d.get("x")</code></th></tr>
+    <tr><td>Se existe</td><td>devolve o valor</td><td>devolve o valor</td></tr>
+    <tr><td>Se não existe</td><td>lança <code>KeyError</code></td><td>devolve <code>None</code>, ou o padrão que você pedir</td></tr>
+    <tr><td>Use quando</td><td>a chave <strong>tem</strong> que estar lá</td><td>a chave <strong>pode</strong> faltar</td></tr>
+  </table>
+  <p>O erro dos colchetes é útil: se o cadastro sempre deveria ter e-mail, é melhor o programa avisar do que seguir com <code>None</code>.</p>
+  <pre><code class="language-python">precos = {"café": 10}
+precos.get("chá", 0)  # → 0
+"chá" in precos       # → False</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-dicts-paralelas">
+  <h3>Sem e com dicionário</h3>
+  <p>Duas listas que precisam andar juntas são um convite ao erro. Se uma for ordenada e a outra não, os preços trocam de dono:</p>
+  <pre><code class="language-python">produtos = ["café", "pão"]
+precos = [10, 1]
+
+posicao = produtos.index("pão")
+precos[posicao]  # → 1</code></pre>
+  <p>No dicionário, o par nunca se separa:</p>
+  <pre><code class="language-python">precos = {"café": 10, "pão": 1}
+precos["pão"]  # → 1</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-dicts-agrupar">
+  <h3>Juntar itens por grupo</h3>
+  <p>O contador da cola soma 1 a cada vez. Trocando o número por uma lista, o mesmo padrão agrupa:</p>
+  <pre><code class="language-python">nomes = ["Ana", "Bia", "Alex"]
+grupos = {}
+for nome in nomes:
+    letra = nome[0]
+    if letra not in grupos:
+        grupos[letra] = []  # primeira vez que esta letra aparece
+    grupos[letra].append(nome)
+grupos  # → {"A": ["Ana", "Alex"], "B": ["Bia"]}</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-dicts-cuidado">
+  <h3>Cuidado: somar numa chave que não existe</h3>
+  <p><code>d[k] += 1</code> primeiro <strong>lê</strong> o valor atual. Na primeira vez não há o que ler, e vem o <code>KeyError</code>:</p>
+  <pre><code class="language-python">pontos = {}
+try:
+    pontos["ana"] += 1
+except KeyError as erro:
+    print("não existe:", erro)  # → não existe: 'ana'
+
+pontos["ana"] = pontos.get("ana", 0) + 1
+pontos  # → {"ana": 1}</code></pre>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-dicts-decorar">
+  <h3>Para decorar</h3>
+  <p>Colchetes exigem, <code>.get()</code> pergunta.</p>
+</div>
+
+<div class="aula-parte" id="aula-dicts-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/datastructures.html#dictionaries" target="_blank" rel="noopener noreferrer">Tutorial oficial: dicionários</a></p>
+</div>

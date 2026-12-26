@@ -8,7 +8,7 @@
 
 🇧🇷 [Leia em português](README.md)
 
-A Python cheat sheet for Portuguese-speaking beginners where **every example runs in the browser** and **every result printed on the page is checked by CI**. It has 17 sections, from variables to classes, with a challenge closing each topic. The page itself is in Portuguese.
+A Python cheat sheet for Portuguese-speaking beginners where **every example runs in the browser** and **every result printed on the page is checked by CI**. It has 17 sections, from variables to classes. Each topic has a short lesson, questions that come back over the following days, and auto-graded challenges. The page itself is in Portuguese.
 
 ### [Open the cheat sheet →](https://eduardoaholmer.github.io/python-logica-cheatsheet/)
 
@@ -17,10 +17,17 @@ A Python cheat sheet for Portuguese-speaking beginners where **every example run
 ## What it does
 
 - **Run and edit any example.** It is CPython compiled to WebAssembly, with no server. Bare expressions show their value, as in the REPL, and errors come with the line number and a hint in Portuguese.
-- **16 auto-graded challenges** that show expected and received values. Progress is saved in the browser.
+- **Help on the spot.** A "Está com dúvida?" (stuck?) button opens the topic's lesson right there: 16 lessons, with runnable examples.
+- **Play with the formula.** In six topics you change the inputs and watch the code and the result change together, such as which letters a slice picks or which branch an `if` takes.
+- **64 quick questions** to answer before running the code. Each wrong option is a real beginner mistake and explains why it fails, with a link to that part of the lesson.
+- **Spaced review.** Answered questions come back after 1, 3, 7 and 16 days. Get one wrong and it starts over.
+- **48 auto-graded challenges**, one easy, one medium and one hard per topic, showing expected and received values.
+- **Progress you can take with you.** Everything stays in the browser, with no account. Export a file to continue on another device.
 - **Search** by concept, function or code snippet (`/` or `Ctrl+K`).
 - **Works offline** after the first visit. Python works offline after the first run.
 - Light and dark themes, PDF printing, keyboard and screen reader support.
+
+![A question answered wrong: the page marks the right option, explains the mistake and links to the lesson](assets/pergunta.png)
 
 ![A challenge with a wrong answer, listing which tests failed](assets/desafio.png)
 
@@ -33,9 +40,15 @@ sorted(["Carla", "Ana", "Bruno"], key=len)
 # → ["Ana", "Carla", "Bruno"]
 ```
 
-The test suite reads `index.html`, runs each block in a clean environment and compares what Python returned with what the page says. A result written without the arrow fails the build too.
+The test suite reads `index.html` and the lessons, runs each block in a clean environment and compares what Python returned with what the page says. A result written without the arrow fails the build too.
 
 When I wrote this check, it showed that the version already online had mistakes: the `sorted` order above was wrong, a `.count()` claimed 2 instead of 3, and 6 of the 44 blocks crashed when copied and run on their own.
+
+The same goes for the questions:
+
+- In "what does it print?", nobody types the right answer. The generator runs the code and uses what Python returned.
+- In "fill in the blank", CI tries every option: the right one must give the promised result, and the wrong ones must not.
+- If an explanation says an option raises `TypeError`, a test checks that it does.
 
 ## How it works
 
@@ -47,8 +60,8 @@ flowchart LR
     end
     M[python/motor.py] --> W
     M --> T[pytest in CI]
-    H[index.html] -- blocks and results --> T
-    E[exercicios/*.py] --> J[exercicios.json] --> P
+    H[index.html + aulas/] -- blocks and results --> T
+    E[exercicios/ + perguntas/] --> J[.json] --> P
     E --> T
 ```
 
@@ -58,6 +71,7 @@ The core is [`python/motor.py`](python/motor.py). It runs code statement by stat
 - **Python is only downloaded on first use.** People who came just to look something up don't pay for it.
 - **No framework, no build step.** This is a reading page. The editor is a transparent `<textarea>` over the highlighted `<pre>`, in about 70 lines.
 - **Challenges are plain `.py` files** holding the prompt, starter code, solution and tests. CI checks that the solution passes and that the starter code does **not**.
+- **Review dates are plain text.** `'2027-02-01'` sorts correctly and ignores time zones and daylight saving. The logic lives in [`js/agenda.js`](js/agenda.js), apart from the UI, with its own tests for month ends and leap years.
 
 ## Run locally
 
@@ -73,7 +87,7 @@ Tests need Python 3.14:
 pip install -r requirements-dev.txt
 playwright install chromium
 
-pytest -m "not navegador"   # examples, challenges and engine: under 1 s
+pytest -m "not navegador"   # content and engine: under 1 s
 pytest                      # everything, including the page in Chromium
 ```
 

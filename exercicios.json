@@ -15,6 +15,52 @@
     ]
   },
   {
+    "id": "fahrenheit",
+    "titulo": "Celsius para Fahrenheit",
+    "secao": "variaveis",
+    "nivel": "médio",
+    "enunciado": "`fahrenheit` recebe a temperatura em Celsius como texto, tipo `\"36.6\"`, e devolve em Fahrenheit com uma casa decimal. A conta é C × 9 / 5 + 32.",
+    "dica": "O texto tem ponto, então converta com `float()`. `round(valor, 1)` deixa uma casa.",
+    "inicial": "def fahrenheit(texto):\n    ...",
+    "solucao": "def fahrenheit(texto):\n    celsius = float(texto)\n    return round(celsius * 9 / 5 + 32, 1)",
+    "testes": [
+      "fahrenheit(\"0\") == 32.0",
+      "fahrenheit(\"100\") == 212.0",
+      "fahrenheit(\"36.6\") == 97.9",
+      "fahrenheit(\"-40\") == -40.0"
+    ]
+  },
+  {
+    "id": "duracao-do-filme",
+    "titulo": "Duração do filme",
+    "secao": "variaveis",
+    "nivel": "difícil",
+    "enunciado": "`duracao` recebe os minutos como texto, tipo `\"135\"`, e devolve `\"2h15min\"`.",
+    "dica": "Converta para `int`. `// 60` dá as horas inteiras e `% 60` dá os minutos que sobram. Para juntar com texto, volte para `str()` ou use uma f-string.",
+    "inicial": "def duracao(minutos):\n    ...",
+    "solucao": "def duracao(minutos):\n    total = int(minutos)\n    horas = total // 60\n    resto = total % 60\n    return f\"{horas}h{resto}min\"",
+    "testes": [
+      "duracao(\"135\") == \"2h15min\"",
+      "duracao(\"45\") == \"0h45min\"",
+      "duracao(\"120\") == \"2h0min\""
+    ]
+  },
+  {
+    "id": "balas-que-sobram",
+    "titulo": "Balas que sobram",
+    "secao": "operadores",
+    "nivel": "fácil",
+    "enunciado": "`sobra` recebe o total de balas e o número de crianças. Cada criança ganha a mesma quantidade inteira. Devolva quantas balas sobram.",
+    "dica": "O que sobra de uma divisão inteira é o resto: `%`.",
+    "inicial": "def sobra(balas, criancas):\n    ...",
+    "solucao": "def sobra(balas, criancas):\n    return balas % criancas",
+    "testes": [
+      "sobra(17, 5) == 2",
+      "sobra(20, 5) == 0",
+      "sobra(3, 5) == 3"
+    ]
+  },
+  {
     "id": "ano-bissexto",
     "titulo": "Ano bissexto",
     "secao": "operadores",
@@ -28,6 +74,22 @@
       "bissexto(2023) == False",
       "bissexto(1900) == False",
       "bissexto(2000) == True"
+    ]
+  },
+  {
+    "id": "cedulas-do-troco",
+    "titulo": "Cédulas do troco",
+    "secao": "operadores",
+    "nivel": "difícil",
+    "enunciado": "`troco` recebe um valor inteiro em reais e devolve uma lista com quantas notas de 50, de 10 e moedas de 1 entregar, usando o menor número possível. Para 87: `[1, 3, 7]`.",
+    "dica": "`valor // 50` dá as notas de 50 e `valor % 50` dá o que ainda falta entregar. Repita com o 10.",
+    "inicial": "def troco(valor):\n    ...",
+    "solucao": "def troco(valor):\n    notas_50 = valor // 50\n    falta = valor % 50\n    notas_10 = falta // 10\n    moedas = falta % 10\n    return [notas_50, notas_10, moedas]",
+    "testes": [
+      "troco(87) == [1, 3, 7]",
+      "troco(100) == [2, 0, 0]",
+      "troco(9) == [0, 0, 9]",
+      "troco(0) == [0, 0, 0]"
     ]
   },
   {
@@ -48,6 +110,58 @@
     ]
   },
   {
+    "id": "preco-do-ingresso",
+    "titulo": "Preço do ingresso",
+    "secao": "condicionais",
+    "nivel": "médio",
+    "enunciado": "`ingresso` recebe a idade e se a pessoa é estudante. Até 5 anos não paga: `0`. Estudante ou quem tem 60 anos ou mais paga `20`. O resto paga `40`.",
+    "dica": "Comece por quem não paga. A segunda pergunta junta duas condições com `or`.",
+    "inicial": "def ingresso(idade, estudante):\n    ...",
+    "solucao": "def ingresso(idade, estudante):\n    if idade <= 5:\n        return 0\n    elif estudante or idade >= 60:\n        return 20\n    return 40",
+    "testes": [
+      "ingresso(30, False) == 40",
+      "ingresso(20, True) == 20",
+      "ingresso(60, False) == 20",
+      "ingresso(5, True) == 0",
+      "ingresso(6, False) == 40"
+    ]
+  },
+  {
+    "id": "tipo-de-triangulo",
+    "titulo": "Tipo de triângulo",
+    "secao": "condicionais",
+    "nivel": "difícil",
+    "enunciado": "`triangulo` recebe três lados. Devolva `\"inválido\"` se algum lado for maior ou igual à soma dos outros dois. Senão, `\"equilátero\"` (três iguais), `\"isósceles\"` (só dois iguais) ou `\"escaleno\"`.",
+    "dica": "Teste o inválido primeiro, com `or`. Depois `a == b == c` pega os três iguais, e só então procure dois iguais.",
+    "inicial": "def triangulo(a, b, c):\n    ...",
+    "solucao": "def triangulo(a, b, c):\n    if a >= b + c or b >= a + c or c >= a + b:\n        return \"inválido\"\n    elif a == b == c:\n        return \"equilátero\"\n    elif a == b or b == c or a == c:\n        return \"isósceles\"\n    return \"escaleno\"",
+    "testes": [
+      "triangulo(3, 3, 3) == \"equilátero\"",
+      "triangulo(5, 5, 3) == \"isósceles\"",
+      "triangulo(3, 5, 5) == \"isósceles\"",
+      "triangulo(5, 3, 5) == \"isósceles\"",
+      "triangulo(3, 4, 5) == \"escaleno\"",
+      "triangulo(1, 2, 3) == \"inválido\"",
+      "triangulo(1, 1, 5) == \"inválido\""
+    ]
+  },
+  {
+    "id": "soma-dos-pares",
+    "titulo": "Soma dos pares",
+    "secao": "loops",
+    "nivel": "fácil",
+    "enunciado": "`soma_dos_pares` soma todos os números pares de 1 até `n`, com o próprio `n` incluído. Para 6, a conta é 2 + 4 + 6.",
+    "dica": "O fim do `range` fica de fora, então ele precisa ir até `n + 1`. Par é quem tem `% 2 == 0`.",
+    "inicial": "def soma_dos_pares(n):\n    total = 0\n    ...\n    return total",
+    "solucao": "def soma_dos_pares(n):\n    total = 0\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            total += i\n    return total",
+    "testes": [
+      "soma_dos_pares(6) == 12",
+      "soma_dos_pares(7) == 12",
+      "soma_dos_pares(100) == 2550",
+      "soma_dos_pares(1) == 0"
+    ]
+  },
+  {
     "id": "fizzbuzz",
     "titulo": "FizzBuzz",
     "secao": "loops",
@@ -61,6 +175,23 @@
       "fizzbuzz(15)[-1] == \"FizzBuzz\"",
       "len(fizzbuzz(30)) == 30",
       "fizzbuzz(0) == []"
+    ]
+  },
+  {
+    "id": "numeros-primos",
+    "titulo": "Números primos",
+    "secao": "loops",
+    "nivel": "difícil",
+    "enunciado": "`primos` devolve a lista dos números primos de 2 até `n`, com o próprio `n` incluído. Primo só divide por 1 e por ele mesmo.",
+    "dica": "Use um loop dentro do outro: o de fora escolhe o número, o de dentro procura um divisor de 2 até ele. Achou um, `break`: aquele não é primo.",
+    "inicial": "def primos(n):\n    encontrados = []\n    ...\n    return encontrados",
+    "solucao": "def primos(n):\n    encontrados = []\n    for numero in range(2, n + 1):\n        eh_primo = True\n        for divisor in range(2, numero):\n            if numero % divisor == 0:\n                eh_primo = False\n                break\n        if eh_primo:\n            encontrados.append(numero)\n    return encontrados",
+    "testes": [
+      "primos(10) == [2, 3, 5, 7]",
+      "primos(11) == [2, 3, 5, 7, 11]",
+      "primos(2) == [2]",
+      "primos(1) == []",
+      "len(primos(100)) == 25"
     ]
   },
   {
@@ -80,6 +211,52 @@
     ]
   },
   {
+    "id": "aplicar-varias-vezes",
+    "titulo": "Aplicar várias vezes",
+    "secao": "funcoes",
+    "nivel": "médio",
+    "enunciado": "`aplicar` recebe uma função, um valor e um número de vezes. Ela chama a função repetidamente, passando sempre o último resultado, e devolve o valor final.",
+    "dica": "Função também é um valor: dentro de `aplicar`, basta escrever `funcao(valor)`. Guarde o resultado de volta em `valor` a cada volta do loop.",
+    "inicial": "def aplicar(funcao, valor, vezes):\n    ...",
+    "solucao": "def aplicar(funcao, valor, vezes):\n    for _ in range(vezes):\n        valor = funcao(valor)\n    return valor",
+    "testes": [
+      "aplicar(lambda x: x * 2, 1, 3) == 8",
+      "aplicar(lambda x: x + 5, 10, 2) == 20",
+      "aplicar(lambda x: x + 1, 7, 0) == 7"
+    ]
+  },
+  {
+    "id": "fabrica-de-funcoes",
+    "titulo": "Fábrica de funções",
+    "secao": "funcoes",
+    "nivel": "difícil",
+    "enunciado": "`multiplicador` recebe um número e devolve uma função. Essa função recebe outro número e devolve os dois multiplicados. Assim, `triplo = multiplicador(3)` e `triplo(5)` dá 15.",
+    "dica": "Defina uma função dentro da outra e devolva o nome dela, sem parênteses. A de dentro enxerga o parâmetro da de fora.",
+    "inicial": "def multiplicador(n):\n    ...",
+    "solucao": "def multiplicador(n):\n    def multiplicar(x):\n        return x * n\n    return multiplicar",
+    "testes": [
+      "multiplicador(3)(5) == 15",
+      "multiplicador(2)(10) == 20",
+      "[f(10) for f in [multiplicador(2), multiplicador(3)]] == [20, 30]"
+    ]
+  },
+  {
+    "id": "contar-vogais",
+    "titulo": "Contar vogais",
+    "secao": "strings",
+    "nivel": "fácil",
+    "enunciado": "`vogais` devolve quantas vogais o texto tem, contando maiúsculas e minúsculas. Não se preocupe com acentos.",
+    "dica": "Um `for` percorre o texto letra por letra. `letra in \"aeiou\"` diz se é vogal. Passe para minúsculas antes.",
+    "inicial": "def vogais(texto):\n    ...",
+    "solucao": "def vogais(texto):\n    total = 0\n    for letra in texto.lower():\n        if letra in \"aeiou\":\n            total += 1\n    return total",
+    "testes": [
+      "vogais(\"banana\") == 3",
+      "vogais(\"Python\") == 1",
+      "vogais(\"AEIOU\") == 5",
+      "vogais(\"\") == 0"
+    ]
+  },
+  {
     "id": "palindromo",
     "titulo": "Palíndromo",
     "secao": "strings",
@@ -92,6 +269,37 @@
       "palindromo(\"arara\") == True",
       "palindromo(\"A base do teto desaba\") == True",
       "palindromo(\"python\") == False"
+    ]
+  },
+  {
+    "id": "comprimir-texto",
+    "titulo": "Comprimir texto",
+    "secao": "strings",
+    "nivel": "difícil",
+    "enunciado": "`comprimir` troca cada sequência de letras iguais pela letra e a quantidade: `\"aaabb\"` vira `\"a3b2\"`. Se a letra voltar depois, conta de novo: `\"aba\"` vira `\"a1b1a1\"`.",
+    "dica": "Guarde a letra atual e quantas já viu. Quando a próxima for diferente, escreva as duas no resultado e recomece a contagem. A última sequência só é escrita depois do loop.",
+    "inicial": "def comprimir(texto):\n    ...",
+    "solucao": "def comprimir(texto):\n    if not texto:\n        return \"\"\n    resultado = \"\"\n    atual = texto[0]\n    vezes = 0\n    for letra in texto:\n        if letra == atual:\n            vezes += 1\n        else:\n            resultado += f\"{atual}{vezes}\"\n            atual = letra\n            vezes = 1\n    return resultado + f\"{atual}{vezes}\"",
+    "testes": [
+      "comprimir(\"aaabb\") == \"a3b2\"",
+      "comprimir(\"aba\") == \"a1b1a1\"",
+      "comprimir(\"z\") == \"z1\"",
+      "comprimir(\"\") == \"\""
+    ]
+  },
+  {
+    "id": "primeiro-e-ultimo",
+    "titulo": "Primeiro e último",
+    "secao": "listas",
+    "nivel": "fácil",
+    "enunciado": "`pontas` devolve uma lista com o primeiro e o último item da lista recebida. Se ela tiver um item só, ele aparece duas vezes.",
+    "dica": "O primeiro está no índice `0` e o último no `-1`. Monte uma lista nova com os dois.",
+    "inicial": "def pontas(lista):\n    ...",
+    "solucao": "def pontas(lista):\n    return [lista[0], lista[-1]]",
+    "testes": [
+      "pontas([1, 2, 3, 4]) == [1, 4]",
+      "pontas([\"a\", \"b\"]) == [\"a\", \"b\"]",
+      "pontas([7]) == [7, 7]"
     ]
   },
   {
@@ -110,6 +318,38 @@
     ]
   },
   {
+    "id": "girar-a-lista",
+    "titulo": "Girar a lista",
+    "secao": "listas",
+    "nivel": "difícil",
+    "enunciado": "`girar` leva os últimos `n` itens para o começo e devolve uma lista nova: `girar([1, 2, 3, 4, 5], 2)` dá `[4, 5, 1, 2, 3]`. O `n` pode ser maior que a lista: aí ela dá a volta.",
+    "dica": "Junte duas fatias: os últimos `n` e o que sobra. Para o `n` grande, use o resto: girar 7 vezes uma lista de 5 é igual a girar 2. Cuide da lista vazia.",
+    "inicial": "def girar(lista, n):\n    ...",
+    "solucao": "def girar(lista, n):\n    if not lista:\n        return []\n    corte = len(lista) - n % len(lista)\n    return lista[corte:] + lista[:corte]",
+    "testes": [
+      "girar([1, 2, 3, 4, 5], 2) == [4, 5, 1, 2, 3]",
+      "girar([1, 2, 3, 4, 5], 7) == [4, 5, 1, 2, 3]",
+      "girar([1, 2, 3], 0) == [1, 2, 3]",
+      "girar([1, 2, 3], 3) == [1, 2, 3]",
+      "girar([], 4) == []"
+    ]
+  },
+  {
+    "id": "tem-em-estoque",
+    "titulo": "Tem em estoque?",
+    "secao": "dicts",
+    "nivel": "fácil",
+    "enunciado": "`tem` recebe o estoque `{produto: quantidade}` e um produto. Devolva `True` se houver pelo menos uma unidade. Produto que não está no dicionário conta como 0.",
+    "dica": "`estoque.get(produto, 0)` devolve a quantidade ou 0. Falta só comparar.",
+    "inicial": "def tem(estoque, produto):\n    ...",
+    "solucao": "def tem(estoque, produto):\n    return estoque.get(produto, 0) > 0",
+    "testes": [
+      "tem({\"café\": 3}, \"café\") == True",
+      "tem({\"café\": 0}, \"café\") == False",
+      "tem({\"café\": 3}, \"chá\") == False"
+    ]
+  },
+  {
     "id": "total-do-carrinho",
     "titulo": "Total do carrinho",
     "secao": "dicts",
@@ -122,6 +362,22 @@
       "total({\"café\": 2, \"pão\": 3}, {\"café\": 10, \"pão\": 1}) == 23",
       "total({\"café\": 1, \"bolo\": 1}, {\"café\": 10}) == 10",
       "total({}, {\"café\": 10}) == 0"
+    ]
+  },
+  {
+    "id": "o-mais-comum",
+    "titulo": "O mais comum",
+    "secao": "dicts",
+    "nivel": "difícil",
+    "enunciado": "`mais_comum` devolve o item que mais aparece na lista. No empate, vence o que apareceu primeiro. Lista vazia devolve `None`.",
+    "dica": "Conte tudo num dicionário. Depois percorra os pares guardando o campeão, e troque só quando a contagem for maior: assim o primeiro ganha o empate.",
+    "inicial": "def mais_comum(itens):\n    ...",
+    "solucao": "def mais_comum(itens):\n    contagem = {}\n    for item in itens:\n        contagem[item] = contagem.get(item, 0) + 1\n    campeao = None\n    maior = 0\n    for item, vezes in contagem.items():\n        if vezes > maior:\n            campeao = item\n            maior = vezes\n    return campeao",
+    "testes": [
+      "mais_comum([\"a\", \"b\", \"a\", \"c\"]) == \"a\"",
+      "mais_comum([1, 2, 2, 1]) == 1",
+      "mais_comum([\"x\"]) == \"x\"",
+      "mais_comum([]) == None"
     ]
   },
   {
@@ -140,6 +396,51 @@
     ]
   },
   {
+    "id": "sem-repetir",
+    "titulo": "Sem repetir, na mesma ordem",
+    "secao": "tuplas",
+    "nivel": "médio",
+    "enunciado": "`sem_repetir` devolve uma lista sem os repetidos, mantendo a ordem em que cada item apareceu pela primeira vez.",
+    "dica": "`list(set(lista))` perde a ordem. Percorra a lista guardando num `set` o que já viu, e só acrescente o que ainda não está nele.",
+    "inicial": "def sem_repetir(lista):\n    ...",
+    "solucao": "def sem_repetir(lista):\n    vistos = set()\n    resultado = []\n    for item in lista:\n        if item not in vistos:\n            vistos.add(item)\n            resultado.append(item)\n    return resultado",
+    "testes": [
+      "sem_repetir([3, 1, 3, 2, 1]) == [3, 1, 2]",
+      "sem_repetir([\"z\", \"a\", \"z\"]) == [\"z\", \"a\"]",
+      "sem_repetir([]) == []"
+    ]
+  },
+  {
+    "id": "ponto-mais-perto",
+    "titulo": "Ponto mais perto",
+    "secao": "tuplas",
+    "nivel": "difícil",
+    "enunciado": "`mais_perto` recebe uma lista de pontos `(x, y)` e devolve o que está mais perto de `(0, 0)`. No empate, vence o primeiro.",
+    "dica": "Não precisa de raiz quadrada: quem tem o menor `x ** 2 + y ** 2` está mais perto. `min()` aceita `key`, igual ao `sorted()`.",
+    "inicial": "def mais_perto(pontos):\n    ...",
+    "solucao": "def mais_perto(pontos):\n    return min(pontos, key=lambda ponto: ponto[0] ** 2 + ponto[1] ** 2)",
+    "testes": [
+      "mais_perto([(3, 4), (1, 1), (0, 5)]) == (1, 1)",
+      "mais_perto([(-1, 0), (2, 2)]) == (-1, 0)",
+      "mais_perto([(0, 2), (2, 0)]) == (0, 2)"
+    ]
+  },
+  {
+    "id": "pegar-com-seguranca",
+    "titulo": "Pegar com segurança",
+    "secao": "erros",
+    "nivel": "fácil",
+    "enunciado": "`pegar` devolve o item da lista naquele índice. Se o índice não existir, devolve `None` em vez de quebrar.",
+    "dica": "Ponha `return lista[indice]` no `try` e capture `IndexError`.",
+    "inicial": "def pegar(lista, indice):\n    ...",
+    "solucao": "def pegar(lista, indice):\n    try:\n        return lista[indice]\n    except IndexError:\n        return None",
+    "testes": [
+      "pegar([\"a\", \"b\"], 1) == \"b\"",
+      "pegar([\"a\", \"b\"], 5) == None",
+      "pegar([], 0) == None"
+    ]
+  },
+  {
     "id": "divisao-segura",
     "titulo": "Divisão segura",
     "secao": "erros",
@@ -152,6 +453,37 @@
       "dividir(10, 4) == 2.5",
       "dividir(1, 0) == None",
       "erro_de(dividir, 10, \"2\") == \"ValueError\""
+    ]
+  },
+  {
+    "id": "somar-o-que-der",
+    "titulo": "Somar o que der",
+    "secao": "erros",
+    "nivel": "difícil",
+    "enunciado": "`somar_validos` recebe uma lista de textos e soma os que são números inteiros, ignorando os outros. Se nenhum servir, lança `ValueError`.",
+    "dica": "O `try` fica dentro do `for`: assim um texto ruim não interrompe os outros. Conte quantos deram certo para saber se lança o erro no final.",
+    "inicial": "def somar_validos(textos):\n    ...",
+    "solucao": "def somar_validos(textos):\n    total = 0\n    validos = 0\n    for texto in textos:\n        try:\n            total += int(texto)\n        except ValueError:\n            continue\n        validos += 1\n    if validos == 0:\n        raise ValueError(\"nenhum número válido\")\n    return total",
+    "testes": [
+      "somar_validos([\"10\", \"abc\", \"5\"]) == 15",
+      "somar_validos([\"-3\", \"2.5\", \"3\"]) == 0",
+      "erro_de(somar_validos, [\"x\", \"y\"]) == \"ValueError\"",
+      "erro_de(somar_validos, []) == \"ValueError\""
+    ]
+  },
+  {
+    "id": "hipotenusa",
+    "titulo": "Hipotenusa",
+    "secao": "modulos",
+    "nivel": "fácil",
+    "enunciado": "`hipotenusa` recebe os dois lados menores de um triângulo retângulo e devolve o maior: a raiz quadrada de a² + b².",
+    "dica": "`math.sqrt()` calcula a raiz. Não esqueça do `math.` na frente.",
+    "inicial": "import math\n\ndef hipotenusa(a, b):\n    ...",
+    "solucao": "import math\n\ndef hipotenusa(a, b):\n    return math.sqrt(a ** 2 + b ** 2)",
+    "testes": [
+      "hipotenusa(3, 4) == 5.0",
+      "hipotenusa(5, 12) == 13.0",
+      "hipotenusa(8, 15) == 17.0"
     ]
   },
   {
@@ -170,6 +502,36 @@
     ]
   },
   {
+    "id": "idade-completa",
+    "titulo": "Idade completa",
+    "secao": "modulos",
+    "nivel": "difícil",
+    "enunciado": "`idade` recebe a data de nascimento e a de hoje como texto, tipo `\"2004-05-20\"`, e devolve quantos anos completos a pessoa tem. Antes do aniversário, o ano ainda não conta.",
+    "dica": "Subtraia os anos. Depois compare o mês e o dia juntos, como tuplas: `(hoje.month, hoje.day) < (nasc.month, nasc.day)` diz se o aniversário ainda não chegou.",
+    "inicial": "from datetime import date\n\ndef idade(nascimento, hoje):\n    ...",
+    "solucao": "from datetime import date\n\ndef idade(nascimento, hoje):\n    nasc = date.fromisoformat(nascimento)\n    hoje = date.fromisoformat(hoje)\n    anos = hoje.year - nasc.year\n    if (hoje.month, hoje.day) < (nasc.month, nasc.day):\n        anos -= 1\n    return anos",
+    "testes": [
+      "idade(\"2004-05-20\", \"2026-05-20\") == 22",
+      "idade(\"2004-05-20\", \"2026-05-19\") == 21",
+      "idade(\"2004-12-31\", \"2026-01-01\") == 21",
+      "idade(\"2026-01-01\", \"2026-06-01\") == 0"
+    ]
+  },
+  {
+    "id": "salvar-lista",
+    "titulo": "Salvar lista",
+    "secao": "arquivos",
+    "nivel": "fácil",
+    "enunciado": "`salvar` recebe um caminho e uma lista de textos, e grava um item por linha. Todas as linhas terminam com `\\n`, até a última.",
+    "dica": "Abra com `\"w\"` e percorra a lista com `for`, escrevendo o item seguido de `\"\\n\"`.",
+    "inicial": "def salvar(caminho, itens):\n    ...\n\ndef ler(caminho):  # já pronta, os testes usam\n    with open(caminho, encoding=\"utf-8\") as f:\n        return f.read()\n\nopen(\"compras.txt\", \"w\").close()",
+    "solucao": "def salvar(caminho, itens):\n    with open(caminho, \"w\", encoding=\"utf-8\") as f:\n        for item in itens:\n            f.write(item + \"\\n\")\n\ndef ler(caminho):  # já pronta, os testes usam\n    with open(caminho, encoding=\"utf-8\") as f:\n        return f.read()\n\nopen(\"compras.txt\", \"w\").close()",
+    "testes": [
+      "[salvar(\"compras.txt\", [\"pão\", \"café\"]), ler(\"compras.txt\")][1] == \"pão\\ncafé\\n\"",
+      "[salvar(\"compras.txt\", [\"chá\"]), ler(\"compras.txt\")][1] == \"chá\\n\""
+    ]
+  },
+  {
     "id": "linhas-preenchidas",
     "titulo": "Linhas preenchidas",
     "secao": "arquivos",
@@ -181,6 +543,50 @@
     "testes": [
       "contar_linhas(\"lista.txt\") == 3",
       "erro_de(contar_linhas, \"nao-existe.txt\") == \"FileNotFoundError\""
+    ]
+  },
+  {
+    "id": "gastos-por-categoria",
+    "titulo": "Gastos por categoria",
+    "secao": "arquivos",
+    "nivel": "difícil",
+    "enunciado": "`gastos` lê um CSV com as colunas `categoria` e `valor` e devolve um dicionário com o total de cada categoria. O arquivo `gastos.csv` já é criado para você.",
+    "dica": "`csv.DictReader(f)` entrega cada linha como dicionário. O valor chega como texto: converta com `float()`. Some com o padrão do `.get(chave, 0)`.",
+    "inicial": "import csv\n\nwith open(\"gastos.csv\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"categoria,valor\\nmercado,50.5\\nlazer,30\\nmercado,20\\n\")\n\ndef gastos(caminho):\n    ...",
+    "solucao": "import csv\n\nwith open(\"gastos.csv\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"categoria,valor\\nmercado,50.5\\nlazer,30\\nmercado,20\\n\")\n\ndef gastos(caminho):\n    totais = {}\n    with open(caminho, newline=\"\", encoding=\"utf-8\") as f:\n        for linha in csv.DictReader(f):\n            categoria = linha[\"categoria\"]\n            totais[categoria] = totais.get(categoria, 0) + float(linha[\"valor\"])\n    return totais",
+    "testes": [
+      "gastos(\"gastos.csv\") == {\"mercado\": 70.5, \"lazer\": 30.0}",
+      "erro_de(gastos, \"nao-existe.csv\") == \"FileNotFoundError\""
+    ]
+  },
+  {
+    "id": "dobro-dos-positivos",
+    "titulo": "Dobro dos positivos",
+    "secao": "funcoes-avancadas",
+    "nivel": "fácil",
+    "enunciado": "`dobrar_positivos` devolve uma lista com o dobro de cada número maior que zero. Os outros ficam de fora.",
+    "dica": "Uma comprehension resolve: o que você quer, de onde vem, quais passam.",
+    "inicial": "def dobrar_positivos(nums):\n    ...",
+    "solucao": "def dobrar_positivos(nums):\n    return [n * 2 for n in nums if n > 0]",
+    "testes": [
+      "dobrar_positivos([1, -2, 3]) == [2, 6]",
+      "dobrar_positivos([0, -1]) == []",
+      "dobrar_positivos([5]) == [10]"
+    ]
+  },
+  {
+    "id": "maior-diferenca",
+    "titulo": "Maior diferença",
+    "secao": "funcoes-avancadas",
+    "nivel": "médio",
+    "enunciado": "`maior_diferenca` recebe duas listas do mesmo tamanho, compara item com item e devolve a maior distância entre os pares, sempre positiva.",
+    "dica": "`zip` junta os pares e `abs(a - b)` dá a distância. O `max()` aceita um gerador direto nos parênteses.",
+    "inicial": "def maior_diferenca(a, b):\n    ...",
+    "solucao": "def maior_diferenca(a, b):\n    return max(abs(x - y) for x, y in zip(a, b))",
+    "testes": [
+      "maior_diferenca([1, 5, 3], [2, 1, 3]) == 4",
+      "maior_diferenca([10], [3]) == 7",
+      "maior_diferenca([1, 2], [1, 2]) == 0"
     ]
   },
   {
@@ -196,6 +602,37 @@
       "ranking([\"Ana\", \"Bruno\", \"Carla\"], [7, 5, 9]) == [\"Carla\", \"Ana\"]",
       "ranking([\"Ana\", \"Bruno\"], [6, 10]) == [\"Bruno\", \"Ana\"]",
       "ranking([\"Ana\"], [3]) == []"
+    ]
+  },
+  {
+    "id": "retangulo",
+    "titulo": "Retângulo",
+    "secao": "classes",
+    "nivel": "fácil",
+    "enunciado": "Crie a classe `Retangulo`, que recebe `base` e `altura`. O método `area()` devolve a área e `quadrado()` diz se os lados são iguais.",
+    "dica": "No `__init__`, guarde os dois com `self.`. Nos métodos, leia de volta com `self.base` e `self.altura`.",
+    "inicial": "class Retangulo:\n    def __init__(self, base, altura):\n        ...\n\n    def area(self):\n        ...\n\n    def quadrado(self):\n        ...",
+    "solucao": "class Retangulo:\n    def __init__(self, base, altura):\n        self.base = base\n        self.altura = altura\n\n    def area(self):\n        return self.base * self.altura\n\n    def quadrado(self):\n        return self.base == self.altura",
+    "testes": [
+      "Retangulo(3, 4).area() == 12",
+      "Retangulo(5, 5).quadrado() == True",
+      "Retangulo(3, 4).quadrado() == False",
+      "Retangulo(2, 7).altura == 7"
+    ]
+  },
+  {
+    "id": "fila-de-musicas",
+    "titulo": "Fila de músicas",
+    "secao": "classes",
+    "nivel": "médio",
+    "enunciado": "Crie a classe `Fila`. `adicionar(musica)` põe no fim e devolve quantas estão na fila. `tocar()` tira e devolve a primeira, ou `None` se a fila estiver vazia.",
+    "dica": "Crie `self.musicas = []` no `__init__`, não fora dele. `self.musicas.pop(0)` tira e devolve a primeira.",
+    "inicial": "class Fila:\n    def __init__(self):\n        ...\n\n    def adicionar(self, musica):\n        ...\n\n    def tocar(self):\n        ...",
+    "solucao": "class Fila:\n    def __init__(self):\n        self.musicas = []\n\n    def adicionar(self, musica):\n        self.musicas.append(musica)\n        return len(self.musicas)\n\n    def tocar(self):\n        if not self.musicas:\n            return None\n        return self.musicas.pop(0)",
+    "testes": [
+      "[(f := Fila()).adicionar(\"A\"), f.adicionar(\"B\")] == [1, 2]",
+      "[(f := Fila()).adicionar(\"A\"), f.adicionar(\"B\"), f.tocar(), f.tocar(), f.tocar()] == [1, 2, \"A\", \"B\", None]",
+      "[Fila().adicionar(\"A\"), Fila().adicionar(\"B\")] == [1, 1]"
     ]
   },
   {
@@ -230,6 +667,55 @@
     ]
   },
   {
+    "id": "saudacao-com-guarda",
+    "titulo": "Saudação com guarda",
+    "secao": "padroes",
+    "nivel": "médio",
+    "enunciado": "Escreva `saudacao(nome: str | None = None) -> str`. Sem nome, ou com nome vazio, devolve `\"Olá, visitante!\"`. Com nome, `\"Olá, Ana!\"`. Anote os tipos.",
+    "dica": "Comece pela guarda: `if not nome` cobre o `None` e o texto vazio de uma vez. Depois dela, o caminho normal não precisa de `else`.",
+    "inicial": "def saudacao(nome=None):\n    ...",
+    "solucao": "def saudacao(nome: str | None = None) -> str:\n    \"\"\"Saúda pelo nome, ou como visitante se ele faltar.\"\"\"\n    if not nome:\n        return \"Olá, visitante!\"\n    return f\"Olá, {nome}!\"",
+    "testes": [
+      "saudacao(\"Ana\") == \"Olá, Ana!\"",
+      "saudacao() == \"Olá, visitante!\"",
+      "saudacao(\"\") == \"Olá, visitante!\"",
+      "saudacao.__annotations__ == {\"nome\": str | None, \"return\": str}"
+    ]
+  },
+  {
+    "id": "em-blocos",
+    "titulo": "Em blocos",
+    "secao": "padroes",
+    "nivel": "difícil",
+    "enunciado": "Escreva `blocos(texto: str, tamanho: int) -> list[str]`, que corta o texto em pedaços do tamanho pedido. O último pode ser menor. Tamanho zero ou negativo lança `ValueError`. Anote os tipos.",
+    "dica": "Trate o tamanho inválido primeiro, com `raise`. Depois, `range(0, len(texto), tamanho)` dá o começo de cada pedaço, e uma fatia corta.",
+    "inicial": "def blocos(texto, tamanho):\n    ...",
+    "solucao": "def blocos(texto: str, tamanho: int) -> list[str]:\n    \"\"\"Corta o texto em pedaços de até `tamanho` letras.\"\"\"\n    if tamanho <= 0:\n        raise ValueError(\"o tamanho precisa ser positivo\")\n    return [texto[i:i + tamanho] for i in range(0, len(texto), tamanho)]",
+    "testes": [
+      "blocos(\"abcdefg\", 3) == [\"abc\", \"def\", \"g\"]",
+      "blocos(\"abcd\", 2) == [\"ab\", \"cd\"]",
+      "blocos(\"\", 5) == []",
+      "erro_de(blocos, \"abc\", 0) == \"ValueError\"",
+      "erro_de(blocos, \"abc\", -1) == \"ValueError\"",
+      "blocos.__annotations__ == {\"texto\": str, \"tamanho\": int, \"return\": list[str]}"
+    ]
+  },
+  {
+    "id": "quase-iguais",
+    "titulo": "Quase iguais",
+    "secao": "pegadinhas",
+    "nivel": "fácil",
+    "enunciado": "`mesmo_preco` diz se dois preços são iguais, mas hoje erra com `0.1 + 0.2` e `0.3`. Conserte.",
+    "dica": "`float` guarda uma aproximação, então `==` falha por uma diferença minúscula. `math.isclose(a, b)` aceita essa diferença.",
+    "inicial": "import math\n\ndef mesmo_preco(a, b):\n    return a == b",
+    "solucao": "import math\n\ndef mesmo_preco(a, b):\n    return math.isclose(a, b)",
+    "testes": [
+      "mesmo_preco(0.1 + 0.2, 0.3) == True",
+      "mesmo_preco(10.0, 10.0) == True",
+      "mesmo_preco(10.0, 10.01) == False"
+    ]
+  },
+  {
     "id": "sem-efeito-colateral",
     "titulo": "Sem estragar a original",
     "secao": "pegadinhas",
@@ -242,6 +728,21 @@
       "com_item([1, 2], 3) == [1, 2, 3]",
       "[com_item(original := [1], 2), original] == [[1, 2], [1]]",
       "com_item([], \"a\") == [\"a\"]"
+    ]
+  },
+  {
+    "id": "mesclar-configuracoes",
+    "titulo": "Mesclar configurações",
+    "secao": "pegadinhas",
+    "nivel": "difícil",
+    "enunciado": "`mesclar` recebe a configuração padrão e a do usuário e devolve uma nova, em que a do usuário vence. Se os dois lados tiverem um dicionário na mesma chave, junte os dois. Nenhum dos originais pode mudar.",
+    "dica": "`padrao.copy()` copia só a primeira camada: o dicionário de dentro continua o mesmo. Copie também os de dentro antes de mexer. `isinstance(valor, dict)` diz se é um dicionário.",
+    "inicial": "def mesclar(padrao, usuario):\n    novo = padrao\n    novo.update(usuario)\n    return novo",
+    "solucao": "def mesclar(padrao, usuario):\n    novo = padrao.copy()\n    for chave, valor in usuario.items():\n        antigo = novo.get(chave)\n        if isinstance(antigo, dict) and isinstance(valor, dict):\n            novo[chave] = {**antigo, **valor}\n        else:\n            novo[chave] = valor\n    return novo",
+    "testes": [
+      "mesclar({\"tema\": \"claro\", \"som\": True}, {\"tema\": \"escuro\"}) == {\"tema\": \"escuro\", \"som\": True}",
+      "mesclar({\"fonte\": {\"cor\": \"preto\", \"tamanho\": 12}}, {\"fonte\": {\"tamanho\": 14}}) == {\"fonte\": {\"cor\": \"preto\", \"tamanho\": 14}}",
+      "[mesclar(p := {\"f\": {\"a\": 1}}, {\"f\": {\"a\": 2}}), p] == [{\"f\": {\"a\": 2}}, {\"f\": {\"a\": 1}}]"
     ]
   }
 ]

@@ -11,6 +11,7 @@ def test_service_worker_lista_todos_os_arquivos():
     locais = set(re.findall(r"'([^']+)'", lista)) - {"./"}
     assert not [a for a in locais if not (RAIZ / a).is_file()]
     assert {f"js/{m.name}" for m in (RAIZ / "js").glob("*.js")} <= locais
+    assert {f"aulas/{a.name}" for a in (RAIZ / "aulas").glob("*.html")} <= locais
 
 
 def test_prism_do_service_worker_e_o_da_pagina():

@@ -1,0 +1,1626 @@
+[
+  {
+    "id": "arquivos-escrever-duas-vezes",
+    "secao": "arquivos",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-arquivos-cuidado",
+    "codigo": "with open(\"teste.txt\", \"w\") as f:\n    f.write(\"um\")\n\nwith open(\"teste.txt\", \"w\") as f:\n    f.write(\"dois\")\n\nwith open(\"teste.txt\") as f:\n    print(f.read())",
+    "certa": {
+      "texto": "dois",
+      "porque": "O segundo `open` com `\"w\"` apagou o que havia. Só `dois` ficou no arquivo."
+    },
+    "erradas": [
+      {
+        "texto": "um\ndois",
+        "porque": "Isso aconteceria com `\"a\"` na segunda vez. O `\"w\"` sempre começa do zero."
+      },
+      {
+        "texto": "um",
+        "porque": "O arquivo não fica protegido depois da primeira escrita: `\"w\"` substitui tudo."
+      },
+      {
+        "texto": "umdois",
+        "porque": "Seria o resultado de escrever duas vezes no mesmo `with`, sem o `\\n`."
+      }
+    ]
+  },
+  {
+    "id": "arquivos-modo-de-abertura",
+    "secao": "arquivos",
+    "tipo": "complete",
+    "enunciado": "Qual modo acrescenta a terça sem perder a segunda?",
+    "aula": "aula-arquivos-cuidado",
+    "codigo": "with open(\"diario.txt\", \"w\") as f:\n    f.write(\"segunda\\n\")\n\nwith open(\"diario.txt\", ____) as f:\n    f.write(\"terça\\n\")\n\nwith open(\"diario.txt\") as f:\n    print(f.read())",
+    "certa": {
+      "texto": "\"a\"",
+      "porque": "`\"a\"` vem de append: escreve depois do que já existe."
+    },
+    "erradas": [
+      {
+        "texto": "\"w\"",
+        "porque": "Apagaria a segunda ao abrir. Só a terça ficaria no arquivo."
+      },
+      {
+        "texto": "\"r\"",
+        "porque": "Abre só para ler. O `write` lançaria erro."
+      },
+      {
+        "texto": "\"x\"",
+        "porque": "Serve para criar um arquivo novo. Como ele já existe, lança `FileExistsError`."
+      }
+    ],
+    "mostra": "segunda\nterça"
+  },
+  {
+    "id": "arquivos-sem-quebra-de-linha",
+    "secao": "arquivos",
+    "tipo": "erro",
+    "enunciado": "Cada nome deveria ficar numa linha, mas aparece `AnaBia`. Como corrigir?",
+    "aula": "aula-arquivos-cuidado",
+    "codigo": "with open(\"nomes.txt\", \"w\") as f:\n    f.write(\"Ana\")\n    f.write(\"Bia\")\n\nwith open(\"nomes.txt\") as f:\n    print(f.read())",
+    "certa": {
+      "texto": "Escrever `\"Ana\\n\"` e `\"Bia\\n\"`",
+      "porque": "O `write` grava exatamente o texto recebido. A quebra de linha é um caractere, e você precisa pedir."
+    },
+    "erradas": [
+      {
+        "texto": "Abrir com `\"a\"` em vez de `\"w\"`",
+        "porque": "Mudaria onde a escrita começa. Os dois nomes continuariam grudados."
+      },
+      {
+        "texto": "Usar um `with` para cada nome",
+        "porque": "O segundo `\"w\"` apagaria o primeiro nome, e sobraria só `Bia`."
+      },
+      {
+        "texto": "Trocar `read()` por `readlines()`",
+        "porque": "O arquivo tem uma linha só. A leitura não separa o que foi gravado junto."
+      }
+    ]
+  },
+  {
+    "id": "arquivos-arquivo-enorme",
+    "secao": "arquivos",
+    "tipo": "quando",
+    "enunciado": "Um arquivo de 20 GB precisa ter as linhas contadas, num computador com 8 GB de memória. Como ler?",
+    "aula": "aula-arquivos-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`for linha in f`",
+      "porque": "Só uma linha fica na memória por vez, então o tamanho do arquivo não importa."
+    },
+    "erradas": [
+      {
+        "texto": "`f.read()`",
+        "porque": "Tentaria carregar os 20 GB de uma vez num só texto."
+      },
+      {
+        "texto": "`f.readlines()`",
+        "porque": "Também carrega tudo, agora numa lista com todas as linhas."
+      }
+    ]
+  },
+  {
+    "id": "classes-objetos-independentes",
+    "secao": "classes",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-classes-definicao",
+    "codigo": "class Contador:\n    def __init__(self):\n        self.total = 0\n\n    def somar(self):\n        self.total += 1\n\na = Contador()\nb = Contador()\na.somar()\na.somar()\nb.somar()\nprint(a.total, b.total)",
+    "certa": {
+      "texto": "2 1",
+      "porque": "Cada objeto tem o próprio `total`. `a` somou duas vezes e `b`, uma."
+    },
+    "erradas": [
+      {
+        "texto": "3 3",
+        "porque": "Seria assim se os dois dividissem o mesmo contador. O `__init__` cria um `total` para cada um."
+      },
+      {
+        "texto": "2 2",
+        "porque": "`b` só chamou `somar()` uma vez. O que `a` faz não chega nele."
+      },
+      {
+        "texto": "0 0",
+        "porque": "O `self.total += 1` muda o objeto de verdade, e o valor continua lá depois da chamada."
+      }
+    ]
+  },
+  {
+    "id": "classes-guardar-no-objeto",
+    "secao": "classes",
+    "tipo": "complete",
+    "enunciado": "Qual linha guarda o título dentro do livro?",
+    "aula": "aula-classes-self",
+    "codigo": "class Livro:\n    def __init__(self, titulo):\n        ____\n\nlivro = Livro(\"Duna\")\nprint(livro.titulo)",
+    "certa": {
+      "texto": "self.titulo = titulo",
+      "porque": "O `self.` põe o valor no objeto, e ele continua lá depois que o `__init__` termina."
+    },
+    "erradas": [
+      {
+        "texto": "titulo = titulo",
+        "porque": "Cria uma variável local, que some no fim do `__init__`. O livro fica sem título."
+      },
+      {
+        "texto": "titulo = self.titulo",
+        "porque": "Está invertido: tenta ler um atributo que ainda não existe."
+      },
+      {
+        "texto": "return titulo",
+        "porque": "O `__init__` não pode devolver valor. Dá `TypeError`."
+      }
+    ],
+    "mostra": "Duna"
+  },
+  {
+    "id": "classes-metodo-sem-self",
+    "secao": "classes",
+    "tipo": "erro",
+    "enunciado": "O Python reclama que `latir` recebeu 1 argumento e não esperava nenhum. Como corrigir?",
+    "aula": "aula-classes-self",
+    "codigo": "class Cachorro:\n    def latir():\n        print(\"Au!\")\n\nrex = Cachorro()\nrex.latir()",
+    "certa": {
+      "texto": "Escrever `def latir(self):`",
+      "porque": "Em `rex.latir()`, o Python passa o próprio `rex` como primeiro argumento. O método precisa de um parâmetro para recebê-lo."
+    },
+    "erradas": [
+      {
+        "texto": "Chamar `rex.latir(rex)`",
+        "porque": "Aí iriam dois argumentos: o que o Python já passa e o seu."
+      },
+      {
+        "texto": "Criar um `__init__` na classe",
+        "porque": "Ele é opcional. A classe funciona sem, e o erro está no método."
+      },
+      {
+        "texto": "Chamar `rex.latir` sem parênteses",
+        "porque": "O erro some porque o método nem roda. Nada apareceria."
+      }
+    ],
+    "lanca": "TypeError"
+  },
+  {
+    "id": "classes-so-guardar-dados",
+    "secao": "classes",
+    "tipo": "quando",
+    "enunciado": "Um produto tem nome, preço e estoque, e não tem nenhuma regra própria. O que descreve isso com menos código?",
+    "aula": "aula-classes-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "Uma `@dataclass`",
+      "porque": "Você lista os campos, e ela escreve o `__init__`, a comparação e o texto de exibição."
+    },
+    "erradas": [
+      {
+        "texto": "Uma classe comum",
+        "porque": "Funciona, mas você escreveria à mão tudo que a `@dataclass` já faz."
+      },
+      {
+        "texto": "Uma lista `[\"Café\", 18.5, 3]`",
+        "porque": "É curta, mas ninguém sabe o que é a posição 2 sem procurar."
+      }
+    ]
+  },
+  {
+    "id": "condicionais-dois-ifs",
+    "secao": "condicionais",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-condicionais-separados",
+    "codigo": "pontos = 85\n\nif pontos > 50:\n    print(\"bronze\")\nif pontos > 80:\n    print(\"prata\")\nelse:\n    print(\"nada\")",
+    "certa": {
+      "texto": "bronze\nprata",
+      "porque": "São duas decisões. O primeiro `if` mostra bronze; o segundo é outra pergunta, também verdadeira, e mostra prata."
+    },
+    "erradas": [
+      {
+        "texto": "bronze",
+        "porque": "Isso aconteceria se o segundo `if` fosse um `elif`. Como é um `if` novo, ele também é testado."
+      },
+      {
+        "texto": "prata",
+        "porque": "O Python não procura a melhor opção. O primeiro `if` é verdadeiro, então o bloco dele roda."
+      },
+      {
+        "texto": "bronze\nprata\nnada",
+        "porque": "O `else` pertence ao segundo `if`, que deu verdadeiro. Por isso ele não roda."
+      }
+    ]
+  },
+  {
+    "id": "condicionais-ternario",
+    "secao": "condicionais",
+    "tipo": "complete",
+    "enunciado": "O que falta para mostrar a faixa certa de quem tem 15 anos?",
+    "aula": "aula-condicionais-comparacao",
+    "codigo": "idade = 15\nfaixa = ____\nprint(faixa)",
+    "certa": {
+      "texto": "\"adulto\" if idade >= 18 else \"menor\"",
+      "porque": "No ternário, o valor do caso verdadeiro vem antes do `if`, e o `else` é obrigatório."
+    },
+    "erradas": [
+      {
+        "texto": "\"menor\" if idade >= 18 else \"adulto\"",
+        "porque": "Os valores estão trocados: o primeiro é o do caso verdadeiro."
+      },
+      {
+        "texto": "if idade >= 18: \"adulto\" else: \"menor\"",
+        "porque": "Essa é a forma do bloco. Depois de um `=` o Python espera um valor e dá erro de sintaxe."
+      },
+      {
+        "texto": "\"adulto\" if idade >= 18",
+        "porque": "Falta o `else`. Sem ele, `faixa` ficaria sem valor no caso falso, e o Python não aceita."
+      }
+    ],
+    "mostra": "menor"
+  },
+  {
+    "id": "condicionais-ordem-errada",
+    "secao": "condicionais",
+    "tipo": "erro",
+    "enunciado": "Compras acima de 200 deveriam ter frete 0, mas esta de 250 paga 10. Como corrigir?",
+    "aula": "aula-condicionais-cuidado",
+    "codigo": "total = 250\n\nif total > 50:\n    frete = 10\nelif total > 200:\n    frete = 0\nelse:\n    frete = 20\n\nprint(frete)",
+    "certa": {
+      "texto": "Testar `total > 200` antes de `total > 50`",
+      "porque": "250 também é maior que 50, então o primeiro bloco vence e o `elif` nem é lido. A condição mais exigente vem primeiro."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar `>` por `>=`",
+        "porque": "Só mudaria os valores exatos, 50 e 200. O 250 continuaria parando na primeira pergunta."
+      },
+      {
+        "texto": "Trocar o `elif` por `else`",
+        "porque": "O `else` não aceita condição. Daria erro de sintaxe."
+      },
+      {
+        "texto": "Tirar o `else`",
+        "porque": "O 250 nem chega no `else`, então nada mudaria para ele."
+      }
+    ]
+  },
+  {
+    "id": "condicionais-menu-de-opcoes",
+    "secao": "condicionais",
+    "tipo": "quando",
+    "enunciado": "Um menu compara o mesmo texto digitado com oito opções fixas. O que deixa o código mais claro?",
+    "aula": "aula-condicionais-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`match / case`",
+      "porque": "É um valor só contra várias opções fixas. O texto aparece uma vez, no `match`, e cada `case` mostra só a opção."
+    },
+    "erradas": [
+      {
+        "texto": "Ternário",
+        "porque": "Serve para escolher entre dois valores. Com oito, viraria uma linha ilegível."
+      },
+      {
+        "texto": "Oito `if` separados",
+        "porque": "O Python testaria todos, mesmo depois de achar a opção certa, e a variável se repetiria oito vezes."
+      }
+    ]
+  },
+  {
+    "id": "dicts-chave-repetida",
+    "secao": "dicts",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-dicts-definicao",
+    "codigo": "d = {\"a\": 1, \"b\": 2}\nd[\"a\"] = 5\nd[\"c\"] = 3\nprint(len(d), d[\"a\"])",
+    "certa": {
+      "texto": "3 5",
+      "porque": "`\"a\"` já existia, então o valor foi trocado por 5. `\"c\"` é nova e aumenta o total para 3."
+    },
+    "erradas": [
+      {
+        "texto": "4 5",
+        "porque": "Gravar em `\"a\"` de novo não cria outro par. Cada chave aparece uma vez só."
+      },
+      {
+        "texto": "3 1",
+        "porque": "O valor antigo não é protegido: gravar na mesma chave troca o que estava lá."
+      },
+      {
+        "texto": "2 5",
+        "porque": "A chave `\"c\"` não existia, e o `=` a criou."
+      }
+    ]
+  },
+  {
+    "id": "dicts-contar-votos",
+    "secao": "dicts",
+    "tipo": "complete",
+    "enunciado": "Qual linha conta quantas vezes cada voto aparece?",
+    "aula": "aula-dicts-cuidado",
+    "codigo": "votos = [\"sim\", \"não\", \"sim\"]\ncontagem = {}\nfor voto in votos:\n    ____\nprint(contagem)",
+    "certa": {
+      "texto": "contagem[voto] = contagem.get(voto, 0) + 1",
+      "porque": "Na primeira vez o `.get()` devolve 0, e a conta começa em 1. Depois, soma sobre o que já está lá."
+    },
+    "erradas": [
+      {
+        "texto": "contagem[voto] += 1",
+        "porque": "Na primeira vez a chave ainda não existe, e ler o valor lança `KeyError`."
+      },
+      {
+        "texto": "contagem[voto] = 1",
+        "porque": "Grava 1 toda vez, em vez de somar. O `sim` ficaria com 1."
+      },
+      {
+        "texto": "contagem.get(voto, 0) + 1",
+        "porque": "A conta é feita e jogada fora: nada foi guardado no dicionário."
+      }
+    ],
+    "mostra": "{'sim': 2, 'não': 1}"
+  },
+  {
+    "id": "dicts-chave-ausente",
+    "secao": "dicts",
+    "tipo": "erro",
+    "enunciado": "Produto sem preço deveria valer 0, mas o código lança `KeyError`. Como corrigir?",
+    "aula": "aula-dicts-buscar",
+    "codigo": "precos = {\"café\": 10, \"pão\": 1}\nprint(precos[\"suco\"])",
+    "certa": {
+      "texto": "Usar `precos.get(\"suco\", 0)`",
+      "porque": "O `.get()` devolve o segundo valor quando a chave não existe, em vez de lançar erro."
+    },
+    "erradas": [
+      {
+        "texto": "Usar `precos[\"suco\", 0]`",
+        "porque": "Dentro dos colchetes, isso é uma chave só, a tupla `(\"suco\", 0)`. Daria `KeyError` também."
+      },
+      {
+        "texto": "Usar `precos.suco`",
+        "porque": "Dicionário não abre as chaves com ponto. Daria `AttributeError`."
+      },
+      {
+        "texto": "Usar `precos.find(\"suco\")`",
+        "porque": "O `find` é dos textos. Dicionário não tem esse método."
+      }
+    ],
+    "lanca": "KeyError"
+  },
+  {
+    "id": "dicts-buscar-por-nome",
+    "secao": "dicts",
+    "tipo": "quando",
+    "enunciado": "Um programa busca o telefone de alguém pelo nome, muitas vezes. Onde guardar os contatos?",
+    "aula": "aula-dicts-paralelas",
+    "codigo": "",
+    "certa": {
+      "texto": "Num dicionário `{nome: telefone}`",
+      "porque": "O nome leva direto ao telefone, sem percorrer nada, e os dois nunca se separam."
+    },
+    "erradas": [
+      {
+        "texto": "Numa lista de nomes e outra de telefones",
+        "porque": "Funciona até alguém ordenar ou apagar em uma só. Aí os telefones trocam de dono."
+      },
+      {
+        "texto": "Num `set` de nomes",
+        "porque": "O `set` diz se o nome existe, mas não guarda o telefone junto."
+      }
+    ]
+  },
+  {
+    "id": "erros-ordem-dos-blocos",
+    "secao": "erros",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-erros-fluxo",
+    "codigo": "try:\n    print(\"A\")\n    int(\"x\")\n    print(\"B\")\nexcept ValueError:\n    print(\"C\")\nfinally:\n    print(\"D\")",
+    "certa": {
+      "texto": "A\nC\nD",
+      "porque": "`A` aparece, o `int(\"x\")` falha e o `B` é pulado. O `except` mostra `C` e o `finally` roda sempre."
+    },
+    "erradas": [
+      {
+        "texto": "A\nB\nC\nD",
+        "porque": "A linha que falha interrompe o `try`. O que vem depois dela, ali dentro, não roda."
+      },
+      {
+        "texto": "C\nD",
+        "porque": "O que rodou antes da falha não é desfeito: o `A` já apareceu."
+      },
+      {
+        "texto": "A\nC",
+        "porque": "O `finally` roda com erro ou sem erro."
+      }
+    ]
+  },
+  {
+    "id": "erros-qual-excecao",
+    "secao": "erros",
+    "tipo": "complete",
+    "enunciado": "Qual erro capturar para mostrar o aviso?",
+    "aula": "aula-erros-ler",
+    "codigo": "try:\n    idade = int(\"dez\")\nexcept ____:\n    print(\"Digite um número.\")",
+    "certa": {
+      "texto": "ValueError",
+      "porque": "O tipo está certo, já que `int()` aceita texto. O problema é o valor: `\"dez\"` não representa um número."
+    },
+    "erradas": [
+      {
+        "texto": "TypeError",
+        "porque": "Seria passar um tipo que o `int()` não aceita, como uma lista. Aqui o erro escaparia."
+      },
+      {
+        "texto": "NameError",
+        "porque": "É o erro de usar um nome que não existe. Aqui todos existem."
+      },
+      {
+        "texto": "KeyError",
+        "porque": "É o erro de chave ausente num dicionário. O `except` não pegaria este."
+      }
+    ],
+    "mostra": "Digite um número."
+  },
+  {
+    "id": "erros-except-generico",
+    "secao": "erros",
+    "tipo": "erro",
+    "enunciado": "A soma deveria dar 15, mas aparece 0. O que está escondendo o problema?",
+    "aula": "aula-erros-cuidado",
+    "codigo": "def somar(itens):\n    try:\n        return sum(iten)\n    except Exception:\n        return 0\n\nprint(somar([5, 10]))",
+    "certa": {
+      "texto": "O `except Exception` captura até o erro de digitação em `iten`",
+      "porque": "`iten` não existe e lança `NameError`. O `except` genérico engole o erro e devolve 0, como se fosse a resposta."
+    },
+    "erradas": [
+      {
+        "texto": "O `sum()` não funciona com listas",
+        "porque": "Funciona, sim. O problema é o nome escrito dentro dele."
+      },
+      {
+        "texto": "O `return 0` deveria estar num `finally`",
+        "porque": "O `finally` roda sempre. A função passaria a devolver 0 em todos os casos."
+      },
+      {
+        "texto": "Falta um `else` depois do `except`",
+        "porque": "O `else` só roda quando não há erro, então não mudaria nada aqui."
+      }
+    ]
+  },
+  {
+    "id": "erros-quando-lancar",
+    "secao": "erros",
+    "tipo": "quando",
+    "enunciado": "A função `sacar` recebeu um valor maior que o saldo. Como ela deve avisar quem chamou?",
+    "aula": "aula-erros-avisar",
+    "codigo": "",
+    "certa": {
+      "texto": "`raise ValueError(\"Saldo insuficiente\")`",
+      "porque": "A função para ali, e quem chamou é obrigado a decidir o que fazer. O erro não passa em silêncio."
+    },
+    "erradas": [
+      {
+        "texto": "`print(\"Saldo insuficiente\")`",
+        "porque": "Uma pessoa pode ler, mas o programa não fica sabendo e segue como se tivesse dado certo."
+      },
+      {
+        "texto": "`return 0`",
+        "porque": "Zero parece uma resposta normal, como um saldo zerado. Quem chamou não percebe a falha."
+      }
+    ]
+  },
+  {
+    "id": "avancadas-map-esgotado",
+    "secao": "funcoes-avancadas",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-funcoes-avancadas-cuidado",
+    "codigo": "dobros = map(lambda x: x * 2, [1, 2])\nprint(list(dobros))\nprint(list(dobros))",
+    "certa": {
+      "texto": "[2, 4]\n[]",
+      "porque": "O `map` entrega cada item uma vez só. O primeiro `list()` pegou todos, e não sobrou nada para o segundo."
+    },
+    "erradas": [
+      {
+        "texto": "[2, 4]\n[2, 4]",
+        "porque": "Seria assim se `dobros` fosse uma lista. O `map` se esgota depois de percorrido."
+      },
+      {
+        "texto": "[2, 4]\n[4, 8]",
+        "porque": "O segundo `list()` não aplica a função de novo sobre os resultados."
+      },
+      {
+        "texto": "[1, 2]\n[2, 4]",
+        "porque": "O `map` já entrega os itens transformados desde a primeira vez."
+      }
+    ]
+  },
+  {
+    "id": "avancadas-comprehension-com-filtro",
+    "secao": "funcoes-avancadas",
+    "tipo": "complete",
+    "enunciado": "O que falta para listar, em maiúsculas, só os nomes com mais de 3 letras?",
+    "aula": "aula-funcoes-avancadas-transformar",
+    "codigo": "nomes = [\"Ana\", \"Bruno\", \"Carla\"]\nprint([____])",
+    "certa": {
+      "texto": "n.upper() for n in nomes if len(n) > 3",
+      "porque": "A ordem é: o que eu quero, de onde vem, quais passam. O filtro vai no fim."
+    },
+    "erradas": [
+      {
+        "texto": "n for n in nomes if len(n) > 3",
+        "porque": "Filtra certo, mas não transforma: os nomes sairiam como entraram."
+      },
+      {
+        "texto": "n.upper() if len(n) > 3 for n in nomes",
+        "porque": "O filtro está no lugar errado. Antes do `for`, um `if` exige `else`, e dá erro de sintaxe."
+      },
+      {
+        "texto": "n.upper() for n in nomes",
+        "porque": "Transforma todos, sem filtrar. `ANA` também apareceria."
+      }
+    ],
+    "mostra": "['BRUNO', 'CARLA']"
+  },
+  {
+    "id": "avancadas-funcao-com-parenteses",
+    "secao": "funcoes-avancadas",
+    "tipo": "erro",
+    "enunciado": "Este código lança `TypeError`. Como corrigir?",
+    "aula": "aula-funcoes-avancadas-definicao",
+    "codigo": "def dobro(x):\n    return x * 2\n\nnums = [1, 2, 3]\nprint(list(map(dobro(), nums)))",
+    "certa": {
+      "texto": "Escrever `map(dobro, nums)`",
+      "porque": "O `map` precisa da função, para chamá-la com cada item. Com `()`, você a chama antes, sem o argumento que ela exige."
+    },
+    "erradas": [
+      {
+        "texto": "Escrever `map(dobro(nums), nums)`",
+        "porque": "Chamaria a função com a lista inteira, e o `map` receberia uma lista no lugar da função."
+      },
+      {
+        "texto": "Trocar `map` por `filter`",
+        "porque": "O `filter` também espera uma função. E ele escolhe itens, não transforma."
+      },
+      {
+        "texto": "Inverter para `map(nums, dobro())`",
+        "porque": "A ordem é função primeiro, coleção depois. E os parênteses continuariam errados."
+      }
+    ],
+    "lanca": "TypeError"
+  },
+  {
+    "id": "avancadas-algum-tirou-dez",
+    "secao": "funcoes-avancadas",
+    "tipo": "quando",
+    "enunciado": "Você só precisa saber se algum aluno tirou 10. O que usar?",
+    "aula": "aula-funcoes-avancadas-perguntar",
+    "codigo": "",
+    "certa": {
+      "texto": "`any(n == 10 for n in notas)`",
+      "porque": "Responde `True` ou `False` e para no primeiro 10 que encontrar."
+    },
+    "erradas": [
+      {
+        "texto": "`all(n == 10 for n in notas)`",
+        "porque": "Isso pergunta se todos tiraram 10."
+      },
+      {
+        "texto": "`filter(lambda n: n == 10, notas)`",
+        "porque": "Devolve um iterador com as notas 10, não uma resposta de sim ou não. No `if`, ele conta como verdadeiro até quando está vazio."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-sem-return",
+    "secao": "funcoes",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-funcoes-retorno",
+    "codigo": "def cumprimentar():\n    print(\"oi\")\n\nresposta = cumprimentar()\nprint(resposta)",
+    "certa": {
+      "texto": "oi\nNone",
+      "porque": "Chamar a função imprime `oi`. Como ela não tem `return`, devolve `None`, e é isso que `resposta` guarda."
+    },
+    "erradas": [
+      {
+        "texto": "oi",
+        "porque": "O segundo `print` também roda e mostra o que a função devolveu."
+      },
+      {
+        "texto": "oi\noi",
+        "porque": "O texto foi impresso, não devolvido. Ele não está dentro de `resposta`."
+      },
+      {
+        "texto": "None",
+        "porque": "A função roda na hora da chamada, mesmo dentro de um `=`. O `oi` aparece antes."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-devolver-valor",
+    "secao": "funcoes",
+    "tipo": "complete",
+    "enunciado": "Qual linha faz a função servir para a conta do final?",
+    "aula": "aula-funcoes-retorno",
+    "codigo": "def preco_final(valor, desconto=0):\n    ____\n\nprint(preco_final(100, 20) + 5)",
+    "certa": {
+      "texto": "return valor - desconto",
+      "porque": "O `return` entrega o 80 para quem chamou, e aí dá para somar o frete."
+    },
+    "erradas": [
+      {
+        "texto": "print(valor - desconto)",
+        "porque": "O 80 aparece na tela, mas a função devolve `None`. Somar 5 a `None` lança `TypeError`."
+      },
+      {
+        "texto": "valor - desconto",
+        "porque": "A conta é feita e jogada fora. Sem `return`, a função devolve `None`."
+      },
+      {
+        "texto": "total = valor - desconto",
+        "porque": "`total` existe só dentro da função e some quando ela acaba."
+      }
+    ],
+    "mostra": "85"
+  },
+  {
+    "id": "funcoes-return-no-loop",
+    "secao": "funcoes",
+    "tipo": "erro",
+    "enunciado": "A lista tem um 7, mas o código mostra `True`. Como corrigir?",
+    "aula": "aula-funcoes-cuidado",
+    "codigo": "def todos_pares(nums):\n    for n in nums:\n        if n % 2 != 0:\n            return False\n        return True\n\nprint(todos_pares([2, 4, 7]))",
+    "certa": {
+      "texto": "Tirar o `return True` de dentro do `for`",
+      "porque": "Ele encerra a função logo no primeiro número, sem olhar os outros. Com o recuo do `for`, só roda depois de conferir todos."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar `!=` por `==`",
+        "porque": "Isso inverte a pergunta: a função passaria a recusar os pares."
+      },
+      {
+        "texto": "Trocar `return False` por `break`",
+        "porque": "A função continuaria acabando no primeiro número, por causa do `return True`."
+      },
+      {
+        "texto": "Trocar `return True` por `print(True)`",
+        "porque": "Mostraria `True` a cada par e, sem um `return`, a função não entregaria a resposta."
+      }
+    ]
+  },
+  {
+    "id": "funcoes-quantos-argumentos",
+    "secao": "funcoes",
+    "tipo": "quando",
+    "enunciado": "A função `somar` deve aceitar `somar(1, 2)` e também `somar(1, 2, 3, 4)`. Como escrever o parâmetro?",
+    "aula": "aula-funcoes-parametros",
+    "codigo": "",
+    "certa": {
+      "texto": "`*nums`",
+      "porque": "O `*` junta todos os valores soltos numa tupla, sejam quantos forem."
+    },
+    "erradas": [
+      {
+        "texto": "`nums=0`",
+        "porque": "Isso é um valor padrão para um único argumento. O segundo número já daria erro."
+      },
+      {
+        "texto": "`**nums`",
+        "porque": "Dois asteriscos juntam argumentos com nome, como `somar(a=1, b=2)`. Valores soltos dão erro."
+      }
+    ]
+  },
+  {
+    "id": "listas-indice-negativo",
+    "secao": "listas",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-listas-definicao",
+    "codigo": "t = [10, 20, 30, 40]\nt.append(50)\nprint(t[-2], len(t))",
+    "certa": {
+      "texto": "40 5",
+      "porque": "Com o 50 no fim, a lista tem 5 itens. `-1` é o 50, então `-2` é o 40."
+    },
+    "erradas": [
+      {
+        "texto": "30 5",
+        "porque": "Seria o `-2` antes do `append`. O 50 entrou no fim e empurrou a contagem."
+      },
+      {
+        "texto": "40 4",
+        "porque": "O `append` aumentou a lista: agora são 5 itens."
+      },
+      {
+        "texto": "50 5",
+        "porque": "O último item é o `-1`. O `-2` é o penúltimo."
+      }
+    ]
+  },
+  {
+    "id": "listas-ordenar-no-lugar",
+    "secao": "listas",
+    "tipo": "complete",
+    "enunciado": "Qual linha deixa a lista `nums` em ordem?",
+    "aula": "aula-listas-lugar",
+    "codigo": "nums = [3, 1, 2]\n____\nprint(nums)",
+    "certa": {
+      "texto": "nums.sort()",
+      "porque": "`.sort()` ordena a própria lista. Não é preciso guardar nada."
+    },
+    "erradas": [
+      {
+        "texto": "nums = nums.sort()",
+        "porque": "`.sort()` devolve `None`. Com o `=`, a lista seria trocada por `None`."
+      },
+      {
+        "texto": "outra = sorted(nums)",
+        "porque": "`sorted()` devolve uma lista nova e ordenada, mas `nums` continua como estava."
+      },
+      {
+        "texto": "nums.sorted()",
+        "porque": "`sorted` é uma função, não um método da lista. Dá `AttributeError`."
+      }
+    ],
+    "mostra": "[1, 2, 3]"
+  },
+  {
+    "id": "listas-ultimo-item",
+    "secao": "listas",
+    "tipo": "erro",
+    "enunciado": "A ideia era mostrar o último nome, mas dá `IndexError`. Como corrigir?",
+    "aula": "aula-listas-definicao",
+    "codigo": "nomes = [\"Ana\", \"Bruno\", \"Carla\"]\nprint(nomes[len(nomes)])",
+    "certa": {
+      "texto": "Usar `nomes[-1]`",
+      "porque": "São 3 nomes, nos índices 0, 1 e 2. O índice 3 não existe. `-1` é sempre o último, em qualquer tamanho."
+    },
+    "erradas": [
+      {
+        "texto": "Usar `nomes[len(nomes) + 1]`",
+        "porque": "Iria ainda mais longe, para o índice 4."
+      },
+      {
+        "texto": "Usar `nomes[0]`",
+        "porque": "O erro some, mas esse é o primeiro nome."
+      },
+      {
+        "texto": "Usar `nomes.last()`",
+        "porque": "Esse método não existe em Python. Daria `AttributeError`."
+      }
+    ],
+    "lanca": "IndexError"
+  },
+  {
+    "id": "listas-append-ou-extend",
+    "secao": "listas",
+    "tipo": "quando",
+    "enunciado": "`carrinho` e `novos` são listas. Você quer pôr cada item de `novos` no fim de `carrinho`. O que usar?",
+    "aula": "aula-listas-juntar",
+    "codigo": "",
+    "certa": {
+      "texto": "`carrinho.extend(novos)`",
+      "porque": "O `extend` percorre a outra lista e acrescenta item por item."
+    },
+    "erradas": [
+      {
+        "texto": "`carrinho.append(novos)`",
+        "porque": "O `append` põe um item só. A lista inteira entraria como um único item."
+      },
+      {
+        "texto": "`carrinho.insert(0, novos)`",
+        "porque": "Também põe a lista inteira como um item, e no começo."
+      }
+    ]
+  },
+  {
+    "id": "loops-break-continue",
+    "secao": "loops",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-loops-parar",
+    "codigo": "for n in range(1, 6):\n    if n == 3:\n        continue\n    if n == 5:\n        break\n    print(n)",
+    "certa": {
+      "texto": "1\n2\n4",
+      "porque": "No 3, o `continue` pula o `print` e o loop segue. No 5, o `break` encerra tudo antes de imprimir."
+    },
+    "erradas": [
+      {
+        "texto": "1\n2",
+        "porque": "Isso seria um `break` no 3. O `continue` pula só aquela volta, então o 4 ainda aparece."
+      },
+      {
+        "texto": "1\n2\n4\n5",
+        "porque": "O `break` vem antes do `print`. Quando `n` vale 5, o loop acaba sem imprimir."
+      },
+      {
+        "texto": "1\n2\n3\n4",
+        "porque": "No 3, o `continue` volta para o início do loop e o `print` daquela volta não roda."
+      }
+    ]
+  },
+  {
+    "id": "loops-acumulador",
+    "secao": "loops",
+    "tipo": "complete",
+    "enunciado": "Qual linha completa o código para ele mostrar a soma das notas?",
+    "aula": "aula-loops-acumulador",
+    "codigo": "notas = [7, 9, 8]\n____\nfor nota in notas:\n    total += nota\nprint(total)",
+    "certa": {
+      "texto": "total = 0",
+      "porque": "O acumulador começa em 0, uma vez só, antes do loop. A cada volta ele recebe mais uma nota."
+    },
+    "erradas": [
+      {
+        "texto": "total = notas[0]",
+        "porque": "A primeira nota entraria duas vezes: uma aqui e outra na primeira volta. Daria 31."
+      },
+      {
+        "texto": "total = \"\"",
+        "porque": "Isso é um texto vazio. O Python não soma texto com número e lança `TypeError`."
+      },
+      {
+        "texto": "total = notas",
+        "porque": "Aí `total` seria a própria lista, e somar um número a uma lista lança `TypeError`."
+      }
+    ],
+    "mostra": "24"
+  },
+  {
+    "id": "loops-while-infinito",
+    "secao": "loops",
+    "tipo": "erro",
+    "enunciado": "Este código imprime 3 sem parar e nunca chega no `Fim!`. O que falta nele?",
+    "aula": "aula-loops-cuidado",
+    "codigo": "n = 3\nwhile n > 0:\n    print(n)\nprint(\"Fim!\")",
+    "certa": {
+      "texto": "Diminuir `n` dentro do loop",
+      "porque": "Nada muda o `n`, então `n > 0` é sempre `True`. Com `n -= 1` depois do `print`, ele mostra 3, 2, 1 e sai."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar a condição por `n < 0`",
+        "porque": "Com `n` valendo 3, a condição já começaria em `False` e o bloco não rodaria nenhuma vez."
+      },
+      {
+        "texto": "Pôr um `break` depois do `print(n)`",
+        "porque": "O loop acabaria, mas logo na primeira volta: só o 3 apareceria."
+      },
+      {
+        "texto": "Pôr o `print(\"Fim!\")` dentro do loop",
+        "porque": "O loop continuaria infinito, agora repetindo o 3 e o `Fim!`."
+      }
+    ],
+    "lanca": "SaidaLonga"
+  },
+  {
+    "id": "loops-for-ou-while",
+    "secao": "loops",
+    "tipo": "quando",
+    "enunciado": "Um programa pede a senha de novo até a pessoa acertar. Qual estrutura combina melhor?",
+    "aula": "aula-loops-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`while`",
+      "porque": "Não dá para saber quantas tentativas serão. O que você sabe é a hora de parar: quando a senha bater."
+    },
+    "erradas": [
+      {
+        "texto": "`for` com `range(10)`",
+        "porque": "Pararia na décima tentativa, mesmo com a senha errada. Serve quando existe um limite de tentativas."
+      },
+      {
+        "texto": "`if`",
+        "porque": "O `if` confere uma vez só. Quem erra não ganha outra chance."
+      }
+    ]
+  },
+  {
+    "id": "modulos-diferenca-de-datas",
+    "secao": "modulos",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-modulos-definicao",
+    "codigo": "from datetime import date\n\nfalta = date(2026, 12, 25) - date(2026, 12, 20)\nprint(falta.days)",
+    "certa": {
+      "texto": "5",
+      "porque": "Subtrair datas dá a distância entre elas: do dia 20 ao dia 25 passam 5 dias."
+    },
+    "erradas": [
+      {
+        "texto": "6",
+        "porque": "Seria contar também o próprio dia 20. A subtração conta quantos dias passaram."
+      },
+      {
+        "texto": "5 days, 0:00:00",
+        "porque": "É o que apareceria sem o `.days`: o objeto inteiro, não só o número."
+      },
+      {
+        "texto": "-5",
+        "porque": "Seria a conta ao contrário, da data menor menos a maior."
+      }
+    ]
+  },
+  {
+    "id": "modulos-usar-o-import",
+    "secao": "modulos",
+    "tipo": "complete",
+    "enunciado": "Com este `import`, como calcular a raiz de 16?",
+    "aula": "aula-modulos-formas",
+    "codigo": "import math\n\nprint(____)",
+    "certa": {
+      "texto": "math.sqrt(16)",
+      "porque": "`import math` traz o módulo inteiro. A função fica dentro dele, então o nome vem com `math.` na frente."
+    },
+    "erradas": [
+      {
+        "texto": "sqrt(16)",
+        "porque": "Só funcionaria com `from math import sqrt`. Do jeito que está, dá `NameError`."
+      },
+      {
+        "texto": "math(16)",
+        "porque": "`math` é o módulo, não uma função. Chamar um módulo lança `TypeError`."
+      },
+      {
+        "texto": "math.sqrt",
+        "porque": "Sem parênteses, você mostra a função em vez de usá-la."
+      }
+    ],
+    "mostra": "4.0"
+  },
+  {
+    "id": "modulos-dumps-ou-loads",
+    "secao": "modulos",
+    "tipo": "erro",
+    "enunciado": "O objetivo é transformar o dicionário em texto JSON, mas dá `TypeError`. Como corrigir?",
+    "aula": "aula-modulos-json",
+    "codigo": "import json\n\ndados = {\"nome\": \"Ana\"}\ntexto = json.loads(dados)\nprint(texto)",
+    "certa": {
+      "texto": "Trocar `loads` por `dumps`",
+      "porque": "`dumps` vai do dado para o texto. O `loads` faz o caminho contrário e por isso esperava receber um texto."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar `loads` por `load`",
+        "porque": "O `load` também lê JSON, só que de um arquivo aberto. O caminho continua invertido."
+      },
+      {
+        "texto": "Trocar por `str(dados)`",
+        "porque": "Sai um texto, mas com aspas simples. Isso não é JSON válido, e outros programas não leem."
+      },
+      {
+        "texto": "Tirar o `import json`",
+        "porque": "Aí o nome `json` nem existiria, e o erro viraria `NameError`."
+      }
+    ],
+    "lanca": "TypeError"
+  },
+  {
+    "id": "modulos-sortear-nome",
+    "secao": "modulos",
+    "tipo": "quando",
+    "enunciado": "Você quer sortear um nome da lista `alunos`, sem mudar a lista. O que usar?",
+    "aula": "aula-modulos-sorteio",
+    "codigo": "",
+    "certa": {
+      "texto": "`random.choice(alunos)`",
+      "porque": "Devolve um item qualquer e deixa a lista como estava."
+    },
+    "erradas": [
+      {
+        "texto": "`random.shuffle(alunos)`",
+        "porque": "Embaralha a própria lista e devolve `None`. Não escolhe ninguém."
+      },
+      {
+        "texto": "`random.randint(alunos)`",
+        "porque": "O `randint` sorteia um inteiro entre dois números. Não aceita uma lista."
+      }
+    ]
+  },
+  {
+    "id": "operadores-divisao-e-resto",
+    "secao": "operadores",
+    "tipo": "aparece",
+    "enunciado": "São 20 fotos em páginas de 6. O que aparece ao rodar?",
+    "aula": "aula-operadores-resto",
+    "codigo": "print(20 // 6, 20 % 6)",
+    "certa": {
+      "texto": "3 2",
+      "porque": "O 6 cabe 3 vezes inteiras no 20, que dá 18. Sobram 2."
+    },
+    "erradas": [
+      {
+        "texto": "2 3",
+        "porque": "A ordem está trocada: o `//` vem primeiro e diz quantas vezes cabe."
+      },
+      {
+        "texto": "3.33 2",
+        "porque": "Quem devolve casa decimal é o `/`. O `//` descarta essa parte."
+      },
+      {
+        "texto": "4 2",
+        "porque": "O `//` não arredonda para cima. A quarta página não ficaria cheia."
+      }
+    ]
+  },
+  {
+    "id": "operadores-numero-par",
+    "secao": "operadores",
+    "tipo": "complete",
+    "enunciado": "Qual condição faz o código mostrar só os números pares?",
+    "aula": "aula-operadores-resto",
+    "codigo": "for n in [7, 8, 10]:\n    if ____:\n        print(n)",
+    "certa": {
+      "texto": "n % 2 == 0",
+      "porque": "Par é quem divide por 2 sem sobrar nada, ou seja, com resto 0."
+    },
+    "erradas": [
+      {
+        "texto": "n % 2",
+        "porque": "O resto do 7 é 1, que conta como verdadeiro. Mostraria justamente os ímpares."
+      },
+      {
+        "texto": "n / 2",
+        "porque": "A metade do 7 é 3.5, que também conta como verdadeiro. Mostraria todos."
+      },
+      {
+        "texto": "n // 2 == 0",
+        "porque": "Isso pergunta se o 2 cabe zero vezes no número. Só valeria para 0 e 1."
+      }
+    ],
+    "mostra": "8\n10"
+  },
+  {
+    "id": "operadores-or-incompleto",
+    "secao": "operadores",
+    "tipo": "erro",
+    "enunciado": "É terça, mas o código mostra `fim de semana`. Por quê?",
+    "aula": "aula-operadores-cuidado",
+    "codigo": "dia = \"terça\"\nif dia == \"sábado\" or \"domingo\":\n    print(\"fim de semana\")",
+    "certa": {
+      "texto": "`\"domingo\"` sozinho conta como verdadeiro",
+      "porque": "O `or` recebe duas perguntas separadas, e a segunda é só um texto não vazio. O certo é `dia == \"sábado\" or dia == \"domingo\"`."
+    },
+    "erradas": [
+      {
+        "texto": "O `or` deveria ser `and`",
+        "porque": "Nenhum dia é sábado e domingo ao mesmo tempo. Trocar o operador não conserta a pergunta."
+      },
+      {
+        "texto": "O `==` deveria ser `=`",
+        "porque": "O `=` guarda um valor, não compara. Dentro do `if`, daria erro de sintaxe."
+      },
+      {
+        "texto": "Falta um `else`",
+        "porque": "O `else` cuida do caso falso, mas aqui a condição nunca é falsa."
+      }
+    ]
+  },
+  {
+    "id": "operadores-duas-exigencias",
+    "secao": "operadores",
+    "tipo": "quando",
+    "enunciado": "O brinquedo aceita quem tem 12 anos ou mais e pelo menos 1,40 m. Qual condição libera a entrada?",
+    "aula": "aula-operadores-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`idade >= 12 and altura >= 1.40`",
+      "porque": "As duas exigências precisam valer juntas, então é `and`. O `>=` inclui quem está bem no limite."
+    },
+    "erradas": [
+      {
+        "texto": "`idade >= 12 or altura >= 1.40`",
+        "porque": "Com `or`, bastaria cumprir uma: uma criança alta de 9 anos entraria."
+      },
+      {
+        "texto": "`idade > 12 and altura > 1.40`",
+        "porque": "O `>` barra quem tem exatamente 12 anos ou exatamente 1,40 m."
+      }
+    ]
+  },
+  {
+    "id": "padroes-hint-nao-converte",
+    "secao": "padroes",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-padroes-cuidado",
+    "codigo": "def dobro(n: int) -> int:\n    return n * 2\n\nprint(dobro(\"5\"))",
+    "certa": {
+      "texto": "55",
+      "porque": "O `int` é só uma anotação. Chegou um texto, e texto vezes 2 repete o texto."
+    },
+    "erradas": [
+      {
+        "texto": "10",
+        "porque": "O hint não converte. Para virar número, seria preciso um `int(n)` dentro da função."
+      },
+      {
+        "texto": "Dá erro: TypeError",
+        "porque": "O Python não confere as anotações ao rodar. E multiplicar texto por inteiro é permitido."
+      },
+      {
+        "texto": "5",
+        "porque": "O `* 2` age sobre o texto: ele aparece duas vezes, grudado."
+      }
+    ]
+  },
+  {
+    "id": "padroes-walrus",
+    "secao": "padroes",
+    "tipo": "complete",
+    "enunciado": "O que falta para guardar o tamanho em `n` e testar ao mesmo tempo?",
+    "aula": "aula-padroes-definicao",
+    "codigo": "itens = [\"a\", \"b\", \"c\"]\nif ____:\n    print(n)",
+    "certa": {
+      "texto": "(n := len(itens)) > 2",
+      "porque": "Os parênteses fazem o `:=` guardar o tamanho primeiro. Só depois vem a comparação."
+    },
+    "erradas": [
+      {
+        "texto": "n := len(itens) > 2",
+        "porque": "Sem parênteses, `n` guarda o resultado da comparação. Apareceria `True`, não 3."
+      },
+      {
+        "texto": "n = len(itens) > 2",
+        "porque": "O `=` comum não pode ficar dentro de um `if`. Dá erro de sintaxe."
+      },
+      {
+        "texto": "n == len(itens) > 2",
+        "porque": "O `==` só compara, e `n` ainda não existe. Dá `NameError`."
+      }
+    ],
+    "mostra": "3"
+  },
+  {
+    "id": "padroes-docstring-no-lugar",
+    "secao": "padroes",
+    "tipo": "erro",
+    "enunciado": "A função tem uma docstring, mas aparece `None`. Como corrigir?",
+    "aula": "aula-padroes-definicao",
+    "codigo": "def area(base, altura):\n    resultado = base * altura\n    \"\"\"Área de um retângulo.\"\"\"\n    return resultado\n\nprint(area.__doc__)",
+    "certa": {
+      "texto": "Pôr o texto na primeira linha da função",
+      "porque": "Só conta como docstring o texto que vem antes de qualquer outra instrução. Depois disso, é um texto solto que ninguém guarda."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar as aspas triplas por `#`",
+        "porque": "Comentário é ignorado pelo Python. Nunca aparece em `__doc__`."
+      },
+      {
+        "texto": "Pôr o texto acima do `def`",
+        "porque": "Ali ele não pertence à função."
+      },
+      {
+        "texto": "Usar `area().__doc__`",
+        "porque": "Isso chamaria a função, sem os argumentos que ela exige."
+      }
+    ]
+  },
+  {
+    "id": "padroes-explicar-o-porque",
+    "secao": "padroes",
+    "tipo": "quando",
+    "enunciado": "Uma linha soma 3 horas porque o servidor usa outro fuso. Onde registrar esse motivo?",
+    "aula": "aula-padroes-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "Num comentário `#` junto da linha",
+      "porque": "O motivo interessa a quem for mexer naquela linha. É para isso que o comentário serve: o porquê."
+    },
+    "erradas": [
+      {
+        "texto": "Na docstring",
+        "porque": "Ela é para quem usa a função e não vai ler o corpo."
+      },
+      {
+        "texto": "Num type hint",
+        "porque": "Ele só diz o tipo do valor. Não explica decisão nenhuma."
+      }
+    ]
+  },
+  {
+    "id": "pegadinhas-funcao-muda-a-lista",
+    "secao": "pegadinhas",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-pegadinhas-funcao",
+    "codigo": "def limpar(lista):\n    lista.clear()\n\nnums = [1, 2]\nlimpar(nums)\nprint(nums)",
+    "certa": {
+      "texto": "[]",
+      "porque": "`lista` e `nums` apontam para a mesma lista. O `clear()` esvazia o objeto, e os dois nomes veem isso."
+    },
+    "erradas": [
+      {
+        "texto": "[1, 2]",
+        "porque": "Seria assim se a função recebesse uma cópia. Ela recebe a própria lista."
+      },
+      {
+        "texto": "None",
+        "porque": "A função devolve `None`, mas esse resultado não foi guardado em `nums`."
+      }
+    ]
+  },
+  {
+    "id": "pegadinhas-copiar-lista",
+    "secao": "pegadinhas",
+    "tipo": "complete",
+    "enunciado": "Qual linha faz `b` ser uma lista separada, para `a` não mudar?",
+    "aula": "aula-pegadinhas-definicao",
+    "codigo": "a = [1, 2]\n____\nb.append(3)\nprint(a)",
+    "certa": {
+      "texto": "b = a.copy()",
+      "porque": "O `.copy()` cria outra lista com os mesmos itens. O `append` em `b` não chega em `a`."
+    },
+    "erradas": [
+      {
+        "texto": "b = a",
+        "porque": "Os dois nomes passam a apontar para a mesma lista, e o 3 aparece em `a` também."
+      },
+      {
+        "texto": "b = (a)",
+        "porque": "Parênteses em volta não criam nada. É o mesmo que `b = a`."
+      },
+      {
+        "texto": "b == a.copy()",
+        "porque": "O `==` compara em vez de guardar, e `b` ainda não existe. Dá `NameError`."
+      }
+    ],
+    "mostra": "[1, 2]"
+  },
+  {
+    "id": "pegadinhas-padrao-mutavel",
+    "secao": "pegadinhas",
+    "tipo": "erro",
+    "enunciado": "A segunda chamada deveria mostrar `['b']`, mas mostra `['a', 'b']`. Como corrigir?",
+    "aula": "aula-pegadinhas-definicao",
+    "codigo": "def adicionar(item, lista=[]):\n    lista.append(item)\n    return lista\n\nprint(adicionar(\"a\"))\nprint(adicionar(\"b\"))",
+    "certa": {
+      "texto": "Usar `lista=None` e criar a lista dentro da função",
+      "porque": "O valor padrão é criado uma vez só, no `def`. Criando dentro da função, cada chamada ganha uma lista nova."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar `lista=[]` por `lista=list()`",
+        "porque": "O `list()` também roda uma vez só, no `def`. O problema continua igual."
+      },
+      {
+        "texto": "Devolver `lista.copy()`",
+        "porque": "Quem chamou recebe uma cópia, mas a lista padrão continua acumulando."
+      },
+      {
+        "texto": "Chamar `lista.clear()` depois do `append`",
+        "porque": "Esvaziaria a lista antes de devolver. As duas chamadas mostrariam `[]`."
+      }
+    ]
+  },
+  {
+    "id": "pegadinhas-comparar-com-none",
+    "secao": "pegadinhas",
+    "tipo": "quando",
+    "enunciado": "`desconto` pode ser `None` (não informado) ou um número, inclusive 0. Como testar se ele não foi informado?",
+    "aula": "aula-pegadinhas-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`if desconto is None`",
+      "porque": "Só existe um `None`, e o `is` pergunta exatamente se é ele. O 0 continua sendo um desconto válido."
+    },
+    "erradas": [
+      {
+        "texto": "`if not desconto`",
+        "porque": "O 0 também conta como falso. Um desconto zero seria tratado como não informado."
+      },
+      {
+        "texto": "`if desconto == \"None\"`",
+        "porque": "Isso compara com um texto de quatro letras, não com o valor `None`."
+      }
+    ]
+  },
+  {
+    "id": "strings-fatia",
+    "secao": "strings",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-strings-fatias",
+    "codigo": "palavra = \"python\"\nprint(palavra[1:4])",
+    "certa": {
+      "texto": "yth",
+      "porque": "A fatia começa no índice 1, que é a segunda letra, e para antes do 4: posições 1, 2 e 3."
+    },
+    "erradas": [
+      {
+        "texto": "ytho",
+        "porque": "O fim fica de fora. A letra do índice 4 não entra."
+      },
+      {
+        "texto": "pyt",
+        "porque": "A contagem começa em 0. O índice 1 já é a segunda letra."
+      },
+      {
+        "texto": "pyth",
+        "porque": "São duas trocas: o índice 1 não é a primeira letra, e o 4 não entra."
+      }
+    ]
+  },
+  {
+    "id": "strings-limpar-email",
+    "secao": "strings",
+    "tipo": "complete",
+    "enunciado": "O e-mail foi digitado com espaços e maiúsculas. O que falta para limpar?",
+    "aula": "aula-strings-metodos",
+    "codigo": "email = \"  ANA@Email.com \"\nlimpo = ____\nprint(limpo)",
+    "certa": {
+      "texto": "email.strip().lower()",
+      "porque": "`.strip()` tira os espaços das bordas e devolve um texto. O `.lower()` age sobre ele."
+    },
+    "erradas": [
+      {
+        "texto": "email.lower()",
+        "porque": "Fica em minúsculas, mas os espaços das bordas continuam lá."
+      },
+      {
+        "texto": "email.strip",
+        "porque": "Sem parênteses, o método não é chamado. Você só está apontando para ele."
+      },
+      {
+        "texto": "strip(email).lower()",
+        "porque": "`strip` é um método do texto, não uma função solta. Dá `NameError`."
+      }
+    ],
+    "mostra": "ana@email.com"
+  },
+  {
+    "id": "strings-imutavel",
+    "secao": "strings",
+    "tipo": "erro",
+    "enunciado": "O código deveria mostrar `ANA`, mas mostra `ana`. Como corrigir?",
+    "aula": "aula-strings-cuidado",
+    "codigo": "nome = \"ana\"\nnome.upper()\nprint(nome)",
+    "certa": {
+      "texto": "Escrever `nome = nome.upper()`",
+      "porque": "`.upper()` não muda o texto original. Ele devolve um novo, que precisa ser guardado."
+    },
+    "erradas": [
+      {
+        "texto": "Escrever `nome.upper` sem parênteses",
+        "porque": "Aí o método nem seria chamado."
+      },
+      {
+        "texto": "Escrever `nome[0] = \"A\"`",
+        "porque": "Texto é imutável: trocar uma letra pelo índice lança `TypeError`."
+      },
+      {
+        "texto": "Escrever `upper(nome)`",
+        "porque": "`upper` é um método do texto, não uma função solta. Daria `NameError`."
+      }
+    ]
+  },
+  {
+    "id": "strings-juntar-lista",
+    "secao": "strings",
+    "tipo": "quando",
+    "enunciado": "Você tem `[\"pão\", \"leite\", \"café\"]` e quer o texto `pão, leite, café`. O que usar?",
+    "aula": "aula-strings-metodos",
+    "codigo": "",
+    "certa": {
+      "texto": "`\", \".join(lista)`",
+      "porque": "O separador vem antes do ponto e entra só entre os itens, sem sobrar vírgula no fim."
+    },
+    "erradas": [
+      {
+        "texto": "`lista.join(\", \")`",
+        "porque": "Está invertido. Quem tem o método `join` é o texto, não a lista."
+      },
+      {
+        "texto": "`str(lista)`",
+        "porque": "Viraria o texto com colchetes e aspas: `['pão', 'leite', 'café']`."
+      },
+      {
+        "texto": "`lista.split(\", \")`",
+        "porque": "O `split` faz o caminho contrário, de texto para lista, e só existe em textos."
+      }
+    ]
+  },
+  {
+    "id": "tuplas-set-sem-repetidos",
+    "secao": "tuplas",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-tuplas-definicao",
+    "codigo": "numeros = {1, 2, 2, 3, 3, 3}\nprint(len(numeros))",
+    "certa": {
+      "texto": "3",
+      "porque": "O `set` guarda cada valor uma vez só: 1, 2 e 3. O tamanho é 3."
+    },
+    "erradas": [
+      {
+        "texto": "6",
+        "porque": "Seria o tamanho de uma lista. O `set` descarta os repetidos ao ser criado."
+      },
+      {
+        "texto": "1",
+        "porque": "Conta quantos valores diferentes existem, não quantos aparecem sem repetição."
+      },
+      {
+        "texto": "{1, 2, 3}",
+        "porque": "Esse é o conteúdo do `set`. O `len()` devolve a quantidade."
+      }
+    ]
+  },
+  {
+    "id": "tuplas-trocar-valores",
+    "secao": "tuplas",
+    "tipo": "complete",
+    "enunciado": "Qual linha troca os valores de `a` e `b`?",
+    "aula": "aula-tuplas-desempacotar",
+    "codigo": "a = 1\nb = 2\n____\nprint(a, b)",
+    "certa": {
+      "texto": "a, b = b, a",
+      "porque": "O lado direito vira a tupla `(2, 1)` antes de qualquer variável mudar. Depois cada nome recebe a sua parte."
+    },
+    "erradas": [
+      {
+        "texto": "a = b; b = a",
+        "porque": "Depois de `a = b`, o 1 já se perdeu. Os dois ficariam com 2."
+      },
+      {
+        "texto": "a, b = a, b",
+        "porque": "Cada um recebe o próprio valor de volta. Nada muda."
+      },
+      {
+        "texto": "iguais = (a, b) == (b, a)",
+        "porque": "O `==` só compara as duas tuplas. Nenhuma variável é trocada."
+      }
+    ],
+    "mostra": "2 1"
+  },
+  {
+    "id": "tuplas-imutavel",
+    "secao": "tuplas",
+    "tipo": "erro",
+    "enunciado": "O código lança `TypeError`. Como mudar o `x` do ponto para 5?",
+    "aula": "aula-tuplas-definicao",
+    "codigo": "ponto = (3, 4)\nponto[0] = 5\nprint(ponto)",
+    "certa": {
+      "texto": "Criar outra tupla: `ponto = (5, ponto[1])`",
+      "porque": "Tupla não muda depois de criada. O nome `ponto` pode receber uma tupla nova."
+    },
+    "erradas": [
+      {
+        "texto": "Usar `ponto.append(5)`",
+        "porque": "Tupla não tem `append`. E, se tivesse, o 5 iria para o fim."
+      },
+      {
+        "texto": "Trocar `=` por `==`",
+        "porque": "O erro some, mas só porque aí é uma pergunta. O ponto continua `(3, 4)`."
+      },
+      {
+        "texto": "Usar `ponto.x = 5`",
+        "porque": "As posições de uma tupla não têm nome. Daria `AttributeError`."
+      }
+    ],
+    "lanca": "TypeError"
+  },
+  {
+    "id": "tuplas-qual-colecao",
+    "secao": "tuplas",
+    "tipo": "quando",
+    "enunciado": "Um evento tem 50 mil ingressos vendidos. Na porta, o programa confere se cada código está entre eles. Onde guardar os códigos?",
+    "aula": "aula-tuplas-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`set`",
+      "porque": "Ele responde \"está aqui?\" sem percorrer tudo, e ainda impede código repetido. A ordem não importa."
+    },
+    "erradas": [
+      {
+        "texto": "lista",
+        "porque": "Funciona, mas a cada pessoa o Python compara código por código, até 50 mil vezes."
+      },
+      {
+        "texto": "tupla",
+        "porque": "Procura do mesmo jeito que a lista, uma posição por vez, e não aceitaria vendas novas."
+      }
+    ]
+  },
+  {
+    "id": "variaveis-copia-do-valor",
+    "secao": "variaveis",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-variaveis-atribuicao",
+    "codigo": "a = 5\nb = a\na = 8\nprint(b)",
+    "certa": {
+      "texto": "5",
+      "porque": "`b` recebeu o 5 naquele momento. Mudar `a` depois não mexe em `b`."
+    },
+    "erradas": [
+      {
+        "texto": "8",
+        "porque": "`b = a` não cria um vínculo entre os nomes. Ele entrega o valor que `a` tinha na hora."
+      },
+      {
+        "texto": "a",
+        "porque": "Sem aspas, `a` é o nome da variável. O Python usa o valor dela, não a letra."
+      },
+      {
+        "texto": "13",
+        "porque": "Nada foi somado. A última linha de `a` troca o valor, não acrescenta."
+      }
+    ]
+  },
+  {
+    "id": "variaveis-converter-antes",
+    "secao": "variaveis",
+    "tipo": "complete",
+    "enunciado": "A idade veio do `input()`. Qual linha calcula a idade no próximo aniversário?",
+    "aula": "aula-variaveis-cuidado",
+    "codigo": "idade = \"22\"\n____\nprint(proxima)",
+    "certa": {
+      "texto": "proxima = int(idade) + 1",
+      "porque": "`int(idade)` transforma o texto em número, e só então o `+ 1` vira uma soma."
+    },
+    "erradas": [
+      {
+        "texto": "proxima = idade + 1",
+        "porque": "`idade` ainda é texto. Somar texto com número lança `TypeError`."
+      },
+      {
+        "texto": "proxima = idade + \"1\"",
+        "porque": "Entre dois textos, o `+` cola. Daria 221."
+      },
+      {
+        "texto": "proxima = int(idade + 1)",
+        "porque": "A soma dentro dos parênteses roda antes do `int()`, então o `TypeError` acontece do mesmo jeito."
+      }
+    ],
+    "mostra": "23"
+  },
+  {
+    "id": "variaveis-int-com-decimal",
+    "secao": "variaveis",
+    "tipo": "erro",
+    "enunciado": "Este código lança `ValueError`. Qual é a correção?",
+    "aula": "aula-variaveis-cuidado",
+    "codigo": "preco = \"3.90\"\ntotal = int(preco) * 2\nprint(total)",
+    "certa": {
+      "texto": "Trocar `int` por `float`",
+      "porque": "O texto tem casa decimal, e `int()` só aceita texto de número inteiro. `float(\"3.90\")` funciona."
+    },
+    "erradas": [
+      {
+        "texto": "Tirar o `int()`",
+        "porque": "O erro some, mas o resultado fica errado: texto vezes 2 repete o texto, `3.903.90`."
+      },
+      {
+        "texto": "Trocar `int` por `round`",
+        "porque": "`round()` arredonda números. Com texto, lança `TypeError`."
+      },
+      {
+        "texto": "Trocar `* 2` por `+ preco`",
+        "porque": "O problema acontece antes da conta, na hora de converter."
+      }
+    ],
+    "lanca": "ValueError"
+  },
+  {
+    "id": "variaveis-tipo-do-cep",
+    "secao": "variaveis",
+    "tipo": "quando",
+    "enunciado": "Você vai guardar o CEP 01310-100. Qual tipo usar?",
+    "aula": "aula-variaveis-escolher",
+    "codigo": "",
+    "certa": {
+      "texto": "`str`",
+      "porque": "Ninguém faz conta com CEP, e texto preserva o zero da frente e o traço."
+    },
+    "erradas": [
+      {
+        "texto": "`int`",
+        "porque": "Número inteiro não guarda zero à esquerda nem traço. O 01310 viraria 1310."
+      },
+      {
+        "texto": "`float`",
+        "porque": "É para medidas com casa decimal. O zero da frente também se perderia."
+      }
+    ]
+  }
+]

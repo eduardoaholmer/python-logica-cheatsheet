@@ -1,0 +1,73 @@
+<div class="aula-parte" id="aula-listas-pense">
+  <h3>Pense assim</h3>
+  <p>Uma fileira de armários numerados a partir do 0. Você abre pelo número, troca o que está dentro, põe um armário novo no fim ou tira um do meio. Quando sai um do meio, os seguintes andam uma casa, e o número deles muda.</p>
+</div>
+
+<div class="aula-parte" id="aula-listas-definicao">
+  <h3>Definição</h3>
+  <p>Uma lista guarda itens <strong>em ordem</strong> e pode ser <strong>alterada</strong>. O índice é a distância até o começo: o primeiro está a 0 passos. Por isso uma lista de 4 itens vai do índice 0 ao 3, e o 4 não existe.</p>
+</div>
+
+<div class="aula-parte" id="aula-listas-lugar">
+  <h3>Muda a lista ou devolve outra?</h3>
+  <p>Essa é a pergunta mais importante sobre qualquer operação com listas:</p>
+  <table>
+    <tr><th>Muda a própria lista</th><th>Devolve uma nova</th></tr>
+    <tr><td><code>lista.sort()</code></td><td><code>sorted(lista)</code></td></tr>
+    <tr><td><code>lista.reverse()</code></td><td><code>lista[::-1]</code></td></tr>
+    <tr><td><code>lista.append(x)</code></td><td><code>lista + [x]</code></td></tr>
+    <tr><td><code>lista.extend(outra)</code></td><td><code>lista + outra</code></td></tr>
+  </table>
+  <pre><code class="language-python">nums = [3, 1, 2]
+sorted(nums)  # → [1, 2, 3]
+nums          # → [3, 1, 2]  — intacta
+nums.sort()
+nums          # → [1, 2, 3]  — mudou</code></pre>
+  <p>Quem muda a própria lista devolve <code>None</code>, justamente para lembrar que não há lista nova.</p>
+</div>
+
+<div class="aula-parte" id="aula-listas-percorrer">
+  <h3>Sem e com o for direto</h3>
+  <p>Quem vem de outra linguagem costuma percorrer pelos índices:</p>
+  <pre><code class="language-python">nomes = ["Ana", "Bruno"]
+for i in range(len(nomes)):
+    print(nomes[i])
+# → Ana Bruno</code></pre>
+  <p>O <code>for</code> já entrega o item, sem índice para errar:</p>
+  <pre><code class="language-python">nomes = ["Ana", "Bruno"]
+for nome in nomes:
+    print(nome)
+# → Ana Bruno</code></pre>
+  <p>Precisa da posição também? <code>enumerate(nomes)</code> entrega os dois.</p>
+</div>
+
+<div class="aula-parte" id="aula-listas-juntar">
+  <h3>append ou extend?</h3>
+  <p><code>append</code> põe <strong>um item</strong> no fim, seja ele qual for. Se o item for uma lista, ela entra inteira, como lista dentro da lista:</p>
+  <pre><code class="language-python">a = [1, 2]
+a.append([3, 4])
+a  # → [1, 2, [3, 4]]
+
+b = [1, 2]
+b.extend([3, 4])
+b  # → [1, 2, 3, 4]</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-listas-cuidado">
+  <h3>Cuidado: guardar o resultado do append</h3>
+  <p>Parece natural escrever <code>lista = lista.append(x)</code>, mas o <code>append</code> devolve <code>None</code>, e a lista se perde:</p>
+  <pre><code class="language-python">frutas = ["uva"]
+frutas = frutas.append("pera")
+print(frutas)  # → None</code></pre>
+  <p>O certo é só <code>frutas.append("pera")</code>, sem o <code>=</code>. É o contrário das strings, em que guardar é obrigatório.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-listas-decorar">
+  <h3>Para decorar</h3>
+  <p><code>.sort()</code> muda e devolve <code>None</code>. <code>sorted()</code> devolve outra e não mexe na sua.</p>
+</div>
+
+<div class="aula-parte" id="aula-listas-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/datastructures.html#more-on-lists" target="_blank" rel="noopener noreferrer">Tutorial oficial: mais sobre listas</a></p>
+</div>

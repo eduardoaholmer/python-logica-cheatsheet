@@ -1,4 +1,5 @@
 import json
+from itertools import groupby
 
 import pytest
 from conftest import ler_pagina
@@ -28,9 +29,13 @@ def test_codigo_inicial_nao_passa(ex):
     assert not resultado["passou"]
 
 
-def test_um_desafio_por_secao_de_conteudo():
+def test_tres_desafios_por_secao_do_facil_ao_dificil():
+    niveis = [
+        (secao, [ex["nivel"] for ex in grupo])
+        for secao, grupo in groupby(EXERCICIOS, key=lambda ex: ex["secao"])
+    ]
     secoes = [s["id"] for s in ler_pagina().secoes if s["id"] != "resumo"]
-    assert [ex["secao"] for ex in EXERCICIOS] == secoes
+    assert niveis == [(secao, ["fácil", "médio", "difícil"]) for secao in secoes]
 
 
 def test_ids_unicos_e_niveis_validos():

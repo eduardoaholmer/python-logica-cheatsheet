@@ -1,0 +1,85 @@
+<div class="aula-parte" id="aula-erros-pense">
+  <h3>Pense assim</h3>
+  <p>Você sai para comprar pão já sabendo o que fazer se a padaria estiver fechada: ir ao mercado. Você não impede a padaria de fechar, só decide antes qual é o plano B.</p>
+  <p><code>try</code> é ir à padaria. <code>except</code> é o plano B, e ele vale para <strong>aquele</strong> problema. Se o pneu furar no caminho, é outro plano.</p>
+</div>
+
+<div class="aula-parte" id="aula-erros-definicao">
+  <h3>Definição</h3>
+  <p>Quando algo dá errado, o Python lança uma <strong>exceção</strong>: um objeto com o tipo do problema e uma mensagem. Ela interrompe o código e sobe, de função em função, até achar um <code>except</code> do mesmo tipo. Se ninguém tratar, o programa para e mostra o erro.</p>
+</div>
+
+<div class="aula-parte" id="aula-erros-ler">
+  <h3>Como ler uma mensagem de erro</h3>
+  <p>Comece pela <strong>última linha</strong>: ela diz o tipo e o motivo. Em <code>ValueError: invalid literal for int() with base 10: 'dez'</code>, o tipo é <code>ValueError</code> e o motivo é que <code>'dez'</code> não vira inteiro.</p>
+  <p>Depois suba até a primeira linha que cita um arquivo <strong>seu</strong>. É ali que o problema apareceu, mesmo que a causa esteja um pouco antes.</p>
+</div>
+
+<div class="aula-parte" id="aula-erros-fluxo">
+  <h3>O que é pulado</h3>
+  <p>Na linha que falha, o Python abandona o resto do <code>try</code> e vai direto para o <code>except</code>. Depois segue a vida:</p>
+  <pre><code class="language-python">try:
+    print("1: antes")
+    numero = int("dez")
+    print("2: nunca aparece")
+except ValueError:
+    print("3: plano B")
+# → 1: antes
+# → 3: plano B
+print("4: continua")  # → 4: continua</code></pre>
+  <p>Por isso, deixe dentro do <code>try</code> só a linha que pode falhar. Fica claro o que você está prevendo.</p>
+</div>
+
+<div class="aula-parte" id="aula-erros-prevenir">
+  <h3>Sem e com try</h3>
+  <p>Dá para tentar prever tudo com <code>if</code>, mas sempre escapa um caso. Aqui, o sinal de menos:</p>
+  <pre><code class="language-python">texto = "-5"
+if texto.isdigit():
+    print(int(texto))
+else:
+    print("inválido")  # → inválido</code></pre>
+  <p>Quem sabe se o texto vira número é o próprio <code>int()</code>. Deixe ele tentar:</p>
+  <pre><code class="language-python">texto = "-5"
+try:
+    print(int(texto))  # → -5
+except ValueError:
+    print("inválido")</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-erros-comparacao">
+  <h3>if ou try?</h3>
+  <table>
+    <tr><th></th><th><code>if</code> antes</th><th><code>try / except</code></th></tr>
+    <tr><td>Bom quando</td><td>a pergunta é simples e completa</td><td>só dá para saber tentando</td></tr>
+    <tr><td>Exemplo</td><td><code>if b != 0</code></td><td><code>int(texto)</code>, abrir um arquivo</td></tr>
+    <tr><td>Risco</td><td>esquecer um caso</td><td>capturar erro demais</td></tr>
+  </table>
+</div>
+
+<div class="aula-parte" id="aula-erros-avisar">
+  <h3>raise: quando o erro é uma regra sua</h3>
+  <p>O Python não sabe que saque maior que o saldo é proibido. Quem sabe é você. Com <code>raise</code>, a função se recusa a continuar e obriga quem chamou a lidar com isso. Um <code>print</code> de aviso não faria isso: a função seguiria e devolveria algo como se estivesse tudo certo.</p>
+</div>
+
+<div class="aula-parte" id="aula-erros-cuidado">
+  <h3>Cuidado: o except que esconde o defeito</h3>
+  <p><code>except Exception</code> captura tudo, inclusive o seu erro de digitação. O programa não quebra, só passa a mentir:</p>
+  <pre><code class="language-python">def media(notas):
+    try:
+        return sum(nota) / len(notas)  # faltou o "s" em notas
+    except Exception:
+        return 0
+
+media([8, 10])  # → 0  — deveria ser 9.0</code></pre>
+  <p>Com <code>except ZeroDivisionError</code>, o <code>NameError</code> apareceria na primeira execução, e você corrigiria em segundos.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-erros-decorar">
+  <h3>Para decorar</h3>
+  <p>Capture só o erro que você sabe resolver.</p>
+</div>
+
+<div class="aula-parte" id="aula-erros-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/errors.html#handling-exceptions" target="_blank" rel="noopener noreferrer">Tutorial oficial: tratamento de exceções</a></p>
+</div>

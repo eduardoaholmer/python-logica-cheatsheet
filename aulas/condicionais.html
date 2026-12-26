@@ -1,0 +1,83 @@
+<div class="aula-parte" id="aula-condicionais-pense">
+  <h3>Pense assim</h3>
+  <p>Um porteiro tem uma lista de regras e lê de cima para baixo. Na primeira que serve para você, ele age e para de ler. As de baixo nem são consultadas.</p>
+  <p>O <code>if / elif / else</code> é esse porteiro. A ordem das regras muda quem entra.</p>
+</div>
+
+<div class="aula-parte" id="aula-condicionais-definicao">
+  <h3>Definição</h3>
+  <p>Uma condicional escolhe <strong>um</strong> bloco para rodar:</p>
+  <ul>
+    <li><code>if</code> faz a primeira pergunta.</li>
+    <li><code>elif</code> só é testado se todas as perguntas de cima deram falso.</li>
+    <li><code>else</code> não tem pergunta: fica com o que sobrou.</li>
+  </ul>
+  <p>O que está recuado com 4 espaços pertence ao bloco. A primeira linha sem recuo já está fora e roda sempre.</p>
+</div>
+
+<div class="aula-parte" id="aula-condicionais-separados">
+  <h3>elif ou outro if?</h3>
+  <p>Um <code>elif</code> faz parte da mesma decisão. Um segundo <code>if</code> começa outra decisão, e aí as duas podem rodar:</p>
+  <pre><code class="language-python">def avisos(temperatura):
+    if temperatura &gt; 25:
+        print("leve água")
+    if temperatura &gt; 35:
+        print("evite o sol")
+
+avisos(38)
+# → leve água
+# → evite o sol</code></pre>
+  <p>Aqui é isso mesmo que se quer: os dois avisos valem ao mesmo tempo. Se só um pudesse aparecer, seria <code>elif</code>. O <code>else</code> pertence sempre ao <code>if</code> mais próximo com o mesmo recuo.</p>
+</div>
+
+<div class="aula-parte" id="aula-condicionais-achatar">
+  <h3>Sem e com condição combinada</h3>
+  <p>Um <code>if</code> dentro do outro funciona, mas cada nível empurra o código para a direita:</p>
+  <pre><code class="language-python">idade = 20
+tem_convite = True
+
+if idade &gt;= 18:
+    if tem_convite:
+        print("pode entrar")  # → pode entrar</code></pre>
+  <p>Se os dois precisam ser verdade, é uma pergunta só:</p>
+  <pre><code class="language-python">idade = 20
+tem_convite = True
+
+if idade &gt;= 18 and tem_convite:
+    print("pode entrar")  # → pode entrar</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-condicionais-comparacao">
+  <h3>Qual forma usar?</h3>
+  <table>
+    <tr><th>Situação</th><th>Use</th></tr>
+    <tr><td>faixas de valor, condições diferentes entre si</td><td><code>if / elif / else</code></td></tr>
+    <tr><td>escolher entre dois valores curtos</td><td>ternário</td></tr>
+    <tr><td>um mesmo valor contra várias opções fixas</td><td><code>match / case</code></td></tr>
+    <tr><td>decisões independentes, que podem acontecer juntas</td><td>vários <code>if</code></td></tr>
+  </table>
+</div>
+
+<div class="aula-parte" id="aula-condicionais-cuidado">
+  <h3>Cuidado: a ordem das perguntas</h3>
+  <p>Se a pergunta mais fácil de passar vem primeiro, as mais exigentes nunca são lidas:</p>
+  <pre><code class="language-python">nota = 9.5
+
+if nota &gt;= 6:
+    print("aprovado")
+elif nota &gt;= 9:
+    print("excelente")  # nunca chega aqui
+# → aprovado</code></pre>
+  <p>Quem tem 9 ou mais também tem 6 ou mais, então para no primeiro. Comece pela condição <strong>mais exigente</strong>.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-condicionais-decorar">
+  <h3>Para decorar</h3>
+  <p>De cima para baixo, o primeiro verdadeiro vence.</p>
+</div>
+
+<div class="aula-parte" id="aula-condicionais-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/controlflow.html#if-statements" target="_blank" rel="noopener noreferrer">Tutorial oficial: comandos if</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/controlflow.html#match-statements" target="_blank" rel="noopener noreferrer">Tutorial oficial: match e case</a></p>
+</div>

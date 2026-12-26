@@ -1,0 +1,101 @@
+<div class="aula-parte" id="aula-funcoes-pense">
+  <h3>Pense assim</h3>
+  <p>Uma receita de bolo é escrita uma vez e usada quantas vezes você quiser. Os ingredientes mudam, o passo a passo não. E escrever a receita não faz o bolo: alguém precisa ir para a cozinha.</p>
+  <p><code>def</code> escreve a receita. Os parênteses, em <code>bolo()</code>, fazem o bolo.</p>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-definicao">
+  <h3>Definição</h3>
+  <p>Uma função é um bloco com nome que só roda quando é <strong>chamado</strong>.</p>
+  <ul>
+    <li><strong>Parâmetro</strong> é o nome que aparece no <code>def</code>. Em <code>def dobro(n)</code>, é o <code>n</code>.</li>
+    <li><strong>Argumento</strong> é o valor que você passa na chamada. Em <code>dobro(5)</code>, é o 5.</li>
+    <li><code>return</code> entrega o resultado para quem chamou e <strong>encerra</strong> a função ali mesmo.</li>
+  </ul>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-retorno">
+  <h3>print mostra, return entrega</h3>
+  <p>É a confusão mais comum de quem começa. As duas funções abaixo parecem iguais no terminal, mas só uma devolve algo para continuar a conta:</p>
+  <pre><code class="language-python">def dobro_mostra(n):
+    print(n * 2)
+
+def dobro_entrega(n):
+    return n * 2
+
+dobro_entrega(5) + 1  # → 11
+
+resultado = dobro_mostra(5)  # imprime 10
+print(resultado)  # → None</code></pre>
+  <p>Função sem <code>return</code> devolve <code>None</code>. Se um <code>None</code> apareceu do nada, procure o <code>return</code> que faltou.</p>
+  <table>
+    <tr><th></th><th><code>print</code></th><th><code>return</code></th></tr>
+    <tr><td>Para quem</td><td>pessoa olhando a tela</td><td>o resto do programa</td></tr>
+    <tr><td>Dá para guardar e somar?</td><td>não</td><td>sim</td></tr>
+    <tr><td>A função continua depois?</td><td>sim</td><td>não, acaba ali</td></tr>
+  </table>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-repetir">
+  <h3>Sem e com função</h3>
+  <pre><code class="language-python"># sem função
+print(100 - 100 * 0.1)  # → 90.0
+print(250 - 250 * 0.1)  # → 225.0</code></pre>
+  <p>Se o desconto mudar, é preciso achar e corrigir cada linha. Com função, a regra mora em um lugar só:</p>
+  <pre><code class="language-python"># com função
+def com_desconto(preco, taxa=0.1):
+    return preco - preco * taxa
+
+com_desconto(100)       # → 90.0
+com_desconto(250)       # → 225.0
+com_desconto(100, 0.5)  # → 50.0</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-escopo">
+  <h3>O que nasce dentro fica dentro</h3>
+  <p>Variável criada dentro da função só existe ali. Mesmo com o nome igual, é outra:</p>
+  <pre><code class="language-python">total = 10
+
+def somar(a, b):
+    total = a + b  # outro total, só desta função
+    return total
+
+somar(1, 2)  # → 3
+total        # → 10</code></pre>
+  <p>Por isso a função recebe dados pelos parâmetros e devolve pelo <code>return</code>, em vez de mexer no que está fora.</p>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-parametros">
+  <h3>Qual parâmetro usar?</h3>
+  <table>
+    <tr><th>Escreva</th><th>Quando</th><th>Chamada</th></tr>
+    <tr><td><code>def f(x)</code></td><td>o valor é obrigatório</td><td><code>f(1)</code></td></tr>
+    <tr><td><code>def f(x=0)</code></td><td>existe um valor comum, que quase sempre serve</td><td><code>f()</code> ou <code>f(1)</code></td></tr>
+    <tr><td><code>def f(*x)</code></td><td>podem vir vários valores soltos</td><td><code>f(1, 2, 3)</code></td></tr>
+    <tr><td><code>def f(**x)</code></td><td>podem vir vários valores com nome</td><td><code>f(a=1, b=2)</code></td></tr>
+  </table>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-cuidado">
+  <h3>Cuidado: return dentro do loop</h3>
+  <p>O <code>return</code> encerra a função na hora, mesmo no meio de um <code>for</code>. Um passo de recuo muda tudo:</p>
+  <pre><code class="language-python">def tem_par(nums):
+    for n in nums:
+        if n % 2 == 0:
+            return True  # achou um, já pode parar
+    return False  # fora do for: só depois de olhar todos
+
+tem_par([1, 3, 4])  # → True
+tem_par([1, 3, 5])  # → False</code></pre>
+  <p>Se o <code>return False</code> estivesse dentro do <code>for</code>, a função desistiria já no primeiro número.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-funcoes-decorar">
+  <h3>Para decorar</h3>
+  <p><code>print</code> mostra, <code>return</code> entrega. <code>def</code> escreve a receita, <code>()</code> faz o bolo.</p>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/controlflow.html#defining-functions" target="_blank" rel="noopener noreferrer">Tutorial oficial: definindo funções</a></p>
+</div>

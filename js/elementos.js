@@ -8,6 +8,11 @@ export function el(tag, { classe, texto, ...atributos } = {}, ...filhos) {
   return no;
 }
 
+/** Texto com trechos entre crases vira texto com <code>. */
+export function comCodigo(texto) {
+  return texto.split('`').map((parte, i) => (i % 2 ? el('code', { texto: parte }) : parte));
+}
+
 export function botao(texto, classe, aoClicar) {
   const b = el('button', { type: 'button', classe, texto });
   b.addEventListener('click', aoClicar);

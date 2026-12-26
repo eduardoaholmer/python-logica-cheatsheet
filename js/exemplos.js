@@ -28,12 +28,12 @@ function botaoCopiar(titulo, lerCodigo) {
   return b;
 }
 
-/** Põe Rodar, Editar e Copiar em cada bloco de código da cola. */
-export function initExemplos() {
-  document.querySelectorAll('main pre').forEach(pre => {
+/** Põe Rodar, Editar e Copiar em cada bloco de código dentro de `raiz`. */
+export function prepararBlocos(raiz) {
+  raiz.querySelectorAll('pre').forEach(pre => {
     const code = pre.querySelector('code');
     const original = code.textContent;
-    const titulo = pre.closest('.card')?.querySelector('.tag')?.textContent.trim() ?? '';
+    const titulo = pre.closest('.card, .aula-parte')?.querySelector('.tag, h3')?.textContent.trim() ?? '';
     let editor = null;
     const lerCodigo = () => editor?.codigo ?? original;
 

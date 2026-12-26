@@ -1,0 +1,69 @@
+<div class="aula-parte" id="aula-strings-pense">
+  <h3>Pense assim</h3>
+  <p>Imagine um letreiro de loja em que cada letra fica num espaço numerado. Dá para ler a terceira letra, contar quantas são ou fotografar só um pedaço. Mas ele é soldado: para mudar uma letra, você encomenda um letreiro novo.</p>
+</div>
+
+<div class="aula-parte" id="aula-strings-definicao">
+  <h3>Definição</h3>
+  <p>Uma string é uma sequência de caracteres <strong>imutável</strong>. Imutável quer dizer que nenhum método altera o texto original: <code>.upper()</code>, <code>.replace()</code> e os outros devolvem um texto <strong>novo</strong>, e o antigo continua como estava.</p>
+</div>
+
+<div class="aula-parte" id="aula-strings-fatias">
+  <h3>Índices e fatias</h3>
+  <p>O índice conta a distância até o começo, por isso a primeira letra é a 0. Índices negativos contam a partir do fim: <code>-1</code> é a última.</p>
+  <p><code>s[início:fim]</code> segue a regra do <code>range</code>: o fim fica de fora. Se faltar um dos lados, vale a ponta do texto.</p>
+  <pre><code class="language-python">s = "Python"
+s[0:2]   # → "Py"
+s[2:]    # → "thon"
+s[-3:]   # → "hon"  — os três últimos
+s[::-1]  # → "nohtyP"  — passo -1: de trás para frente</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-strings-montar">
+  <h3>Sem e com f-string</h3>
+  <p>Montar texto com <code>+</code> exige converter cada número e cuidar de cada espaço:</p>
+  <pre><code class="language-python">nome = "Ana"
+nota = 9.456
+"Aluna " + nome + ": " + str(round(nota, 1))  # → "Aluna Ana: 9.5"</code></pre>
+  <p>Na f-string, o que está entre chaves é código, e <code>:.1f</code> pede uma casa decimal:</p>
+  <pre><code class="language-python">nome = "Ana"
+nota = 9.456
+f"Aluna {nome}: {nota:.1f}"  # → "Aluna Ana: 9.5"</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-strings-metodos">
+  <h3>Qual método resolve?</h3>
+  <table>
+    <tr><th>Quero</th><th>Use</th><th>Devolve</th></tr>
+    <tr><td>saber se um trecho existe</td><td><code>"@" in s</code></td><td><code>True</code> ou <code>False</code></td></tr>
+    <tr><td>saber onde ele está</td><td><code>s.find("@")</code></td><td>a posição, ou -1</td></tr>
+    <tr><td>separar em pedaços</td><td><code>s.split(",")</code></td><td>uma lista</td></tr>
+    <tr><td>juntar uma lista</td><td><code>",".join(lista)</code></td><td>um texto</td></tr>
+    <tr><td>limpar as bordas</td><td><code>s.strip()</code></td><td>um texto</td></tr>
+  </table>
+  <p>No <code>join</code>, quem vem antes do ponto é o <strong>separador</strong>, não a lista. Leia assim: "vírgula, junte estes itens".</p>
+  <p>Como cada método devolve um texto, dá para emendar um no outro:</p>
+  <pre><code class="language-python">"  Ana Souza ".strip().lower().split()  # → ["ana", "souza"]</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-strings-cuidado">
+  <h3>Cuidado: o resultado foi jogado fora</h3>
+  <p>Chamar o método e não guardar é o mesmo que não chamar:</p>
+  <pre><code class="language-python">cidade = "porto alegre"
+cidade.title()  # → "Porto Alegre"
+print(cidade)  # → porto alegre
+
+cidade = cidade.title()
+print(cidade)  # → Porto Alegre</code></pre>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-strings-decorar">
+  <h3>Para decorar</h3>
+  <p>Texto não muda. Guarde o que o método devolve.</p>
+</div>
+
+<div class="aula-parte" id="aula-strings-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/introduction.html#text" target="_blank" rel="noopener noreferrer">Tutorial oficial: textos, índices e fatias</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/library/stdtypes.html#string-methods" target="_blank" rel="noopener noreferrer">Referência: todos os métodos de string</a></p>
+</div>

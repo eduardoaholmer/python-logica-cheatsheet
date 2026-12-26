@@ -5,13 +5,13 @@
   <!-- Detecta tema antes de renderizar para evitar flash -->
   <script>(function(){var t=localStorage.getItem('preferred-theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cheat sheet de Python e lógica de programação em português. Exemplos que rodam no navegador e um desafio por seção.">
+  <meta name="description" content="Cheat sheet de Python e lógica de programação em português. Exemplos que rodam no navegador, aulas curtas, perguntas com revisão e 48 desafios.">
   <title>Python + Lógica — Cola</title>
   <link rel="canonical" href="https://eduardoaholmer.github.io/python-logica-cheatsheet/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Python + Lógica — Cola interativa">
-  <meta property="og:description" content="Cola de Python em português com exemplos que rodam no navegador e um desafio por seção.">
+  <meta property="og:description" content="Cola de Python em português com exemplos que rodam no navegador, aulas curtas, perguntas com revisão e 48 desafios.">
   <meta property="og:url" content="https://eduardoaholmer.github.io/python-logica-cheatsheet/">
   <meta property="og:image" content="https://eduardoaholmer.github.io/python-logica-cheatsheet/assets/preview.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -86,7 +86,7 @@
   <div class="hero">
     <p class="hero-eyebrow">cheat sheet · do zero ao POO</p>
     <p class="hero-title">O <span class="logic">conceito</span> por trás e o <span class="py">código</span> pra escrever.</p>
-    <p class="hero-desc">Cada tópico mostra a ideia de lógica lado a lado com o jeito Python de fazer. Rode e edite os exemplos aqui mesmo, depois resolva o desafio no fim da seção.</p>
+    <p class="hero-desc">Cada tópico mostra a ideia de lógica lado a lado com o jeito Python de fazer. Rode e edite os exemplos, responda às perguntas e resolva os desafios no fim da seção. Travou? O botão "Está com dúvida?" abre a aula do assunto.</p>
     <div class="legend">
       <div class="legend-item"><span class="dot logic"></span><strong>Lógica</strong> — o conceito por trás</div>
       <div class="legend-item"><span class="dot py"></span><strong>Python</strong> — como escrever</div>
@@ -96,10 +96,11 @@
       <div class="progresso-texto"><strong id="progresso-contagem"></strong> <a id="progresso-proximo" href="#"></a></div>
       <div class="progresso-trilho" aria-hidden="true"><div id="progresso-barra"></div></div>
     </div>
+    <div class="revisao" id="revisao" hidden></div>
   </div>
 
   <!-- ===================== VARIÁVEIS ===================== -->
-  <section id="variaveis">
+  <section id="variaveis" data-aula>
     <h2><span class="num">01</span>Variáveis &amp; tipos</h2>
     <div class="cards">
 
@@ -170,7 +171,7 @@ if not itens:
   </section>
 
   <!-- ===================== OPERADORES ===================== -->
-  <section id="operadores">
+  <section id="operadores" data-aula>
     <h2><span class="num">02</span>Operadores</h2>
     <div class="cards">
 
@@ -232,7 +233,7 @@ not tem_cnh                   # → False</code></pre>
   </section>
 
   <!-- ===================== CONDICIONAIS ===================== -->
-  <section id="condicionais">
+  <section id="condicionais" data-aula>
     <h2><span class="num">03</span>Condicionais</h2>
     <div class="cards">
 
@@ -313,7 +314,7 @@ match comando:
   </section>
 
   <!-- ===================== LOOPS ===================== -->
-  <section id="loops">
+  <section id="loops" data-aula>
     <h2><span class="num">04</span>Loops</h2>
     <div class="cards">
 
@@ -413,7 +414,7 @@ pares = [n for n in nums if n % 2 == 0]
   </section>
 
   <!-- ===================== FUNÇÕES ===================== -->
-  <section id="funcoes">
+  <section id="funcoes" data-aula>
     <h2><span class="num">05</span>Funções</h2>
     <div class="cards">
 
@@ -503,7 +504,7 @@ sorted(nomes, key=lambda n: len(n))
   </section>
 
   <!-- ===================== STRINGS ===================== -->
-  <section id="strings">
+  <section id="strings" data-aula>
     <h2><span class="num">06</span>Strings</h2>
     <div class="cards">
 
@@ -584,7 +585,7 @@ s.find("@")             # → 5</code></pre>
   </section>
 
   <!-- ===================== LISTAS ===================== -->
-  <section id="listas">
+  <section id="listas" data-aula>
     <h2><span class="num">07</span>Listas (Arrays)</h2>
     <div class="cards">
 
@@ -649,7 +650,7 @@ tarefas          # → ["treinar", "estudar", "café"]</code></pre>
   </section>
 
   <!-- ===================== DICTS ===================== -->
-  <section id="dicts">
+  <section id="dicts" data-aula>
     <h2><span class="num">08</span>Dicionários</h2>
     <div class="cards">
 
@@ -742,7 +743,7 @@ aprovados = {k: v for k, v in notas.items() if v &gt;= 6}
   </section>
 
   <!-- ===================== TUPLAS & SETS ===================== -->
-  <section id="tuplas">
+  <section id="tuplas" data-aula>
     <h2><span class="num">09</span>Tuplas &amp; Sets</h2>
     <div class="cards">
 
@@ -802,7 +803,7 @@ a - b  # → {1}  — diferença</code></pre>
   </section>
 
   <!-- ===================== ERROS ===================== -->
-  <section id="erros">
+  <section id="erros" data-aula>
     <h2><span class="num">10</span>Tratamento de erros</h2>
     <div class="cards">
 
@@ -881,7 +882,7 @@ except ValueError as e:
   </section>
 
   <!-- ===================== MÓDULOS ===================== -->
-  <section id="modulos">
+  <section id="modulos" data-aula>
     <h2><span class="num">11</span>Módulos</h2>
     <div class="cards">
 
@@ -978,7 +979,7 @@ random.shuffle(nums)         # embaralha in-place</code></pre>
   </section>
 
   <!-- ===================== ARQUIVOS ===================== -->
-  <section id="arquivos">
+  <section id="arquivos" data-aula>
     <h2><span class="num">12</span>Arquivos</h2>
     <div class="cards">
 
@@ -1046,7 +1047,7 @@ int(linhas[0]["nota"])  # → 9</code></pre>
   </section>
 
   <!-- ===================== FUNÇÕES AVANÇADAS ===================== -->
-  <section id="funcoes-avancadas">
+  <section id="funcoes-avancadas" data-aula>
     <h2><span class="num">13</span>Funções avançadas</h2>
     <div class="cards">
 
@@ -1133,7 +1134,7 @@ for i in contagem_regressiva(3):
   </section>
 
   <!-- ===================== CLASSES ===================== -->
-  <section id="classes">
+  <section id="classes" data-aula>
     <h2><span class="num">14</span>Classes (POO básico)</h2>
     <div class="cards">
 
@@ -1213,7 +1214,7 @@ cafe == Produto("Café", 18.5)  # → True</code></pre>
   </section>
 
   <!-- ===================== PADRÕES ÚTEIS ===================== -->
-  <section id="padroes">
+  <section id="padroes" data-aula>
     <h2><span class="num">15</span>Padrões úteis</h2>
     <div class="cards">
 
@@ -1276,7 +1277,7 @@ if (tamanho := len(senha)) &lt; 8:
   </section>
 
   <!-- ===================== PEGADINHAS ===================== -->
-  <section id="pegadinhas">
+  <section id="pegadinhas" data-aula>
     <h2><span class="num">16</span>Pegadinhas</h2>
     <div class="cards">
 
