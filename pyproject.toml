@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# Material didático: erros e atalhos aqui são de propósito
+"exercicios/*" = ["ALL"]
+
+[tool.ruff.format]
+exclude = ["exercicios/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["navegador: abre a página de verdade num Chromium (precisa de internet)"]

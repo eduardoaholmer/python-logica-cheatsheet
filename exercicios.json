@@ -1,0 +1,247 @@
+[
+  {
+    "id": "dobro-do-texto",
+    "titulo": "Dobro do texto",
+    "secao": "variaveis",
+    "nivel": "fácil",
+    "enunciado": "`dobro` recebe um número escrito como texto, tipo `\"21\"`, e devolve o dobro como `int`.",
+    "dica": "`\"21\" * 2` dá `\"2121\"`. Converta com `int()` antes de multiplicar.",
+    "inicial": "def dobro(texto):\n    ...",
+    "solucao": "def dobro(texto):\n    return int(texto) * 2",
+    "testes": [
+      "dobro(\"21\") == 42",
+      "dobro(\"0\") == 0",
+      "dobro(\"-5\") == -10"
+    ]
+  },
+  {
+    "id": "ano-bissexto",
+    "titulo": "Ano bissexto",
+    "secao": "operadores",
+    "nivel": "médio",
+    "enunciado": "`bissexto` devolve `True` se o ano for divisível por 4 e não por 100. Exceção: divisível por 400 sempre é.",
+    "dica": "O resto da divisão é `%`. Junte as três perguntas com `and` e `or`.",
+    "inicial": "def bissexto(ano):\n    ...",
+    "solucao": "def bissexto(ano):\n    return (ano % 4 == 0 and ano % 100 != 0) or ano % 400 == 0",
+    "testes": [
+      "bissexto(2024) == True",
+      "bissexto(2023) == False",
+      "bissexto(1900) == False",
+      "bissexto(2000) == True"
+    ]
+  },
+  {
+    "id": "situacao-do-aluno",
+    "titulo": "Situação do aluno",
+    "secao": "condicionais",
+    "nivel": "fácil",
+    "enunciado": "`situacao` recebe uma nota: a partir de 7 devolve `\"aprovado\"`, de 5 até antes de 7 `\"recuperação\"`, abaixo de 5 `\"reprovado\"`.",
+    "dica": "Comece pela maior nota. Quando chega no `elif`, a primeira pergunta já deu falso.",
+    "inicial": "def situacao(nota):\n    ...",
+    "solucao": "def situacao(nota):\n    if nota >= 7:\n        return \"aprovado\"\n    elif nota >= 5:\n        return \"recuperação\"\n    return \"reprovado\"",
+    "testes": [
+      "situacao(9) == \"aprovado\"",
+      "situacao(7) == \"aprovado\"",
+      "situacao(6.9) == \"recuperação\"",
+      "situacao(5) == \"recuperação\"",
+      "situacao(2) == \"reprovado\""
+    ]
+  },
+  {
+    "id": "fizzbuzz",
+    "titulo": "FizzBuzz",
+    "secao": "loops",
+    "nivel": "médio",
+    "enunciado": "`fizzbuzz` devolve uma lista de 1 até `n`, trocando múltiplos de 3 por `\"Fizz\"`, de 5 por `\"Buzz\"` e dos dois por `\"FizzBuzz\"`.",
+    "dica": "Teste o múltiplo dos dois primeiro. Se testar o 3 antes, o 15 nunca chega em `FizzBuzz`.",
+    "inicial": "def fizzbuzz(n):\n    resultado = []\n    ...\n    return resultado",
+    "solucao": "def fizzbuzz(n):\n    resultado = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            resultado.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            resultado.append(\"Fizz\")\n        elif i % 5 == 0:\n            resultado.append(\"Buzz\")\n        else:\n            resultado.append(i)\n    return resultado",
+    "testes": [
+      "fizzbuzz(5) == [1, 2, \"Fizz\", 4, \"Buzz\"]",
+      "fizzbuzz(15)[-1] == \"FizzBuzz\"",
+      "len(fizzbuzz(30)) == 30",
+      "fizzbuzz(0) == []"
+    ]
+  },
+  {
+    "id": "media-flexivel",
+    "titulo": "Média flexível",
+    "secao": "funcoes",
+    "nivel": "fácil",
+    "enunciado": "`media` aceita quantas notas vierem e devolve a média. Sem nenhuma nota, devolve `0`.",
+    "dica": "`*notas` junta tudo numa tupla. Tupla vazia conta como falso no `if`.",
+    "inicial": "def media(*notas):\n    ...",
+    "solucao": "def media(*notas):\n    if not notas:\n        return 0\n    return sum(notas) / len(notas)",
+    "testes": [
+      "media(8, 6) == 7.0",
+      "media(10) == 10.0",
+      "media(1, 2, 3, 4) == 2.5",
+      "media() == 0"
+    ]
+  },
+  {
+    "id": "palindromo",
+    "titulo": "Palíndromo",
+    "secao": "strings",
+    "nivel": "médio",
+    "enunciado": "`palindromo` diz se o texto é igual de trás para frente, ignorando espaços e maiúsculas.",
+    "dica": "Limpe com `.lower()` e `.replace()`. A fatia `[::-1]` inverte.",
+    "inicial": "def palindromo(texto):\n    ...",
+    "solucao": "def palindromo(texto):\n    limpo = texto.lower().replace(\" \", \"\")\n    return limpo == limpo[::-1]",
+    "testes": [
+      "palindromo(\"arara\") == True",
+      "palindromo(\"A base do teto desaba\") == True",
+      "palindromo(\"python\") == False"
+    ]
+  },
+  {
+    "id": "segundo-maior",
+    "titulo": "Segundo maior",
+    "secao": "listas",
+    "nivel": "médio",
+    "enunciado": "`segundo_maior` devolve o segundo maior número da lista, sem contar repetidos e sem mudar a lista original.",
+    "dica": "`set()` tira os repetidos e `sorted()` devolve uma lista nova.",
+    "inicial": "def segundo_maior(nums):\n    ...",
+    "solucao": "def segundo_maior(nums):\n    return sorted(set(nums))[-2]",
+    "testes": [
+      "segundo_maior([3, 41, 12, 9, 74]) == 41",
+      "segundo_maior([5, 5, 4]) == 4",
+      "segundo_maior([-1, -2]) == -2"
+    ]
+  },
+  {
+    "id": "total-do-carrinho",
+    "titulo": "Total do carrinho",
+    "secao": "dicts",
+    "nivel": "médio",
+    "enunciado": "`total` recebe `{produto: quantidade}` e `{produto: preço}` e devolve o valor da compra. Produto sem preço é ignorado.",
+    "dica": "Percorra o carrinho com `.items()` e busque o preço com `.get(produto, 0)`.",
+    "inicial": "def total(carrinho, precos):\n    ...",
+    "solucao": "def total(carrinho, precos):\n    soma = 0\n    for produto, quantidade in carrinho.items():\n        soma += quantidade * precos.get(produto, 0)\n    return soma",
+    "testes": [
+      "total({\"café\": 2, \"pão\": 3}, {\"café\": 10, \"pão\": 1}) == 23",
+      "total({\"café\": 1, \"bolo\": 1}, {\"café\": 10}) == 10",
+      "total({}, {\"café\": 10}) == 0"
+    ]
+  },
+  {
+    "id": "interesses-em-comum",
+    "titulo": "Interesses em comum",
+    "secao": "tuplas",
+    "nivel": "fácil",
+    "enunciado": "`em_comum` recebe duas listas e devolve uma lista, em ordem alfabética, com o que aparece nas duas.",
+    "dica": "Transforme em `set` e use `&`. Depois `sorted()` devolve uma lista em ordem.",
+    "inicial": "def em_comum(a, b):\n    ...",
+    "solucao": "def em_comum(a, b):\n    return sorted(set(a) & set(b))",
+    "testes": [
+      "em_comum([\"jazz\", \"café\"], [\"café\", \"praia\"]) == [\"café\"]",
+      "em_comum([\"c\", \"a\", \"b\"], [\"b\", \"c\", \"c\"]) == [\"b\", \"c\"]",
+      "em_comum([\"a\"], [\"b\"]) == []"
+    ]
+  },
+  {
+    "id": "divisao-segura",
+    "titulo": "Divisão segura",
+    "secao": "erros",
+    "nivel": "médio",
+    "enunciado": "`dividir` devolve `a / b`. Se `b` for zero, devolve `None`. Se um deles não for número, lança `ValueError`.",
+    "dica": "Capture `ZeroDivisionError` e `TypeError` em `except` separados. No segundo, use `raise ValueError(...)`.",
+    "inicial": "def dividir(a, b):\n    ...",
+    "solucao": "def dividir(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n    except TypeError:\n        raise ValueError(\"use números\") from None",
+    "testes": [
+      "dividir(10, 4) == 2.5",
+      "dividir(1, 0) == None",
+      "erro_de(dividir, 10, \"2\") == \"ValueError\""
+    ]
+  },
+  {
+    "id": "dias-entre-datas",
+    "titulo": "Dias entre datas",
+    "secao": "modulos",
+    "nivel": "médio",
+    "enunciado": "`dias_entre` recebe duas datas em texto, no formato `\"2026-12-25\"`, e devolve quantos dias há entre elas, sempre positivo.",
+    "dica": "`date.fromisoformat()` lê esse formato. Subtrair duas datas dá um objeto com `.days`.",
+    "inicial": "from datetime import date\n\ndef dias_entre(inicio, fim):\n    ...",
+    "solucao": "from datetime import date\n\ndef dias_entre(inicio, fim):\n    diferenca = date.fromisoformat(fim) - date.fromisoformat(inicio)\n    return abs(diferenca.days)",
+    "testes": [
+      "dias_entre(\"2026-12-01\", \"2026-12-25\") == 24",
+      "dias_entre(\"2026-12-25\", \"2026-12-01\") == 24",
+      "dias_entre(\"2024-02-28\", \"2024-03-01\") == 2"
+    ]
+  },
+  {
+    "id": "linhas-preenchidas",
+    "titulo": "Linhas preenchidas",
+    "secao": "arquivos",
+    "nivel": "médio",
+    "enunciado": "`contar_linhas` recebe o caminho de um arquivo e devolve quantas linhas têm algum texto. O arquivo `lista.txt` já é criado para você.",
+    "dica": "Percorra o arquivo com `for`. `linha.strip()` de uma linha em branco dá `\"\"`, que vale como falso.",
+    "inicial": "with open(\"lista.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"pão\\n\\nleite\\n   \\ncafé\\n\")\n\ndef contar_linhas(caminho):\n    ...",
+    "solucao": "with open(\"lista.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"pão\\n\\nleite\\n   \\ncafé\\n\")\n\ndef contar_linhas(caminho):\n    total = 0\n    with open(caminho, encoding=\"utf-8\") as f:\n        for linha in f:\n            if linha.strip():\n                total += 1\n    return total",
+    "testes": [
+      "contar_linhas(\"lista.txt\") == 3",
+      "erro_de(contar_linhas, \"nao-existe.txt\") == \"FileNotFoundError\""
+    ]
+  },
+  {
+    "id": "ranking",
+    "titulo": "Ranking",
+    "secao": "funcoes-avancadas",
+    "nivel": "difícil",
+    "enunciado": "`ranking` recebe uma lista de nomes e uma de notas e devolve os nomes de quem tirou 6 ou mais, da maior nota para a menor.",
+    "dica": "`zip` junta os pares, a comprehension filtra e `sorted` aceita `key` e `reverse=True`.",
+    "inicial": "def ranking(nomes, notas):\n    ...",
+    "solucao": "def ranking(nomes, notas):\n    aprovados = [par for par in zip(nomes, notas) if par[1] >= 6]\n    ordenados = sorted(aprovados, key=lambda par: par[1], reverse=True)\n    return [nome for nome, nota in ordenados]",
+    "testes": [
+      "ranking([\"Ana\", \"Bruno\", \"Carla\"], [7, 5, 9]) == [\"Carla\", \"Ana\"]",
+      "ranking([\"Ana\", \"Bruno\"], [6, 10]) == [\"Bruno\", \"Ana\"]",
+      "ranking([\"Ana\"], [3]) == []"
+    ]
+  },
+  {
+    "id": "conta-bancaria",
+    "titulo": "Conta bancária",
+    "secao": "classes",
+    "nivel": "difícil",
+    "enunciado": "Crie a classe `Conta`, que começa com `saldo` 0. `depositar(valor)` soma. `sacar(valor)` subtrai, ou lança `ValueError` se faltar saldo. Os dois devolvem o saldo novo.",
+    "dica": "O saldo mora em `self.saldo`, criado no `__init__`. Teste o saldo antes de subtrair.",
+    "inicial": "class Conta:\n    def __init__(self):\n        ...\n\n    def depositar(self, valor):\n        ...\n\n    def sacar(self, valor):\n        ...",
+    "solucao": "class Conta:\n    def __init__(self):\n        self.saldo = 0\n\n    def depositar(self, valor):\n        self.saldo += valor\n        return self.saldo\n\n    def sacar(self, valor):\n        if valor > self.saldo:\n            raise ValueError(\"Saldo insuficiente\")\n        self.saldo -= valor\n        return self.saldo",
+    "testes": [
+      "Conta().saldo == 0",
+      "Conta().depositar(100) == 100",
+      "[(c := Conta()).depositar(100), c.sacar(30), c.saldo] == [100, 70, 70]",
+      "erro_de(Conta().sacar, 1) == \"ValueError\""
+    ]
+  },
+  {
+    "id": "funcao-documentada",
+    "titulo": "Função documentada",
+    "secao": "padroes",
+    "nivel": "fácil",
+    "enunciado": "Escreva `area(base: float, altura: float) -> float`, com os type hints e uma docstring. Ela devolve a área do retângulo.",
+    "dica": "A docstring é um texto entre aspas triplas, logo na primeira linha dentro da função.",
+    "inicial": "def area(base, altura):\n    ...",
+    "solucao": "def area(base: float, altura: float) -> float:\n    \"\"\"Área de um retângulo.\"\"\"\n    return base * altura",
+    "testes": [
+      "area(2.0, 3.5) == 7.0",
+      "area.__annotations__ == {\"base\": float, \"altura\": float, \"return\": float}",
+      "bool(area.__doc__) == True"
+    ]
+  },
+  {
+    "id": "sem-efeito-colateral",
+    "titulo": "Sem estragar a original",
+    "secao": "pegadinhas",
+    "nivel": "médio",
+    "enunciado": "`com_item` devolve uma lista com o item no fim, mas hoje também muda a lista que recebeu. Conserte.",
+    "dica": "`nova = lista` aponta para a mesma lista. Copie com `.copy()` ou monte outra com `lista + [item]`.",
+    "inicial": "def com_item(lista, item):\n    nova = lista\n    nova.append(item)\n    return nova",
+    "solucao": "def com_item(lista, item):\n    nova = lista.copy()\n    nova.append(item)\n    return nova",
+    "testes": [
+      "com_item([1, 2], 3) == [1, 2, 3]",
+      "[com_item(original := [1], 2), original] == [[1, 2], [1]]",
+      "com_item([], \"a\") == [\"a\"]"
+    ]
+  }
+]

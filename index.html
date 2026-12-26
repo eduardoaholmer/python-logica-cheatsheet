@@ -2,11 +2,22 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <!-- [11] Detecta tema antes de renderizar para evitar flash -->
+  <!-- Detecta tema antes de renderizar para evitar flash -->
   <script>(function(){var t=localStorage.getItem('preferred-theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cheat sheet de Python e lógica de programação em português. Variáveis, loops, funções, classes e muito mais.">
+  <meta name="description" content="Cheat sheet de Python e lógica de programação em português. Exemplos que rodam no navegador e um desafio por seção.">
   <title>Python + Lógica — Cola</title>
+  <link rel="canonical" href="https://eduardoaholmer.github.io/python-logica-cheatsheet/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Python + Lógica — Cola interativa">
+  <meta property="og:description" content="Cola de Python em português com exemplos que rodam no navegador e um desafio por seção.">
+  <meta property="og:url" content="https://eduardoaholmer.github.io/python-logica-cheatsheet/">
+  <meta property="og:image" content="https://eduardoaholmer.github.io/python-logica-cheatsheet/assets/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,7 +27,7 @@
 
 <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
 <div id="progress-bar" role="progressbar" aria-label="Progresso de leitura"></div>
-<!-- [3] Região aria-live para anunciar resultados de busca -->
+<!-- Região aria-live para anunciar resultados de busca -->
 <div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <header class="topbar">
@@ -38,7 +49,7 @@
     <button class="search-clear" aria-label="Limpar busca">&#10005;</button>
   </div>
 
-  <!-- [11] Botão de toggle claro/escuro -->
+  <!-- Botão de toggle claro/escuro -->
   <button id="theme-toggle" aria-label="Alternar para tema claro" title="Alternar tema">
     <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -61,10 +72,12 @@
       <a href="#tuplas"><span class="nav-num">09</span>Tuplas &amp; Sets</a>
       <a href="#erros"><span class="nav-num">10</span>Erros</a>
       <a href="#modulos"><span class="nav-num">11</span>Módulos</a>
-      <a href="#funcoes-avancadas"><span class="nav-num">12</span>Funções+</a>
-      <a href="#classes"><span class="nav-num">13</span>Classes</a>
-      <a href="#padroes"><span class="nav-num">14</span>Padrões</a>
-      <a href="#resumo"><span class="nav-num">15</span>Resumo</a>
+      <a href="#arquivos"><span class="nav-num">12</span>Arquivos</a>
+      <a href="#funcoes-avancadas"><span class="nav-num">13</span>Funções+</a>
+      <a href="#classes"><span class="nav-num">14</span>Classes</a>
+      <a href="#padroes"><span class="nav-num">15</span>Padrões</a>
+      <a href="#pegadinhas"><span class="nav-num">16</span>Pegadinhas</a>
+      <a href="#resumo"><span class="nav-num">17</span>Resumo</a>
     </nav>
   </aside>
 
@@ -73,11 +86,15 @@
   <div class="hero">
     <p class="hero-eyebrow">cheat sheet · do zero ao POO</p>
     <p class="hero-title">O <span class="logic">conceito</span> por trás e o <span class="py">código</span> pra escrever.</p>
-    <p class="hero-desc">Cada tópico mostra a ideia de lógica de programação lado a lado com o jeito Python de fazer — com exemplos prontos pra copiar.</p>
+    <p class="hero-desc">Cada tópico mostra a ideia de lógica lado a lado com o jeito Python de fazer. Rode e edite os exemplos aqui mesmo, depois resolva o desafio no fim da seção.</p>
     <div class="legend">
       <div class="legend-item"><span class="dot logic"></span><strong>Lógica</strong> — o conceito por trás</div>
       <div class="legend-item"><span class="dot py"></span><strong>Python</strong> — como escrever</div>
       <div class="legend-item legend-hint">aperte <kbd>/</kbd> para buscar</div>
+    </div>
+    <div class="progresso" id="progresso" hidden>
+      <div class="progresso-texto"><strong id="progresso-contagem"></strong> <a id="progresso-proximo" href="#"></a></div>
+      <div class="progresso-trilho" aria-hidden="true"><div id="progresso-barra"></div></div>
     </div>
   </div>
 
@@ -89,7 +106,7 @@
       <div class="card wide">
         <div class="tag logic">lógica</div>
         <div class="logic-text">
-          Uma variável é uma <strong>caixinha com nome</strong>. Você guarda um valor dentro dela pra usar depois. O tipo define <em>o que cabe nessa caixa</em>: número, texto, verdadeiro/falso, lista de coisas, etc.
+          Uma variável é uma <strong>caixinha com nome</strong>. Você guarda um valor dentro dela pra usar depois. O tipo pertence <em>ao valor guardado</em>, não à caixa: número, texto, verdadeiro/falso, lista de coisas, etc. A mesma variável pode receber outro tipo depois.
         </div>
         <div class="vantagens">
           <div class="vantagens-label">por que usar</div>
@@ -126,6 +143,29 @@ frutas = ["maçã", "uva"]  # list</code></pre>
         </div>
       </div>
 
+      <div class="card">
+        <div class="tag py">converter tipos</div>
+        <div class="logic-text">O que vem de <code>input()</code> ou de um arquivo é sempre texto. Converta antes de fazer conta.</div>
+        <pre><code class="language-python">int("22")       # → 22
+float("1.78")   # → 1.78
+str(22)         # → "22"
+int(3.9)        # → 3  — corta, não arredonda
+round(3.9)      # → 4</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag logic">o que vale como falso</div>
+        <div class="logic-text">Zero e coleções vazias contam como <code>False</code> numa condição.</div>
+        <pre><code class="language-python">bool(0)      # → False
+bool("")     # → False
+bool([])     # → False
+bool("0")    # → True  — texto não vazio
+
+itens = []
+if not itens:
+    print("lista vazia")  # → lista vazia</code></pre>
+      </div>
+
     </div>
   </section>
 
@@ -158,7 +198,7 @@ frutas = ["maçã", "uva"]  # list</code></pre>
       <div class="card">
         <div class="tag logic">lógica — comparação</div>
         <div class="logic-text">Comparam dois valores e devolvem <strong class="accent-green">True</strong> ou <strong class="accent-coral">False</strong>. São a base de toda decisão.</div>
-        <!-- [12] Coluna Exemplo adicionada -->
+        <!-- Coluna Exemplo adicionada -->
         <table>
           <tr><th>Op</th><th>Pergunta que faz</th><th>Exemplo</th></tr>
           <tr><td><span class="op-badge">==</span></td><td class="muted">são iguais?</td><td><code>3 == 3 → True</code></td></tr>
@@ -173,14 +213,19 @@ frutas = ["maçã", "uva"]  # list</code></pre>
       <div class="card">
         <div class="tag logic">lógica — booleanos</div>
         <div class="logic-text">Combinam condições. A pergunta vira uma resposta única: verdadeiro ou falso.</div>
-        <pre><code class="language-python"># and → as DUAS precisam ser True
-idade >= 18 and tem_cnh == True
+        <pre><code class="language-python">idade = 20
+tem_cnh = True
+eh_admin = False
+eh_moderador = True
 
-# or → PELO MENOS UMA precisa ser True
-eh_admin or eh_moderador
+# and: as DUAS precisam ser True
+idade &gt;= 18 and tem_cnh       # → True
 
-# not → inverte
-not esta_logado  # True se NÃO estiver logado</code></pre>
+# or: PELO MENOS UMA precisa ser True
+eh_admin or eh_moderador      # → True
+
+# not: inverte
+not tem_cnh                   # → False</code></pre>
       </div>
 
     </div>
@@ -216,12 +261,13 @@ cada elif é uma nova pergunta</code></pre>
             <div class="col-label py">Python</div>
             <pre><code class="language-python">nota = 7
 
-if nota >= 9:
+if nota &gt;= 9:
     print("Excelente")
-elif nota >= 6:
+elif nota &gt;= 6:
     print("Aprovado")
 else:
-    print("Reprovado")</code></pre>
+    print("Reprovado")
+# → Aprovado</code></pre>
           </div>
         </div>
       </div>
@@ -229,8 +275,11 @@ else:
       <div class="card">
         <div class="tag logic">lógica — ternário</div>
         <div class="logic-text">Condicional em uma linha. Use quando a lógica é simples.</div>
-        <pre><code class="language-python"># valor_se_true if condição else valor_se_false
-status = "maior" if idade >= 18 else "menor"</code></pre>
+        <pre><code class="language-python">idade = 22
+
+# valor_se_true if condição else valor_se_false
+status = "maior" if idade &gt;= 18 else "menor"
+# → "maior"</code></pre>
       </div>
 
       <div class="card">
@@ -239,10 +288,25 @@ status = "maior" if idade >= 18 else "menor"</code></pre>
         <pre><code class="language-python">cores = ["azul", "verde", "vermelho"]
 
 if "azul" in cores:
-    print("tem azul!")
+    print("tem azul!")  # → tem azul!
 
 if "rosa" not in cores:
-    print("sem rosa")</code></pre>
+    print("sem rosa")   # → sem rosa</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">match / case</div>
+        <div class="logic-text">Compara um valor com vários formatos (Python 3.10+). O <code>_</code> pega o que sobrar.</div>
+        <pre><code class="language-python">comando = "sair"
+
+match comando:
+    case "ajuda" | "?":
+        print("mostrando ajuda")
+    case "sair":
+        print("até logo")
+    case _:
+        print("comando desconhecido")
+# → até logo</code></pre>
       </div>
 
     </div>
@@ -274,20 +338,26 @@ if "rosa" not in cores:
         <pre><code class="language-python">nomes = ["Ana", "Bruno", "Carla"]
 
 for nome in nomes:
-    print(f"Olá, {nome}!")</code></pre>
+    print(f"Olá, {nome}!")
+# → Olá, Ana!
+# → Olá, Bruno!
+# → Olá, Carla!</code></pre>
       </div>
 
       <div class="card">
         <div class="tag py">for — com range</div>
         <div class="logic-text">Quando você precisa de um contador numérico.</div>
-        <pre><code class="language-python">for i in range(5):        # 0 a 4
+        <pre><code class="language-python">for i in range(5):
     print(i)
+# → 0 1 2 3 4
 
-for i in range(1, 6):    # 1 a 5
+for i in range(1, 6):
     print(i)
+# → 1 2 3 4 5
 
-for i in range(10, 0, -1): # 10→1
-    print(i)</code></pre>
+for i in range(10, 0, -2):
+    print(i)
+# → 10 8 6 4 2</code></pre>
       </div>
 
       <div class="card">
@@ -297,7 +367,9 @@ for i in range(10, 0, -1): # 10→1
 
 for i, fruta in enumerate(frutas):
     print(f"{i}: {fruta}")
-# 0: maçã  /  1: uva  /  2: pera</code></pre>
+# → 0: maçã
+# → 1: uva
+# → 2: pera</code></pre>
       </div>
 
       <div class="card">
@@ -308,7 +380,7 @@ for i, fruta in enumerate(frutas):
 while contador &lt; 3:
     print(contador)
     contador += 1
-# 0, 1, 2</code></pre>
+# → 0 1 2</code></pre>
       </div>
 
       <div class="card">
@@ -319,7 +391,8 @@ while contador &lt; 3:
         continue  # pula o 3
     if n == 6:
         break     # para no 6
-    print(n)  # 0 1 2 4 5</code></pre>
+    print(n)
+# → 0 1 2 4 5</code></pre>
       </div>
 
       <div class="card">
@@ -329,11 +402,11 @@ while contador &lt; 3:
 
 # dobrar todos
 dobros = [n * 2 for n in nums]
-# [2, 4, 6, 8, 10]
+# → [2, 4, 6, 8, 10]
 
 # só os pares
 pares = [n for n in nums if n % 2 == 0]
-# [2, 4]</code></pre>
+# → [2, 4]</code></pre>
       </div>
 
     </div>
@@ -366,7 +439,7 @@ pares = [n for n in nums if n % 2 == 0]
 
 resultado = saudar("Eduardo")
 print(resultado)
-# Olá, Eduardo!</code></pre>
+# → Olá, Eduardo!</code></pre>
       </div>
 
       <div class="card">
@@ -375,9 +448,9 @@ print(resultado)
         <pre><code class="language-python">def conectar(host="localhost", porta=3306):
     print(f"{host}:{porta}")
 
-conectar()              # localhost:3306
-conectar("prod.db")    # prod.db:3306
-conectar(porta=5432)   # localhost:5432</code></pre>
+conectar()             # → localhost:3306
+conectar("prod.db")    # → prod.db:3306
+conectar(porta=5432)   # → localhost:5432</code></pre>
       </div>
 
       <div class="card">
@@ -387,7 +460,7 @@ conectar(porta=5432)   # localhost:5432</code></pre>
     return min(lista), max(lista)
 
 menor, maior = minmax([3, 1, 7, 2])
-# menor=1  /  maior=7</code></pre>
+# → (1, 7)</code></pre>
       </div>
 
       <div class="card">
@@ -396,8 +469,8 @@ menor, maior = minmax([3, 1, 7, 2])
         <pre><code class="language-python">def somar(*nums):
     return sum(nums)
 
-somar(1, 2)           # 3
-somar(1, 2, 3, 4)   # 10</code></pre>
+somar(1, 2)         # → 3
+somar(1, 2, 3, 4)   # → 10</code></pre>
       </div>
 
       <div class="card">
@@ -408,7 +481,8 @@ somar(1, 2, 3, 4)   # 10</code></pre>
         print(f"{k} = {v}")
 
 configurar(cor="azul", tamanho=12)
-# cor = azul  /  tamanho = 12</code></pre>
+# → cor = azul
+# → tamanho = 12</code></pre>
       </div>
 
       <div class="card">
@@ -416,12 +490,13 @@ configurar(cor="azul", tamanho=12)
         <div class="logic-text">Função de uma linha, sem nome. Útil passada como argumento para outra função.</div>
         <pre><code class="language-python"># lambda argumentos: expressão
 dobro = lambda x: x * 2
-dobro(5)  # 10
+dobro(5)  # → 10
 
 # ordenar por tamanho do nome
 nomes = ["Carla", "Ana", "Bruno"]
 sorted(nomes, key=lambda n: len(n))
-# ["Ana", "Bruno", "Carla"]</code></pre>
+# → ["Ana", "Carla", "Bruno"]
+# empate mantém a ordem original</code></pre>
       </div>
 
     </div>
@@ -449,14 +524,15 @@ sorted(nomes, key=lambda n: len(n))
             <div class="col-label py">criar + acessar</div>
             <pre><code class="language-python">s = "Olá, mundo"
 
-s[0]      # "O"
-s[-1]     # "o"
-s[0:3]    # "Olá"
-len(s)    # 10
+s[0]      # → "O"
+s[-1]     # → "o"
+s[0:3]    # → "Olá"
+len(s)    # → 10
 
 # f-string: interpola variáveis
 nome = "Eduardo"
-print(f"Olá, {nome}!")</code></pre>
+print(f"Olá, {nome}!")   # → Olá, Eduardo!
+print(f"{3.14159:.2f}")  # → 3.14</code></pre>
           </div>
           <div>
             <div class="col-label py">métodos essenciais</div>
@@ -481,27 +557,27 @@ print(f"Olá, {nome}!")</code></pre>
         <pre><code class="language-python">frase = "  Python é incrível  "
 
 frase.strip()
-# "Python é incrível"
+# → "Python é incrível"
 
 frase.replace("Python", "JS")
-# "  JS é incrível  "
+# → "  JS é incrível  "
 
 palavras = "a,b,c".split(",")
-# ["a", "b", "c"]
+# → ["a", "b", "c"]
 
 "-".join(palavras)
-# "a-b-c"</code></pre>
+# → "a-b-c"</code></pre>
       </div>
 
       <div class="card">
         <div class="tag logic">verificações</div>
         <pre><code class="language-python">s = "email@exemplo.com"
 
-"@" in s               # True
-s.startswith("email") # True
-s.endswith(".com")    # True
-s.count("e")          # 2
-s.find("@")           # 5</code></pre>
+"@" in s                # → True
+s.startswith("email")   # → True
+s.endswith(".com")      # → True
+s.count("e")            # → 3
+s.find("@")             # → 5</code></pre>
       </div>
 
     </div>
@@ -524,10 +600,10 @@ s.find("@")           # 5</code></pre>
         </div>
         <pre><code class="language-python">t = ["a", "b", "c", "d"]
 
-t[0]     # "a"  (primeiro)
-t[-1]    # "d"  (último)
-t[1:3]   # ["b","c"]  (slice)
-len(t)   # 4</code></pre>
+t[0]     # → "a"  — primeiro
+t[-1]    # → "d"  — último
+t[1:3]   # → ["b", "c"]  — fatia
+len(t)   # → 4</code></pre>
       </div>
 
       <div class="card">
@@ -548,11 +624,25 @@ len(t)   # 4</code></pre>
         <div class="tag py">funções built-in</div>
         <pre><code class="language-python">nums = [3, 41, 12, 9, 74]
 
-len(nums)    # 5   — quantos itens
-max(nums)    # 74  — maior
-min(nums)    # 3   — menor
-sum(nums)    # 139 — soma total
-sorted(nums) # nova lista ordenada</code></pre>
+len(nums)     # → 5  — quantos itens
+max(nums)     # → 74  — maior
+min(nums)     # → 3  — menor
+sum(nums)     # → 139  — soma total
+sorted(nums)  # → [3, 9, 12, 41, 74]</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">métodos em ação</div>
+        <div class="logic-text">Esses métodos mudam a própria lista e devolvem <code>None</code>. A exceção é o <code>pop</code>, que devolve o item.</div>
+        <pre><code class="language-python">tarefas = ["estudar", "treinar"]
+
+tarefas.append("ler")
+tarefas.insert(0, "café")
+tarefas.pop()    # → "ler"
+tarefas          # → ["café", "estudar", "treinar"]
+
+tarefas.sort(reverse=True)
+tarefas          # → ["treinar", "estudar", "café"]</code></pre>
       </div>
 
     </div>
@@ -585,58 +675,67 @@ sorted(nums) # nova lista ordenada</code></pre>
     "ativo": True
 }
 
-pessoa["nome"]           # "Eduardo"
-pessoa["idade"]          # 22
-pessoa.get("email", "—") # "—" (não existe)</code></pre>
+pessoa["nome"]             # → "Eduardo"
+pessoa["idade"]            # → 22
+pessoa.get("email", "—")   # → "—"  — não existe</code></pre>
           </div>
           <div>
             <div class="col-label py">iterar</div>
-            <pre><code class="language-python"># só as chaves
+            <pre><code class="language-python">pessoa = {"nome": "Eduardo", "idade": 22}
+
+# só as chaves
 for chave in pessoa:
     print(chave)
+# → nome idade
 
 # chave e valor juntos
 for k, v in pessoa.items():
     print(f"{k}: {v}")
+# → nome: Eduardo
+# → idade: 22
 
-# verificar existência
-"nome" in pessoa  # True</code></pre>
+"nome" in pessoa  # → True</code></pre>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="tag py">modificar</div>
-        <pre><code class="language-python">pessoa["idade"] = 23   # atualiza
-pessoa["city"] = "POA"  # adiciona
-del pessoa["ativo"]     # remove</code></pre>
+        <pre><code class="language-python">pessoa = {"nome": "Eduardo", "idade": 22, "ativo": True}
+
+pessoa["idade"] = 23      # atualiza
+pessoa["cidade"] = "POA"  # adiciona
+del pessoa["ativo"]       # remove
+
+pessoa
+# → {"nome": "Eduardo", "idade": 23, "cidade": "POA"}</code></pre>
       </div>
 
       <div class="card">
         <div class="tag logic">dict como contador</div>
         <div class="logic-text">Padrão clássico: contar ocorrências de palavras/itens.</div>
-        <pre><code class="language-python">texto = ["a", "b", "a", "c", "a"]
+        <pre><code class="language-python">letras = ["a", "b", "a", "c", "a"]
 contagem = {}
 
-for item in texto:
+for item in letras:
     contagem[item] = contagem.get(item, 0) + 1
 
-# {"a": 3, "b": 1, "c": 1}</code></pre>
+contagem  # → {"a": 3, "b": 1, "c": 1}</code></pre>
       </div>
 
-      <!-- [13] Dict comprehension -->
+      <!-- Dict comprehension -->
       <div class="card">
         <div class="tag py">dict comprehension</div>
         <div class="logic-text">Cria um dicionário em uma linha — mesma lógica do list comprehension, mas com <code>chave: valor</code>.</div>
         <pre><code class="language-python"># inverter chave/valor
 original = {"a": 1, "b": 2}
 invertido = {v: k for k, v in original.items()}
-# {1: "a", 2: "b"}
+# → {1: "a", 2: "b"}
 
 # filtrar por valor
 notas = {"Ana": 9, "Bruno": 5, "Carla": 7}
-aprovados = {k: v for k, v in notas.items() if v >= 6}
-# {"Ana": 9, "Carla": 7}</code></pre>
+aprovados = {k: v for k, v in notas.items() if v &gt;= 6}
+# → {"Ana": 9, "Carla": 7}</code></pre>
       </div>
 
     </div>
@@ -668,23 +767,24 @@ aprovados = {k: v for k, v in notas.items() if v >= 6}
 coords = (10, 20)
 rgb    = (255, 128, 0)
 
-coords[0]   # 10
-len(coords) # 2
+coords[0]    # → 10
+len(rgb)     # → 3
 
 # desestruturar
 x, y = coords
-print(x, y) # 10  20</code></pre>
+print(x, y)  # → 10 20</code></pre>
       </div>
 
       <div class="card">
         <div class="tag py">set</div>
         <pre><code class="language-python"># duplicatas removidas automaticamente
 cores = {"azul", "verde", "azul"}
-# {"azul", "verde"}
+# → {"azul", "verde"}
 
 cores.add("vermelho")
 cores.discard("verde")
-"azul" in cores  # True</code></pre>
+cores            # → {"azul", "vermelho"}
+"azul" in cores  # → True</code></pre>
       </div>
 
       <div class="card">
@@ -693,9 +793,9 @@ cores.discard("verde")
         <pre><code class="language-python">a = {1, 2, 3}
 b = {2, 3, 4}
 
-a &amp; b  # {2, 3}        — interseção
-a | b  # {1, 2, 3, 4}  — união
-a - b  # {1}           — diferença</code></pre>
+a &amp; b  # → {2, 3}  — interseção
+a | b  # → {1, 2, 3, 4}  — união
+a - b  # → {1}  — diferença</code></pre>
       </div>
 
     </div>
@@ -722,7 +822,9 @@ a - b  # {1}           — diferença</code></pre>
         <div class="side-by-side">
           <div>
             <div class="col-label py">estrutura</div>
-            <pre><code class="language-python">try:
+            <pre><code class="language-python">x = 0  # troque por 2 ou por "a"
+
+try:
     resultado = 10 / x
 except ZeroDivisionError as e:
     print(f"Erro: {e}")
@@ -731,7 +833,9 @@ except TypeError:
 else:
     print("Deu certo!", resultado)
 finally:
-    print("Sempre roda")</code></pre>
+    print("Sempre roda")
+# → Erro: division by zero
+# → Sempre roda</code></pre>
           </div>
           <div>
             <div class="col-label logic">o que cada bloco faz</div>
@@ -770,7 +874,7 @@ finally:
 try:
     sacar(100, 200)
 except ValueError as e:
-    print(e)  # Saldo insuficiente</code></pre>
+    print(e)  # → Saldo insuficiente</code></pre>
       </div>
 
     </div>
@@ -799,16 +903,17 @@ except ValueError as e:
             <div class="col-label py">formas de importar</div>
             <pre><code class="language-python"># módulo inteiro
 import math
-math.sqrt(16)    # 4.0
-math.pi          # 3.14159…
+math.sqrt(16)     # → 4.0
+math.floor(3.7)   # → 3
 
 # função específica
 from math import sqrt, pi
-sqrt(25)         # 5.0
+sqrt(25)          # → 5.0
+round(pi, 4)      # → 3.1416
 
-# alias
+# apelido
 import random as r
-r.randint(1, 10) # inteiro aleatório</code></pre>
+r.randint(1, 10)  # inteiro aleatório</code></pre>
           </div>
           <div>
             <div class="col-label logic">módulos úteis</div>
@@ -827,36 +932,33 @@ r.randint(1, 10) # inteiro aleatório</code></pre>
 
       <div class="card">
         <div class="tag py">datetime + os</div>
-        <pre><code class="language-python">from datetime import datetime
+        <pre><code class="language-python">from datetime import date, datetime
 import os
 
 # data e hora atual
 agora = datetime.now()
-agora.strftime("%d/%m/%Y %H:%M")
-# "04/05/2026 10:30"
+agora.strftime("%d/%m/%Y %H:%M")  # muda a cada vez
+
+# diferença entre datas
+prazo = date(2026, 12, 25) - date(2026, 12, 1)
+prazo.days                        # → 24
 
 # sistema de arquivos
-os.path.exists("dados.txt")         # True / False
-os.path.join("pasta", "arq.txt")   # "pasta/arq.txt"</code></pre>
+os.path.exists("nao-existe.txt")  # → False</code></pre>
       </div>
 
       <div class="card">
-        <div class="tag py">json + random</div>
-        <pre><code class="language-python">import json, random
+        <div class="tag py">json</div>
+        <pre><code class="language-python">import json
 
-# dict → string JSON
-dados = {"nome": "Eduardo", "idade": 22}
+# dict vira texto JSON
+dados = {"nome": "Eduardo", "ativo": True}
 texto = json.dumps(dados)
-# '{"nome": "Eduardo", "idade": 22}'
+print(texto)  # → {"nome": "Eduardo", "ativo": true}
 
-# string JSON → dict
+# texto JSON vira dict
 obj = json.loads(texto)
-obj["nome"]  # "Eduardo"
-
-# random
-frutas = ["maçã", "uva", "pera"]
-random.choice(frutas)   # item aleatório
-random.shuffle(frutas)  # embaralha no lugar</code></pre>
+obj["nome"]   # → "Eduardo"</code></pre>
       </div>
 
       <div class="card">
@@ -875,15 +977,83 @@ random.shuffle(nums)         # embaralha in-place</code></pre>
     </div>
   </section>
 
-  <!-- ===================== FUNÇÕES AVANÇADAS ===================== -->
-  <section id="funcoes-avancadas">
-    <h2><span class="num">12</span>Funções avançadas</h2>
+  <!-- ===================== ARQUIVOS ===================== -->
+  <section id="arquivos">
+    <h2><span class="num">12</span>Arquivos</h2>
     <div class="cards">
 
       <div class="card wide">
         <div class="tag logic">lógica</div>
         <div class="logic-text">
-          <strong>zip</strong>, <strong>map</strong> e <strong>filter</strong> são funções de alta ordem — recebem outra função como argumento e operam sobre coleções inteiras sem precisar de um loop explícito.
+          Variável some quando o programa fecha. <strong>Arquivo fica.</strong> O caminho é sempre o mesmo: abrir, ler ou escrever, fechar. O <code>with</code> fecha por você, mesmo se der erro no meio.
+        </div>
+        <div class="side-by-side">
+          <div>
+            <div class="col-label py">escrever + ler</div>
+            <pre><code class="language-python">with open("notas.txt", "w", encoding="utf-8") as f:
+    f.write("Ana 9\n")
+    f.write("Bruno 5\n")
+
+with open("notas.txt", encoding="utf-8") as f:
+    for linha in f:
+        print(linha.strip())
+# → Ana 9
+# → Bruno 5</code></pre>
+          </div>
+          <div>
+            <div class="col-label logic">modos de abertura</div>
+            <table>
+              <tr><th>Modo</th><th>O que faz</th></tr>
+              <tr><td><code>"r"</code></td><td class="muted">lê (padrão); erro se não existir</td></tr>
+              <tr><td><code>"w"</code></td><td class="muted">escreve do zero e apaga o que havia</td></tr>
+              <tr><td><code>"a"</code></td><td class="muted">acrescenta no fim</td></tr>
+              <tr><td><code>"x"</code></td><td class="muted">cria; erro se já existir</td></tr>
+              <tr><td><code>"rb"</code></td><td class="muted">lê bytes (imagem, PDF)</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tag py">pathlib</div>
+        <div class="logic-text">Caminhos como objetos. Para arquivo pequeno, lê e escreve em uma linha.</div>
+        <pre><code class="language-python">from pathlib import Path
+
+arquivo = Path("recado.txt")
+arquivo.write_text("oi", encoding="utf-8")
+
+arquivo.read_text(encoding="utf-8")  # → "oi"
+arquivo.exists()                     # → True
+arquivo.suffix                       # → ".txt"</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">csv</div>
+        <div class="logic-text">Cada linha vira um dicionário, com o cabeçalho como chave. Tudo chega como texto.</div>
+        <pre><code class="language-python">import csv
+from pathlib import Path
+
+Path("notas.csv").write_text("nome,nota\nAna,9\nBruno,5\n")
+
+with open("notas.csv", newline="") as f:
+    linhas = list(csv.DictReader(f))
+
+linhas[0]["nome"]       # → "Ana"
+int(linhas[0]["nota"])  # → 9</code></pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FUNÇÕES AVANÇADAS ===================== -->
+  <section id="funcoes-avancadas">
+    <h2><span class="num">13</span>Funções avançadas</h2>
+    <div class="cards">
+
+      <div class="card wide">
+        <div class="tag logic">lógica</div>
+        <div class="logic-text">
+          Operam sobre coleções inteiras sem um loop explícito. <strong>map</strong> e <strong>filter</strong> são funções de alta ordem: recebem outra função como argumento. <strong>zip</strong> só junta coleções em pares.
         </div>
         <div class="vantagens">
           <div class="vantagens-label">por que usar</div>
@@ -902,10 +1072,13 @@ notas = [8.5, 7.0, 9.2]
 
 for nome, nota in zip(nomes, notas):
     print(f"{nome}: {nota}")
-# Ana: 8.5  /  Bruno: 7.0  /  Carla: 9.2
+# → Ana: 8.5
+# → Bruno: 7.0
+# → Carla: 9.2
 
 # criar dict direto com zip
-ranking = dict(zip(nomes, notas))</code></pre>
+ranking = dict(zip(nomes, notas))
+# → {"Ana": 8.5, "Bruno": 7.0, "Carla": 9.2}</code></pre>
       </div>
 
       <div class="card">
@@ -914,11 +1087,11 @@ ranking = dict(zip(nomes, notas))</code></pre>
         <pre><code class="language-python">nums = [1, 2, 3, 4]
 
 dobros = list(map(lambda x: x * 2, nums))
-# [2, 4, 6, 8]
+# → [2, 4, 6, 8]
 
 nomes = ["ana", "bruno"]
 maiusc = list(map(str.upper, nomes))
-# ["ANA", "BRUNO"]</code></pre>
+# → ["ANA", "BRUNO"]</code></pre>
       </div>
 
       <div class="card">
@@ -927,11 +1100,33 @@ maiusc = list(map(str.upper, nomes))
         <pre><code class="language-python">nums = [1, 2, 3, 4, 5, 6]
 
 pares = list(filter(lambda x: x % 2 == 0, nums))
-# [2, 4, 6]
+# → [2, 4, 6]
 
 nomes = ["Ana", "Bruno", "Al"]
 longos = list(filter(lambda n: len(n) &gt; 2, nomes))
-# ["Ana", "Bruno"]</code></pre>
+# → ["Ana", "Bruno"]</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">any / all</div>
+        <div class="logic-text"><strong>any</strong>: pelo menos um é verdadeiro? <strong>all</strong>: todos são?</div>
+        <pre><code class="language-python">notas = [8, 5, 9]
+
+any(n &gt;= 9 for n in notas)   # → True
+all(n &gt;= 6 for n in notas)   # → False</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">yield — gerador</div>
+        <div class="logic-text">Entrega um valor por vez e pausa até o próximo pedido. Não monta a lista inteira na memória.</div>
+        <pre><code class="language-python">def contagem_regressiva(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+for i in contagem_regressiva(3):
+    print(i)
+# → 3 2 1</code></pre>
       </div>
 
     </div>
@@ -939,7 +1134,7 @@ longos = list(filter(lambda n: len(n) &gt; 2, nomes))
 
   <!-- ===================== CLASSES ===================== -->
   <section id="classes">
-    <h2><span class="num">13</span>Classes (POO básico)</h2>
+    <h2><span class="num">14</span>Classes (POO básico)</h2>
     <div class="cards">
 
       <div class="card">
@@ -970,10 +1165,10 @@ longos = list(filter(lambda n: len(n) &gt; 2, nomes))
 # instanciar (criar um objeto)
 p = Pessoa("Eduardo", 22)
 p.apresentar()
-# "Olá, sou Eduardo e tenho 22 anos."
+# → "Olá, sou Eduardo e tenho 22 anos."
 
-p.nome   # "Eduardo"
-p.idade  # 22</code></pre>
+p.nome   # → "Eduardo"
+p.idade  # → 22</code></pre>
       </div>
 
       <div class="card">
@@ -992,8 +1187,26 @@ class Cachorro(Animal):
         return f"{self.nome} diz: Au!"
 
 c = Cachorro("Rex")
-print(c)        # Animal: Rex
-c.latir()       # "Rex diz: Au!"</code></pre>
+print(c)    # → Animal: Rex
+c.latir()   # → "Rex diz: Au!"</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">dataclass</div>
+        <div class="logic-text">Para classes que só guardam dados: escreve o <code>__init__</code>, a comparação e o texto de exibição por você.</div>
+        <pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass
+class Produto:
+    nome: str
+    preco: float
+    estoque: int = 0
+
+cafe = Produto("Café", 18.5)
+print(cafe)
+# → Produto(nome='Café', preco=18.5, estoque=0)
+
+cafe == Produto("Café", 18.5)  # → True</code></pre>
       </div>
 
     </div>
@@ -1001,7 +1214,7 @@ c.latir()       # "Rex diz: Au!"</code></pre>
 
   <!-- ===================== PADRÕES ÚTEIS ===================== -->
   <section id="padroes">
-    <h2><span class="num">14</span>Padrões úteis</h2>
+    <h2><span class="num">15</span>Padrões úteis</h2>
     <div class="cards">
 
       <div class="card wide">
@@ -1025,12 +1238,12 @@ c.latir()       # "Rex diz: Au!"</code></pre>
         <pre><code class="language-python">def somar(a: int, b: int) -&gt; int:
     return a + b
 
-def saudar(nome: str) -&gt; str:
-    return f"Olá, {nome}!"
-
 # listas tipadas (Python 3.9+)
 def media(nums: list[float]) -&gt; float:
-    return sum(nums) / len(nums)</code></pre>
+    return sum(nums) / len(nums)
+
+somar(2, 3)        # → 5
+media([7.0, 8.0])  # → 7.5</code></pre>
       </div>
 
       <div class="card">
@@ -1041,24 +1254,119 @@ def media(nums: list[float]) -&gt; float:
     return peso / altura ** 2
 
 # acessar documentação
-help(calcular_imc)
-print(calcular_imc.__doc__)</code></pre>
+print(calcular_imc.__doc__)
+# → Calcula o IMC dado peso (kg) e altura (m).</code></pre>
       </div>
 
       <div class="card">
         <div class="tag py">walrus :=</div>
         <div class="logic-text">Atribui <em>e</em> retorna o valor na mesma expressão (Python 3.8+). Evita chamar a função duas vezes.</div>
-        <pre><code class="language-python"># sem walrus — função chamada duas vezes
-if obter_dados():
-    processar(obter_dados())
+        <pre><code class="language-python">senha = "abc123"
 
-# com walrus — atribui e testa de uma vez
-if dados := obter_dados():
-    processar(dados)
+# sem walrus: len() chamado duas vezes
+if len(senha) &lt; 8:
+    print(f"curta: {len(senha)} de 8")  # → curta: 6 de 8
 
-# útil em while
-while linha := arquivo.readline():
-    processar(linha)</code></pre>
+# com walrus: calcula, guarda e testa de uma vez
+if (tamanho := len(senha)) &lt; 8:
+    print(f"curta: {tamanho} de 8")     # → curta: 6 de 8</code></pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== PEGADINHAS ===================== -->
+  <section id="pegadinhas">
+    <h2><span class="num">16</span>Pegadinhas</h2>
+    <div class="cards">
+
+      <div class="card wide">
+        <div class="tag logic">lógica</div>
+        <div class="logic-text">
+          Código que <strong>roda sem erro e dá o resultado errado</strong>. Quase tudo aqui vem da mesma ideia: variável não guarda uma cópia do valor, ela <em>aponta</em> para ele. Duas variáveis podem apontar para a mesma lista.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tag py">copiar lista</div>
+        <div class="logic-text">O <code>=</code> não copia. As duas variáveis passam a ser a mesma lista.</div>
+        <pre><code class="language-python">a = [1, 2]
+b = a          # mesma lista
+c = a.copy()   # lista nova
+
+b.append(3)
+a  # → [1, 2, 3]  — mudou junto
+c  # → [1, 2]</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">lista como valor padrão</div>
+        <div class="logic-text">O padrão é criado uma vez só, quando a função é definida, e é reaproveitado em toda chamada.</div>
+        <pre><code class="language-python">def errado(item, lista=[]):
+    lista.append(item)
+    return lista
+
+errado(1)  # → [1]
+errado(2)  # → [1, 2]  — sobrou da outra chamada
+
+def certo(item, lista=None):
+    if lista is None:
+        lista = []
+    lista.append(item)
+    return lista
+
+certo(1)   # → [1]
+certo(2)   # → [2]</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">== ou is</div>
+        <div class="logic-text"><code>==</code> compara o valor. <code>is</code> pergunta se é o mesmo objeto. Use <code>is</code> com <code>None</code>.</div>
+        <pre><code class="language-python">a = [1, 2]
+b = [1, 2]
+
+a == b     # → True
+a is b     # → False
+
+x = None
+x is None  # → True</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">conta com decimal</div>
+        <div class="logic-text"><code>float</code> guarda uma aproximação. Para comparar, use <code>isclose</code>; para dinheiro, <code>Decimal</code> ou centavos inteiros.</div>
+        <pre><code class="language-python">import math
+from decimal import Decimal
+
+0.1 + 0.2         # → 0.30000000000000004
+0.1 + 0.2 == 0.3  # → False
+
+math.isclose(0.1 + 0.2, 0.3)      # → True
+print(Decimal("0.1") + Decimal("0.2"))  # → 0.3</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">remover durante o loop</div>
+        <div class="logic-text">A lista encolhe enquanto o loop anda, e itens são pulados. Crie uma lista nova.</div>
+        <pre><code class="language-python">nums = [2, 4, 6, 7]
+for n in nums:
+    if n % 2 == 0:
+        nums.remove(n)
+nums  # → [4, 7]  — o 4 escapou
+
+nums = [2, 4, 6, 7]
+impares = [n for n in nums if n % 2 != 0]
+# → [7]</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="tag py">vazio não é set</div>
+        <div class="logic-text">Chaves vazias criam um dicionário. E um item só entre parênteses não é tupla: falta a vírgula.</div>
+        <pre><code class="language-python">isinstance({}, dict)      # → True
+isinstance(set(), set)    # → True
+
+isinstance((1), tuple)    # → False
+isinstance((1,), tuple)   # → True</code></pre>
       </div>
 
     </div>
@@ -1066,7 +1374,7 @@ while linha := arquivo.readline():
 
   <!-- ===================== RESUMO GERAL ===================== -->
   <section id="resumo">
-    <h2><span class="num">15</span>Resumo geral</h2>
+    <h2><span class="num">17</span>Resumo geral</h2>
     <div class="cards">
 
       <div class="card wide">
@@ -1084,9 +1392,11 @@ while linha := arquivo.readline():
           <tr><td class="muted">09</td><td>Tuplas &amp; Sets</td><td class="muted">imutável / sem duplicatas</td><td><code>(x, y)  {a, b}</code></td></tr>
           <tr><td class="muted">10</td><td>Erros</td><td class="muted">controlar falhas</td><td><code>try / except / finally</code></td></tr>
           <tr><td class="muted">11</td><td>Módulos</td><td class="muted">código pronto para importar</td><td><code>import math / random</code></td></tr>
-          <tr><td class="muted">12</td><td>Funções avançadas</td><td class="muted">transformar coleções</td><td><code>zip  map  filter</code></td></tr>
-          <tr><td class="muted">13</td><td>Classes</td><td class="muted">molde, herança, __str__</td><td><code>class Pessoa:</code></td></tr>
-          <tr><td class="muted">14</td><td>Padrões úteis</td><td class="muted">clareza e modernidade</td><td><code>hints  docstrings  :=</code></td></tr>
+          <tr><td class="muted">12</td><td>Arquivos</td><td class="muted">guardar dados entre execuções</td><td><code>with open(...) as f:</code></td></tr>
+          <tr><td class="muted">13</td><td>Funções avançadas</td><td class="muted">transformar coleções</td><td><code>zip  map  filter  any</code></td></tr>
+          <tr><td class="muted">14</td><td>Classes</td><td class="muted">molde, herança, __str__</td><td><code>class Pessoa:</code></td></tr>
+          <tr><td class="muted">15</td><td>Padrões úteis</td><td class="muted">clareza e modernidade</td><td><code>hints  docstrings  :=</code></td></tr>
+          <tr><td class="muted">16</td><td>Pegadinhas</td><td class="muted">roda sem erro, resultado errado</td><td><code>a.copy()  is None</code></td></tr>
         </table>
       </div>
 
@@ -1100,10 +1410,9 @@ while linha := arquivo.readline():
 </div>
 
 <footer>
-  <!-- [14] Link para repositório no rodapé -->
+  <!-- Link para repositório no rodapé -->
   python + lógica — cola &nbsp;·&nbsp; eduardo agnes holmer &nbsp;·&nbsp;
   <a href="https://github.com/eduardoaholmer/python-logica-cheatsheet" target="_blank" rel="noopener noreferrer">github</a>
-  &nbsp;·&nbsp; v4
 </footer>
 
 <button id="back-to-top" aria-label="Voltar ao topo da página">
@@ -1112,8 +1421,8 @@ while linha := arquivo.readline():
   </svg>
 </button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-<script src="script.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
