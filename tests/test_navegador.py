@@ -102,6 +102,9 @@ def test_funciona_offline_depois_do_primeiro_uso(pagina):
     pagina.reload()
     rodar.click()
     expect(saida).to_contain_text("len(t) → 4", timeout=CARREGAR_PYTHON)
+    pagina.locator("#classes .aula-abrir").click()  # nunca aberta com internet
+    expect(pagina.locator("#aula-classes")).to_contain_text("Para decorar")
+    expect(pagina.locator(".perguntas")).to_have_count(16)
 
 
 @pytest.mark.parametrize("largura", [360, 768, 1280])
