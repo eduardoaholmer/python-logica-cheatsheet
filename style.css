@@ -1287,6 +1287,101 @@ nav a.feito::after {
   color: var(--accent-green);
 }
 
+/* === AULAS === */
+.secao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.secao-topo h2 {
+  margin-bottom: 0;
+}
+
+.aula-abrir {
+  color: var(--accent-py);
+}
+
+.aula {
+  margin-bottom: 1rem;
+  padding: 1.6rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--accent-py);
+  border-radius: var(--radius);
+}
+
+/* Coluna de leitura: linha longa cansa em texto corrido */
+.aula > * {
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.aula > .acao {
+  display: block;
+  margin-top: 1.8rem;
+}
+
+.aula-parte {
+  scroll-margin-top: calc(var(--scroll-offset) + 0.5rem);
+  outline-offset: 0.6rem;
+}
+
+.aula-parte + .aula-parte {
+  margin-top: 1.9rem;
+}
+
+.aula h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.aula p,
+.aula li {
+  margin-top: 0.55rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.aula ul {
+  padding-left: 1.2rem;
+}
+
+.aula strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.aula a {
+  color: var(--accent-py);
+  text-underline-offset: 3px;
+}
+
+.aula :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--accent-py);
+}
+
+.aula .saida p {
+  margin-top: 0;
+  font-size: inherit;
+}
+
+.aula-decorar {
+  padding: 0.9rem 1.1rem;
+  background: var(--tag-py);
+  border-radius: 10px;
+}
+
+.aula-decorar p {
+  color: var(--text);
+}
+
 /* === SEM RESULTADOS === */
 #no-results {
   display: none;

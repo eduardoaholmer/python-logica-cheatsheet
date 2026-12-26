@@ -10,10 +10,15 @@ import re
 import tokenize
 
 import pytest
-from conftest import ler_pagina
+from conftest import ler_aulas, ler_pagina
 from motor import executar
 
 PAGINA = ler_pagina()
+BLOCOS = PAGINA.blocos + [
+    (f"aula-{secao}", linha, codigo)
+    for aula in ler_aulas().values()
+    for secao, linha, codigo in aula.blocos
+]
 EXPLICACAO = re.compile(r"\s{2,}— .*$")
 
 
@@ -77,9 +82,7 @@ def conferir(codigo):
     return conferidas, falhas
 
 
-@pytest.mark.parametrize(
-    "codigo", [pytest.param(c, id=f"{s}-L{linha}") for s, linha, c in PAGINA.blocos]
-)
+@pytest.mark.parametrize("codigo", [pytest.param(c, id=f"{s}-L{linha}") for s, linha, c in BLOCOS])
 def test_bloco_roda_e_resultados_batem(codigo, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)  # os exemplos de arquivo escrevem em disco
     _, falhas = conferir(codigo)

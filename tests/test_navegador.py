@@ -149,3 +149,22 @@ def test_nada_vaza_para_o_lado(pagina, largura):
     pagina.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")
     expect(pagina.locator(".desafio textarea")).to_have_count(16)
     assert pagina.evaluate("document.documentElement.scrollWidth") <= largura
+
+
+def test_aula_abre_na_secao_e_o_codigo_dela_roda(pagina):
+    botao = pagina.locator("#loops .aula-abrir")
+    aula = pagina.locator("#aula-loops")
+    botao.click()
+    expect(aula).to_contain_text("Pense assim")
+    aula.locator(".rodar").first.click()
+    expect(aula.locator(".saida").first).to_contain_text("[2, 3, 4]", timeout=CARREGAR_PYTHON)
+    aula.get_by_role("button", name="Fechar aula").click()
+    expect(aula).to_be_hidden()
+    expect(botao).to_be_focused()
+
+
+def test_link_abre_a_aula_no_trecho_certo(pagina):
+    pagina.evaluate("location.hash = '#aula-loops-range'")
+    trecho = pagina.locator("#aula-loops-range")
+    expect(trecho).to_be_focused()
+    expect(trecho).to_be_in_viewport()

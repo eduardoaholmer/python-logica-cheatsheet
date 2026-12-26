@@ -1,6 +1,7 @@
+import { initAulas } from './aulas.js';
 import { initSearch } from './busca.js';
 import { initDesafios } from './desafios.js';
-import { initExemplos } from './exemplos.js';
+import { prepararBlocos } from './exemplos.js';
 import {
   initBackToTop,
   initKeyboardShortcuts,
@@ -20,7 +21,8 @@ initNavActiveState();
 initNavScrollIndicator();
 initKeyboardShortcuts();
 initSectionAnchors();
-initExemplos();
+prepararBlocos(document.querySelector('main'));
+initAulas();
 
 // A busca indexa os cards uma vez só, então espera os desafios entrarem na página
 initDesafios()

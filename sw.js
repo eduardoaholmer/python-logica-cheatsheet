@@ -10,6 +10,8 @@ const ARQUIVOS = [
   'manifest.webmanifest',
   'assets/icone.svg',
   'python/motor.py',
+  'aulas/loops.html',
+  'js/aulas.js',
   'js/busca.js',
   'js/desafios.js',
   'js/editor.js',

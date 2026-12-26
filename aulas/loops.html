@@ -1,0 +1,93 @@
+<div class="aula-parte" id="aula-loops-pense">
+  <h3>Pense assim</h3>
+  <p>Você tem uma lista de presença com 30 nomes. Ninguém escreve 30 instruções: escreve uma, "chame o próximo nome", e repete até a lista acabar. Isso é um <code>for</code>.</p>
+  <p>Já "mexa a calda até engrossar" não tem número certo de voltas. Você olha a panela antes de cada volta e decide se continua. Isso é um <code>while</code>.</p>
+</div>
+
+<div class="aula-parte" id="aula-loops-definicao">
+  <h3>Definição</h3>
+  <p>Um loop executa o mesmo bloco várias vezes. Cada vez que o bloco roda é uma <strong>volta</strong> (nos livros, <em>iteração</em>).</p>
+  <ul>
+    <li><code>for</code> pega o próximo item da sequência, guarda na variável e roda o bloco. Acaba quando os itens acabam.</li>
+    <li><code>while</code> testa a condição <strong>antes</strong> de cada volta. Deu <code>True</code>, roda. Deu <code>False</code>, sai. Se já começar em <code>False</code>, o bloco não roda nenhuma vez.</li>
+  </ul>
+</div>
+
+<div class="aula-parte" id="aula-loops-range">
+  <h3>range: o fim fica de fora</h3>
+  <p><code>range(início, fim, passo)</code> para <strong>antes</strong> do fim. Parece estranho, mas ajuda na conta: <code>range(5)</code> dá exatamente 5 números, e <code>range(2, 5)</code> dá 5 − 2 = 3.</p>
+  <pre><code class="language-python">list(range(5))         # → [0, 1, 2, 3, 4]
+list(range(2, 5))      # → [2, 3, 4]
+list(range(5, 0, -1))  # → [5, 4, 3, 2, 1]
+list(range(5, 0))      # → []  — o passo é 1, e subindo não se chega ao 0</code></pre>
+  <p>O <code>list()</code> só serve para enxergar os números. No <code>for</code>, use o <code>range</code> direto.</p>
+</div>
+
+<div class="aula-parte" id="aula-loops-acumulador">
+  <h3>Sem e com loop</h3>
+  <p>Somar uma lista na mão obriga a escrever uma linha por item. Se entrar um quarto preço, a conta sai errada e nada avisa.</p>
+  <pre><code class="language-python"># sem loop
+precos = [10, 25, 5]
+
+total = 0
+total = total + precos[0]
+total = total + precos[1]
+total = total + precos[2]
+print(total)  # → 40</code></pre>
+  <p>As três linhas do meio são iguais, só muda o item. É isso que o <code>for</code> resolve:</p>
+  <pre><code class="language-python"># com loop
+precos = [10, 25, 5]
+
+total = 0
+for preco in precos:
+    total = total + preco
+print(total)  # → 40</code></pre>
+  <p>A variável <code>total</code> é um <strong>acumulador</strong>. Ela nasce antes do loop, uma vez só. Dentro dele, voltaria a zero a cada volta e sobraria apenas o último preço.</p>
+</div>
+
+<div class="aula-parte" id="aula-loops-parar">
+  <h3>break sai, continue pula</h3>
+  <p><code>break</code> encerra o loop na hora. <code>continue</code> desiste só da volta atual e segue para a próxima. Nos dois casos, o que vem abaixo deles no bloco não roda naquela volta.</p>
+  <p>Com um loop dentro do outro, o <code>break</code> sai apenas do loop em que está:</p>
+  <pre><code class="language-python">for linha in range(3):
+    for coluna in range(3):
+        if coluna == linha:
+            break  # sai das colunas; as linhas continuam
+        print(linha, coluna)
+# → 1 0
+# → 2 0
+# → 2 1</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-loops-comparacao">
+  <h3>for ou while?</h3>
+  <table>
+    <tr><th></th><th>for</th><th>while</th></tr>
+    <tr><td>Use quando</td><td>já tem o que percorrer: lista, texto, <code>range</code></td><td>só sabe a hora de parar</td></tr>
+    <tr><td>Quem encerra</td><td>a sequência, ao acabar</td><td>a condição, ao virar <code>False</code></td></tr>
+    <tr><td>Quem avança</td><td>o próprio <code>for</code></td><td>você, dentro do bloco</td></tr>
+    <tr><td>Exemplo</td><td>somar os itens do carrinho</td><td>pedir a senha até acertar</td></tr>
+  </table>
+</div>
+
+<div class="aula-parte" id="aula-loops-cuidado">
+  <h3>Cuidado: o while que nunca acaba</h3>
+  <p>No <code>while</code>, alguma linha do bloco precisa levar a condição para <code>False</code>. Esquecer essa linha é o erro mais comum com loops:</p>
+  <pre><code class="language-python">n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1  # sem esta linha, n fica em 3 para sempre
+# → 3 2 1
+print("Fim!")  # → Fim!</code></pre>
+  <p>Faça o teste: clique em Editar, apague a linha do <code>n -= 1</code> e rode. Aqui a página interrompe o código. No seu terminal, é <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-loops-decorar">
+  <h3>Para decorar</h3>
+  <p><code>for</code> percorre, <code>while</code> espera. <code>break</code> sai, <code>continue</code> pula.</p>
+</div>
+
+<div class="aula-parte" id="aula-loops-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/controlflow.html#for-statements" target="_blank" rel="noopener noreferrer">Tutorial oficial: comandos for, range, break e continue</a></p>
+</div>

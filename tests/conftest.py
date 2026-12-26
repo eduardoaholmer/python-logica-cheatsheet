@@ -9,9 +9,11 @@ sys.path[:0] = [str(RAIZ / "python"), str(RAIZ / "ferramentas")]
 class Pagina(HTMLParser):
     """Extrai do index.html o que os testes precisam, sem dependência externa."""
 
-    def __init__(self):
+    def __init__(self, secao=None):
         super().__init__()
-        self.secoes, self.nav = [], []
+        # Uma aula é só um pedaço de página: quem lê diz de que seção ela é
+        self.secoes = [{"id": secao, "numero": None, "aula": False}] if secao else []
+        self.nav, self.ids, self.links = [], [], []
         self.blocos = []  # (seção, linha no HTML, código)
         self.celulas = []  # (linha no HTML, texto) dos <code> fora de <pre>
         self._destino = None
@@ -19,8 +21,12 @@ class Pagina(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        if tag == "a" and attrs.get("href", "").startswith("http"):
+            self.links.append(attrs["href"])
         if tag == "section":
-            self.secoes.append({"id": attrs["id"], "numero": None})
+            self.secoes.append({"id": attrs["id"], "numero": None, "aula": "data-aula" in attrs})
         elif tag == "a" and attrs.get("href", "").startswith("#"):
             self.nav.append(attrs["href"][1:])
         elif tag == "pre":
@@ -55,3 +61,11 @@ def ler_pagina():
     pagina = Pagina()
     pagina.feed((RAIZ / "index.html").read_text(encoding="utf-8"))
     return pagina
+
+
+def ler_aulas():
+    aulas = {}
+    for caminho in sorted((RAIZ / "aulas").glob("*.html")):
+        aulas[caminho.stem] = Pagina(secao=caminho.stem)
+        aulas[caminho.stem].feed(caminho.read_text(encoding="utf-8"))
+    return aulas
