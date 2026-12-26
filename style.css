@@ -1284,10 +1284,14 @@ pre code:not([class*="language-"]) {
   transition: width 0.4s;
 }
 
-nav a.feito::after {
-  content: '✓' / '';
+nav a[data-feitos]::after {
+  content: attr(data-feitos) / '';
   margin-left: auto;
   font-size: 0.72rem;
+  color: var(--muted);
+}
+
+nav a.feito::after {
   font-weight: 700;
   color: var(--accent-green);
 }
@@ -1571,6 +1575,98 @@ nav a.feito::after {
 
 .revisao-aviso:empty {
   display: none;
+}
+
+/* === FÓRMULAS === */
+.formula-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.formula-campos label > span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.formula-campos input {
+  width: 6rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+}
+
+.formula-campos input:invalid {
+  border-color: var(--accent-coral);
+}
+
+.formula-codigo {
+  margin-top: 0.85rem;
+  font-size: 0.95rem;
+}
+
+.formula-valor {
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.formula-valor b {
+  font-weight: 500;
+  color: var(--accent-green);
+}
+
+.formula-nota {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.regua {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+}
+
+.regua span {
+  display: grid;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.regua .dentro {
+  font-weight: 700;
+  color: var(--accent-green);
+  background: var(--green-soft);
+  border-color: var(--accent-green);
+}
+
+.regua .fim {
+  border-style: dashed;
+  border-color: var(--accent-coral);
+}
+
+.regua small {
+  font-size: 0.66rem;
+  color: var(--accent-coral);
 }
 
 /* === SEM RESULTADOS === */

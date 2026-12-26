@@ -19,6 +19,7 @@ const ARQUIVOS = [
   'js/editor.js',
   'js/elementos.js',
   'js/exemplos.js',
+  'js/formulas.js',
   'js/main.js',
   'js/navegacao.js',
   'js/perguntas.js',

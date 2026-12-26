@@ -2,6 +2,7 @@ import { initAulas } from './aulas.js';
 import { initSearch } from './busca.js';
 import { initDesafios } from './desafios.js';
 import { prepararBlocos } from './exemplos.js';
+import { initFormulas } from './formulas.js';
 import {
   initBackToTop,
   initKeyboardShortcuts,
@@ -25,6 +26,7 @@ initKeyboardShortcuts();
 initSectionAnchors();
 prepararBlocos(document.querySelector('main'));
 initAulas();
+initFormulas();
 
 // Uma de cada vez: a ordem aqui é a ordem dos cards no fim da seção
 await initPerguntas().then(initRevisao).catch(erro => console.error('Perguntas indisponíveis:', erro));
