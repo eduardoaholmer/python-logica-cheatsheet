@@ -1,32 +1,16 @@
 import { criarEditor } from './editor.js';
-import { botao, el, ocupar } from './elementos.js';
+import { botao, comCodigo, el, ocupar } from './elementos.js';
+import { guardar, ler } from './progresso.js';
 import { rodarPython } from './python.js';
 import { mostrarTestes } from './saida.js';
 
 const CHAVE = 'cola:desafios'; // { [id]: { codigo, resolvido } }
 
-function lerProgresso() {
-  try {
-    return JSON.parse(localStorage.getItem(CHAVE)) ?? {};
-  } catch {
-    return {};
-  }
-}
-
-const progresso = lerProgresso();
+const progresso = ler(CHAVE);
 
 function salvar(id, mudanca) {
   progresso[id] = { ...progresso[id], ...mudanca };
-  try {
-    localStorage.setItem(CHAVE, JSON.stringify(progresso));
-  } catch {
-    // Navegação privada ou sem espaço: segue sem salvar
-  }
-}
-
-/** Texto com trechos entre crases vira texto com <code>. */
-function comCodigo(texto) {
-  return texto.split('`').map((parte, i) => (i % 2 ? el('code', { texto: parte }) : parte));
+  guardar(CHAVE, progresso);
 }
 
 function criarDesafio(ex, aoResolver) {

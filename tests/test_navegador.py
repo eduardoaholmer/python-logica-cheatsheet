@@ -168,3 +168,23 @@ def test_link_abre_a_aula_no_trecho_certo(pagina):
     trecho = pagina.locator("#aula-loops-range")
     expect(trecho).to_be_focused()
     expect(trecho).to_be_in_viewport()
+
+
+def test_errar_uma_pergunta_explica_e_leva_ao_trecho_da_aula(pagina):
+    pergunta = json.loads((RAIZ / "perguntas.json").read_text())[0]
+    cartao = pagina.locator("#loops .perguntas")
+    cartao.locator("summary").click()
+    expect(cartao).not_to_contain_text(pergunta["certa"]["porque"].split("`")[0])
+
+    errada = pergunta["erradas"][0]
+    cartao.locator(".opcao").filter(has_text=re.compile(f"^{re.escape(errada['texto'])}$")).click()
+    expect(cartao.locator(".opcao.errada")).to_have_count(1)
+    expect(cartao.locator(".opcao.certa")).to_contain_text(pergunta["certa"]["texto"])
+    expect(cartao.locator(".pergunta-retorno")).to_contain_text(errada["porque"].split("`")[0])
+    expect(cartao.locator(".desafio-situacao")).to_have_text("1 de 4")
+
+    cartao.get_by_role("link", name="Ver este trecho na aula").click()
+    expect(pagina.locator(f"#{pergunta['aula']}")).to_be_in_viewport()
+
+    cartao.get_by_role("button", name="Próxima pergunta").click()
+    expect(cartao).to_contain_text("Pergunta 2 de 4")

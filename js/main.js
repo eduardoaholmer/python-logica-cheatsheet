@@ -11,6 +11,7 @@ import {
   initSectionAnchors,
   updateHeaderHeight,
 } from './navegacao.js';
+import { initPerguntas } from './perguntas.js';
 import { initThemeToggle } from './tema.js';
 
 updateHeaderHeight();
@@ -24,10 +25,10 @@ initSectionAnchors();
 prepararBlocos(document.querySelector('main'));
 initAulas();
 
-// A busca indexa os cards uma vez só, então espera os desafios entrarem na página
-initDesafios()
-  .catch(erro => console.error('Desafios indisponíveis:', erro))
-  .finally(initSearch);
+// Uma de cada vez: a ordem aqui é a ordem dos cards no fim da seção
+await initPerguntas().catch(erro => console.error('Perguntas indisponíveis:', erro));
+await initDesafios().catch(erro => console.error('Desafios indisponíveis:', erro));
+initSearch(); // indexa os cards uma vez só, então vem depois de todos entrarem na página
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(erro => console.warn('Sem modo offline:', erro));

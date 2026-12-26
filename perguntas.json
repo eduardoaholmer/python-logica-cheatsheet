@@ -1,0 +1,104 @@
+[
+  {
+    "id": "loops-break-continue",
+    "secao": "loops",
+    "tipo": "aparece",
+    "enunciado": "O que aparece ao rodar?",
+    "aula": "aula-loops-parar",
+    "codigo": "for n in range(1, 6):\n    if n == 3:\n        continue\n    if n == 5:\n        break\n    print(n)",
+    "certa": {
+      "texto": "1\n2\n4",
+      "porque": "No 3, o `continue` pula o `print` e o loop segue. No 5, o `break` encerra tudo antes de imprimir."
+    },
+    "erradas": [
+      {
+        "texto": "1\n2",
+        "porque": "Isso seria um `break` no 3. O `continue` pula só aquela volta, então o 4 ainda aparece."
+      },
+      {
+        "texto": "1\n2\n4\n5",
+        "porque": "O `break` vem antes do `print`. Quando `n` vale 5, o loop acaba sem imprimir."
+      },
+      {
+        "texto": "1\n2\n3\n4",
+        "porque": "No 3, o `continue` volta para o início do loop e o `print` daquela volta não roda."
+      }
+    ]
+  },
+  {
+    "id": "loops-acumulador",
+    "secao": "loops",
+    "tipo": "complete",
+    "enunciado": "Qual linha completa o código para ele mostrar a soma das notas?",
+    "aula": "aula-loops-acumulador",
+    "codigo": "notas = [7, 9, 8]\n____\nfor nota in notas:\n    total += nota\nprint(total)",
+    "certa": {
+      "texto": "total = 0",
+      "porque": "O acumulador começa em 0, uma vez só, antes do loop. A cada volta ele recebe mais uma nota."
+    },
+    "erradas": [
+      {
+        "texto": "total = notas[0]",
+        "porque": "A primeira nota entraria duas vezes: uma aqui e outra na primeira volta. Daria 31."
+      },
+      {
+        "texto": "total = \"\"",
+        "porque": "Isso é um texto vazio. O Python não soma texto com número e lança `TypeError`."
+      },
+      {
+        "texto": "total = notas",
+        "porque": "Aí `total` seria a própria lista, e somar um número a uma lista lança `TypeError`."
+      }
+    ],
+    "mostra": "24"
+  },
+  {
+    "id": "loops-while-infinito",
+    "secao": "loops",
+    "tipo": "erro",
+    "enunciado": "Este código imprime 3 sem parar e nunca chega no `Fim!`. O que falta nele?",
+    "aula": "aula-loops-cuidado",
+    "codigo": "n = 3\nwhile n > 0:\n    print(n)\nprint(\"Fim!\")",
+    "certa": {
+      "texto": "Diminuir `n` dentro do loop",
+      "porque": "Nada muda o `n`, então `n > 0` é sempre `True`. Com `n -= 1` depois do `print`, ele mostra 3, 2, 1 e sai."
+    },
+    "erradas": [
+      {
+        "texto": "Trocar a condição por `n < 0`",
+        "porque": "Com `n` valendo 3, a condição já começaria em `False` e o bloco não rodaria nenhuma vez."
+      },
+      {
+        "texto": "Pôr um `break` depois do `print(n)`",
+        "porque": "O loop acabaria, mas logo na primeira volta: só o 3 apareceria."
+      },
+      {
+        "texto": "Pôr o `print(\"Fim!\")` dentro do loop",
+        "porque": "O loop continuaria infinito, agora repetindo o 3 e o `Fim!`."
+      }
+    ],
+    "lanca": "SaidaLonga"
+  },
+  {
+    "id": "loops-for-ou-while",
+    "secao": "loops",
+    "tipo": "quando",
+    "enunciado": "Um programa pede a senha de novo até a pessoa acertar. Qual estrutura combina melhor?",
+    "aula": "aula-loops-comparacao",
+    "codigo": "",
+    "certa": {
+      "texto": "`while`",
+      "porque": "Não dá para saber quantas tentativas serão. O que você sabe é a hora de parar: quando a senha bater."
+    },
+    "erradas": [
+      {
+        "texto": "`for` com `range(10)`",
+        "porque": "Pararia na décima tentativa, mesmo com a senha errada. Serve quando existe um limite de tentativas."
+      },
+      {
+        "texto": "`if`",
+        "porque": "O `if` confere uma vez só. Quem erra não ganha outra chance."
+      }
+    ]
+  }
+]

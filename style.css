@@ -1382,6 +1382,147 @@ nav a.feito::after {
   color: var(--text);
 }
 
+/* === PERGUNTAS === */
+.perguntas .tag {
+  align-self: center;
+  margin-bottom: 0;
+}
+
+.pergunta-posicao {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pergunta {
+  max-width: 44rem;
+}
+
+.pergunta-enunciado {
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+
+.pergunta-codigo {
+  margin-top: 0.85rem;
+}
+
+.pergunta-codigo:empty {
+  display: none;
+}
+
+.pergunta-mostra {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.pergunta-mostra code {
+  white-space: pre-wrap;
+}
+
+.pergunta :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.opcao {
+  position: relative;
+  display: flex; /* o texto de um <button> ficaria centralizado na altura */
+  min-height: 2.75rem;
+  padding: 0.6rem 2.2rem 0.6rem 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.opcao code {
+  white-space: pre-wrap;
+}
+
+.opcao:hover {
+  background: var(--surface2);
+  border-color: var(--accent-py);
+}
+
+.opcao[aria-disabled] {
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--border);
+  cursor: default;
+}
+
+.opcao.certa,
+.opcao.errada {
+  color: var(--text);
+}
+
+.opcao.certa {
+  background: var(--green-soft);
+  border-color: var(--accent-green);
+}
+
+.opcao.errada {
+  border-color: var(--accent-coral);
+}
+
+.opcao.certa::after,
+.opcao.errada::after {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.9rem;
+  font-weight: 700;
+}
+
+.opcao.certa::after {
+  content: '✓' / '';
+  color: var(--accent-green);
+}
+
+.opcao.errada::after {
+  content: '✗' / '';
+  color: var(--accent-coral);
+}
+
+.pergunta-retorno > p {
+  margin-top: 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+.pergunta-retorno > .veredito {
+  margin-top: 1rem;
+  color: var(--accent-coral);
+}
+
+.pergunta-retorno > .veredito.ok {
+  color: var(--accent-green);
+}
+
+.pergunta-retorno a {
+  color: var(--accent-py);
+  text-underline-offset: 3px;
+}
+
+.acao.seguir {
+  margin-top: 0.5rem;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
 /* === SEM RESULTADOS === */
 #no-results {
   display: none;

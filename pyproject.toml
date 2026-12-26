@@ -9,9 +9,10 @@ ignore = ["B905"]
 [tool.ruff.lint.per-file-ignores]
 # Material didático: erros e atalhos aqui são de propósito
 "exercicios/*" = ["ALL"]
+"perguntas/*" = ["ALL"]
 
 [tool.ruff.format]
-exclude = ["exercicios/*"]
+exclude = ["exercicios/*", "perguntas/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
