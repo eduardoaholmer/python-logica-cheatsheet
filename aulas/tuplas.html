@@ -1,0 +1,79 @@
+<div class="aula-parte" id="aula-tuplas-pense">
+  <h3>Pense assim</h3>
+  <p><strong>Tupla</strong> é a sua data de nascimento: dia, mês e ano, nessa ordem, e ninguém acrescenta um quarto número.</p>
+  <p><strong>Set</strong> é um álbum de figurinhas. O que importa é ter ou não ter. Ganhou repetida? O álbum continua igual. E ninguém pergunta qual foi colada primeiro.</p>
+</div>
+
+<div class="aula-parte" id="aula-tuplas-definicao">
+  <h3>Definição</h3>
+  <ul>
+    <li>A <strong>tupla</strong> tem ordem e índice, como a lista, mas não muda depois de criada. Cada posição costuma ter um significado: <code>(x, y)</code>, <code>(nome, nota)</code>.</li>
+    <li>O <strong>set</strong> não tem ordem nem índice, e não aceita repetidos. A especialidade dele é responder "está aqui?" muito rápido, mesmo com milhares de itens.</li>
+  </ul>
+</div>
+
+<div class="aula-parte" id="aula-tuplas-desempacotar">
+  <h3>Desempacotar uma tupla</h3>
+  <p>Em vez de pegar cada posição pelo número, dê nome a todas de uma vez:</p>
+  <pre><code class="language-python">aluno = ("Ana", 9)
+nome, nota = aluno
+print(nome, nota)  # → Ana 9</code></pre>
+  <p>Funciona direto no <code>for</code>, e também serve para trocar dois valores sem variável extra:</p>
+  <pre><code class="language-python">for nome, nota in [("Ana", 9), ("Bruno", 7)]:
+    print(nome, nota)
+# → Ana 9
+# → Bruno 7
+
+a, b = 1, 2
+a, b = b, a  # o lado direito é montado inteiro antes
+print(a, b)  # → 2 1</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-tuplas-repetidos">
+  <h3>Sem e com set</h3>
+  <p>Tirar repetidos na mão pede uma lista nova e uma pergunta a cada item:</p>
+  <pre><code class="language-python">cidades = ["POA", "SP", "POA"]
+unicas = []
+for cidade in cidades:
+    if cidade not in unicas:
+        unicas.append(cidade)
+unicas  # → ["POA", "SP"]</code></pre>
+  <p>O <code>set</code> faz isso ao ser criado. O <code>sorted()</code> devolve uma lista, já em ordem:</p>
+  <pre><code class="language-python">cidades = ["SP", "POA", "SP"]
+sorted(set(cidades))  # → ["POA", "SP"]</code></pre>
+  <p>A primeira versão ainda tem valor: ela mantém a ordem de chegada, e o <code>set</code> não.</p>
+</div>
+
+<div class="aula-parte" id="aula-tuplas-comparacao">
+  <h3>Qual coleção usar?</h3>
+  <table>
+    <tr><th></th><th>Ordem</th><th>Muda</th><th>Repete</th><th>Boa para</th></tr>
+    <tr><td>lista</td><td>sim</td><td>sim</td><td>sim</td><td>itens do mesmo tipo, em sequência</td></tr>
+    <tr><td>tupla</td><td>sim</td><td>não</td><td>sim</td><td>um registro fixo, como <code>(x, y)</code></td></tr>
+    <tr><td>set</td><td>não</td><td>sim</td><td>não</td><td>saber se algo está lá, tirar repetidos</td></tr>
+    <tr><td>dict</td><td>de chegada</td><td>sim</td><td>chave não</td><td>achar um valor pelo nome</td></tr>
+  </table>
+</div>
+
+<div class="aula-parte" id="aula-tuplas-cuidado">
+  <h3>Cuidado: set não tem posição</h3>
+  <p>Sem ordem, não existe "o primeiro". Pedir pelo índice lança <code>TypeError</code>:</p>
+  <pre><code class="language-python">cores = {"azul", "verde"}
+try:
+    cores[0]
+except TypeError as erro:
+    print(erro)  # → 'set' object is not subscriptable
+
+sorted(cores)[0]  # → "azul"  — vira lista, aí tem índice</code></pre>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-tuplas-decorar">
+  <h3>Para decorar</h3>
+  <p>Tupla: a ordem importa e não muda. Set: só importa se está ou não está.</p>
+</div>
+
+<div class="aula-parte" id="aula-tuplas-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/datastructures.html#tuples-and-sequences" target="_blank" rel="noopener noreferrer">Tutorial oficial: tuplas</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/datastructures.html#sets" target="_blank" rel="noopener noreferrer">Tutorial oficial: conjuntos (sets)</a></p>
+</div>

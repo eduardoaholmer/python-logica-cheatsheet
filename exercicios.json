@@ -241,6 +241,22 @@
     ]
   },
   {
+    "id": "contar-vogais",
+    "titulo": "Contar vogais",
+    "secao": "strings",
+    "nivel": "fácil",
+    "enunciado": "`vogais` devolve quantas vogais o texto tem, contando maiúsculas e minúsculas. Não se preocupe com acentos.",
+    "dica": "Um `for` percorre o texto letra por letra. `letra in \"aeiou\"` diz se é vogal. Passe para minúsculas antes.",
+    "inicial": "def vogais(texto):\n    ...",
+    "solucao": "def vogais(texto):\n    total = 0\n    for letra in texto.lower():\n        if letra in \"aeiou\":\n            total += 1\n    return total",
+    "testes": [
+      "vogais(\"banana\") == 3",
+      "vogais(\"Python\") == 1",
+      "vogais(\"AEIOU\") == 5",
+      "vogais(\"\") == 0"
+    ]
+  },
+  {
     "id": "palindromo",
     "titulo": "Palíndromo",
     "secao": "strings",
@@ -253,6 +269,37 @@
       "palindromo(\"arara\") == True",
       "palindromo(\"A base do teto desaba\") == True",
       "palindromo(\"python\") == False"
+    ]
+  },
+  {
+    "id": "comprimir-texto",
+    "titulo": "Comprimir texto",
+    "secao": "strings",
+    "nivel": "difícil",
+    "enunciado": "`comprimir` troca cada sequência de letras iguais pela letra e a quantidade: `\"aaabb\"` vira `\"a3b2\"`. Se a letra voltar depois, conta de novo: `\"aba\"` vira `\"a1b1a1\"`.",
+    "dica": "Guarde a letra atual e quantas já viu. Quando a próxima for diferente, escreva as duas no resultado e recomece a contagem. A última sequência só é escrita depois do loop.",
+    "inicial": "def comprimir(texto):\n    ...",
+    "solucao": "def comprimir(texto):\n    if not texto:\n        return \"\"\n    resultado = \"\"\n    atual = texto[0]\n    vezes = 0\n    for letra in texto:\n        if letra == atual:\n            vezes += 1\n        else:\n            resultado += f\"{atual}{vezes}\"\n            atual = letra\n            vezes = 1\n    return resultado + f\"{atual}{vezes}\"",
+    "testes": [
+      "comprimir(\"aaabb\") == \"a3b2\"",
+      "comprimir(\"aba\") == \"a1b1a1\"",
+      "comprimir(\"z\") == \"z1\"",
+      "comprimir(\"\") == \"\""
+    ]
+  },
+  {
+    "id": "primeiro-e-ultimo",
+    "titulo": "Primeiro e último",
+    "secao": "listas",
+    "nivel": "fácil",
+    "enunciado": "`pontas` devolve uma lista com o primeiro e o último item da lista recebida. Se ela tiver um item só, ele aparece duas vezes.",
+    "dica": "O primeiro está no índice `0` e o último no `-1`. Monte uma lista nova com os dois.",
+    "inicial": "def pontas(lista):\n    ...",
+    "solucao": "def pontas(lista):\n    return [lista[0], lista[-1]]",
+    "testes": [
+      "pontas([1, 2, 3, 4]) == [1, 4]",
+      "pontas([\"a\", \"b\"]) == [\"a\", \"b\"]",
+      "pontas([7]) == [7, 7]"
     ]
   },
   {
@@ -271,6 +318,38 @@
     ]
   },
   {
+    "id": "girar-a-lista",
+    "titulo": "Girar a lista",
+    "secao": "listas",
+    "nivel": "difícil",
+    "enunciado": "`girar` leva os últimos `n` itens para o começo e devolve uma lista nova: `girar([1, 2, 3, 4, 5], 2)` dá `[4, 5, 1, 2, 3]`. O `n` pode ser maior que a lista: aí ela dá a volta.",
+    "dica": "Junte duas fatias: os últimos `n` e o que sobra. Para o `n` grande, use o resto: girar 7 vezes uma lista de 5 é igual a girar 2. Cuide da lista vazia.",
+    "inicial": "def girar(lista, n):\n    ...",
+    "solucao": "def girar(lista, n):\n    if not lista:\n        return []\n    corte = len(lista) - n % len(lista)\n    return lista[corte:] + lista[:corte]",
+    "testes": [
+      "girar([1, 2, 3, 4, 5], 2) == [4, 5, 1, 2, 3]",
+      "girar([1, 2, 3, 4, 5], 7) == [4, 5, 1, 2, 3]",
+      "girar([1, 2, 3], 0) == [1, 2, 3]",
+      "girar([1, 2, 3], 3) == [1, 2, 3]",
+      "girar([], 4) == []"
+    ]
+  },
+  {
+    "id": "tem-em-estoque",
+    "titulo": "Tem em estoque?",
+    "secao": "dicts",
+    "nivel": "fácil",
+    "enunciado": "`tem` recebe o estoque `{produto: quantidade}` e um produto. Devolva `True` se houver pelo menos uma unidade. Produto que não está no dicionário conta como 0.",
+    "dica": "`estoque.get(produto, 0)` devolve a quantidade ou 0. Falta só comparar.",
+    "inicial": "def tem(estoque, produto):\n    ...",
+    "solucao": "def tem(estoque, produto):\n    return estoque.get(produto, 0) > 0",
+    "testes": [
+      "tem({\"café\": 3}, \"café\") == True",
+      "tem({\"café\": 0}, \"café\") == False",
+      "tem({\"café\": 3}, \"chá\") == False"
+    ]
+  },
+  {
     "id": "total-do-carrinho",
     "titulo": "Total do carrinho",
     "secao": "dicts",
@@ -283,6 +362,22 @@
       "total({\"café\": 2, \"pão\": 3}, {\"café\": 10, \"pão\": 1}) == 23",
       "total({\"café\": 1, \"bolo\": 1}, {\"café\": 10}) == 10",
       "total({}, {\"café\": 10}) == 0"
+    ]
+  },
+  {
+    "id": "o-mais-comum",
+    "titulo": "O mais comum",
+    "secao": "dicts",
+    "nivel": "difícil",
+    "enunciado": "`mais_comum` devolve o item que mais aparece na lista. No empate, vence o que apareceu primeiro. Lista vazia devolve `None`.",
+    "dica": "Conte tudo num dicionário. Depois percorra os pares guardando o campeão, e troque só quando a contagem for maior: assim o primeiro ganha o empate.",
+    "inicial": "def mais_comum(itens):\n    ...",
+    "solucao": "def mais_comum(itens):\n    contagem = {}\n    for item in itens:\n        contagem[item] = contagem.get(item, 0) + 1\n    campeao = None\n    maior = 0\n    for item, vezes in contagem.items():\n        if vezes > maior:\n            campeao = item\n            maior = vezes\n    return campeao",
+    "testes": [
+      "mais_comum([\"a\", \"b\", \"a\", \"c\"]) == \"a\"",
+      "mais_comum([1, 2, 2, 1]) == 1",
+      "mais_comum([\"x\"]) == \"x\"",
+      "mais_comum([]) == None"
     ]
   },
   {
@@ -301,6 +396,51 @@
     ]
   },
   {
+    "id": "sem-repetir",
+    "titulo": "Sem repetir, na mesma ordem",
+    "secao": "tuplas",
+    "nivel": "médio",
+    "enunciado": "`sem_repetir` devolve uma lista sem os repetidos, mantendo a ordem em que cada item apareceu pela primeira vez.",
+    "dica": "`list(set(lista))` perde a ordem. Percorra a lista guardando num `set` o que já viu, e só acrescente o que ainda não está nele.",
+    "inicial": "def sem_repetir(lista):\n    ...",
+    "solucao": "def sem_repetir(lista):\n    vistos = set()\n    resultado = []\n    for item in lista:\n        if item not in vistos:\n            vistos.add(item)\n            resultado.append(item)\n    return resultado",
+    "testes": [
+      "sem_repetir([3, 1, 3, 2, 1]) == [3, 1, 2]",
+      "sem_repetir([\"z\", \"a\", \"z\"]) == [\"z\", \"a\"]",
+      "sem_repetir([]) == []"
+    ]
+  },
+  {
+    "id": "ponto-mais-perto",
+    "titulo": "Ponto mais perto",
+    "secao": "tuplas",
+    "nivel": "difícil",
+    "enunciado": "`mais_perto` recebe uma lista de pontos `(x, y)` e devolve o que está mais perto de `(0, 0)`. No empate, vence o primeiro.",
+    "dica": "Não precisa de raiz quadrada: quem tem o menor `x ** 2 + y ** 2` está mais perto. `min()` aceita `key`, igual ao `sorted()`.",
+    "inicial": "def mais_perto(pontos):\n    ...",
+    "solucao": "def mais_perto(pontos):\n    return min(pontos, key=lambda ponto: ponto[0] ** 2 + ponto[1] ** 2)",
+    "testes": [
+      "mais_perto([(3, 4), (1, 1), (0, 5)]) == (1, 1)",
+      "mais_perto([(-1, 0), (2, 2)]) == (-1, 0)",
+      "mais_perto([(0, 2), (2, 0)]) == (0, 2)"
+    ]
+  },
+  {
+    "id": "pegar-com-seguranca",
+    "titulo": "Pegar com segurança",
+    "secao": "erros",
+    "nivel": "fácil",
+    "enunciado": "`pegar` devolve o item da lista naquele índice. Se o índice não existir, devolve `None` em vez de quebrar.",
+    "dica": "Ponha `return lista[indice]` no `try` e capture `IndexError`.",
+    "inicial": "def pegar(lista, indice):\n    ...",
+    "solucao": "def pegar(lista, indice):\n    try:\n        return lista[indice]\n    except IndexError:\n        return None",
+    "testes": [
+      "pegar([\"a\", \"b\"], 1) == \"b\"",
+      "pegar([\"a\", \"b\"], 5) == None",
+      "pegar([], 0) == None"
+    ]
+  },
+  {
     "id": "divisao-segura",
     "titulo": "Divisão segura",
     "secao": "erros",
@@ -313,6 +453,22 @@
       "dividir(10, 4) == 2.5",
       "dividir(1, 0) == None",
       "erro_de(dividir, 10, \"2\") == \"ValueError\""
+    ]
+  },
+  {
+    "id": "somar-o-que-der",
+    "titulo": "Somar o que der",
+    "secao": "erros",
+    "nivel": "difícil",
+    "enunciado": "`somar_validos` recebe uma lista de textos e soma os que são números inteiros, ignorando os outros. Se nenhum servir, lança `ValueError`.",
+    "dica": "O `try` fica dentro do `for`: assim um texto ruim não interrompe os outros. Conte quantos deram certo para saber se lança o erro no final.",
+    "inicial": "def somar_validos(textos):\n    ...",
+    "solucao": "def somar_validos(textos):\n    total = 0\n    validos = 0\n    for texto in textos:\n        try:\n            total += int(texto)\n        except ValueError:\n            continue\n        validos += 1\n    if validos == 0:\n        raise ValueError(\"nenhum número válido\")\n    return total",
+    "testes": [
+      "somar_validos([\"10\", \"abc\", \"5\"]) == 15",
+      "somar_validos([\"-3\", \"2.5\", \"3\"]) == 0",
+      "erro_de(somar_validos, [\"x\", \"y\"]) == \"ValueError\"",
+      "erro_de(somar_validos, []) == \"ValueError\""
     ]
   },
   {

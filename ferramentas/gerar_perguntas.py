@@ -6,9 +6,11 @@ então ele não tem como estar errado.
 Uso: python3 ferramentas/gerar_perguntas.py
 """
 
+import contextlib
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -23,7 +25,9 @@ LACUNA = "____"
 
 def o_que_aparece(codigo):
     """O texto que a pessoa vê ao rodar, com o nome do erro no fim, se houver."""
-    resultado = executar(codigo)
+    # Algumas perguntas gravam arquivos: que seja longe do projeto
+    with tempfile.TemporaryDirectory() as pasta, contextlib.chdir(pasta):
+        resultado = executar(codigo)
     linhas = []
     for passo in resultado["passos"]:
         linhas += [passo["impresso"].rstrip("\n")] if passo["impresso"] else []
