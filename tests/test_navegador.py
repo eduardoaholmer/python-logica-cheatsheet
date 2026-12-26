@@ -1,0 +1,151 @@
+"""Usa a página num Chromium real, com o Pyodide baixado do CDN."""
+
+import functools
+import json
+import re
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+from conftest import RAIZ
+from playwright.sync_api import expect, sync_playwright
+
+pytestmark = pytest.mark.navegador
+CARREGAR_PYTHON = 60_000
+
+
+class Servidor(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+@pytest.fixture(scope="module")
+def endereco():
+    servidor = ThreadingHTTPServer(
+        ("127.0.0.1", 0), functools.partial(Servidor, directory=str(RAIZ))
+    )
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{servidor.server_port}/"
+    servidor.shutdown()
+
+
+@pytest.fixture(scope="module")
+def navegador():
+    with sync_playwright() as p:
+        aberto = p.chromium.launch()
+        yield aberto
+        aberto.close()
+
+
+@pytest.fixture
+def pagina(navegador, endereco):
+    contexto = navegador.new_context(viewport={"width": 1280, "height": 800})
+    pagina = contexto.new_page()
+    erros = []
+    pagina.on("pageerror", lambda e: erros.append(str(e)))
+    pagina.on("console", lambda m: erros.append(m.text) if m.type == "error" else None)
+    pagina.goto(endereco)
+    expect(pagina.locator("#progresso")).to_be_visible()
+    yield pagina
+    contexto.close()
+    assert not erros
+
+
+def escrever(area, codigo):
+    area.fill(codigo)
+
+
+def test_todos_os_exemplos_rodam_no_navegador(pagina):
+    """O CPython do CI e o Pyodide são builds diferentes; aqui vale o segundo."""
+    blocos = pagina.locator(".code-block:has(.rodar)")
+    assert blocos.count() > 50
+    for i in range(blocos.count()):
+        bloco = blocos.nth(i)
+        bloco.get_by_role("button", name=re.compile("^Rodar")).click()
+        expect(bloco.locator(".saida")).to_be_visible(timeout=CARREGAR_PYTHON)
+        erro = bloco.locator(".saida-erro")
+        assert erro.count() == 0, f"{bloco.locator('pre').inner_text()}\n{erro.all_inner_texts()}"
+
+
+def test_editar_rodar_e_restaurar(pagina):
+    bloco = pagina.locator("#loops .code-block").first
+    bloco.get_by_role("button", name="Editar").click()
+    escrever(bloco.locator("textarea"), "6 * 7")
+    bloco.locator("textarea").press("Control+Enter")
+    expect(bloco.locator(".saida")).to_contain_text("6 * 7 → 42", timeout=CARREGAR_PYTHON)
+    bloco.get_by_role("button", name="Restaurar").click()
+    expect(bloco.locator("pre")).to_contain_text("for nome in nomes")
+
+
+def test_editor_indenta_e_nao_prende_o_teclado(pagina):
+    bloco = pagina.locator("#loops .code-block").first
+    bloco.get_by_role("button", name="Editar").click()
+    area = bloco.locator("textarea")
+    escrever(area, "")
+    area.press_sequentially("if True:")
+    area.press("Enter")
+    area.press_sequentially("x = 1")
+    expect(area).to_have_value("if True:\n    x = 1")
+    area.press("Escape")
+    area.press("Tab")
+    expect(area).not_to_be_focused()
+
+
+def test_loop_infinito_e_cortado_e_o_python_volta(pagina):
+    bloco = pagina.locator("#loops .code-block").first
+    bloco.get_by_role("button", name="Editar").click()
+    area, rodar = bloco.locator("textarea"), bloco.locator(".rodar")
+    escrever(area, "while True:\n    pass")
+    rodar.click()
+    expect(bloco.locator(".saida")).to_contain_text("Tempo esgotado", timeout=CARREGAR_PYTHON)
+    escrever(area, "1 + 1")
+    rodar.click()
+    expect(bloco.locator(".saida")).to_contain_text("1 + 1 → 2", timeout=CARREGAR_PYTHON)
+
+
+def test_resolver_desafio_guarda_o_progresso(pagina):
+    ex = json.loads((RAIZ / "exercicios.json").read_text())[0]
+    pagina.locator("#progresso-proximo").click()
+    desafio = pagina.locator(f"#desafio-{ex['id']}")
+    conferir = desafio.get_by_role("button", name="Conferir")
+
+    conferir.click()
+    expect(desafio.locator(".saida")).to_contain_text("0 de 3 testes", timeout=CARREGAR_PYTHON)
+    escrever(desafio.locator("textarea"), ex["solucao"])
+    conferir.click()
+    expect(desafio.locator(".saida")).to_contain_text("Resolvido!")
+
+    pagina.reload()
+    expect(pagina.locator("#progresso-contagem")).to_have_text("1 de 16 desafios resolvidos.")
+    expect(desafio).to_have_class(re.compile("resolvido"))
+    expect(pagina.locator('nav a[href="#variaveis"]')).to_have_class(re.compile("feito"))
+
+
+def test_busca_filtra_os_cards(pagina):
+    pagina.keyboard.press("/")
+    pagina.keyboard.type("dataclass")
+    expect(pagina.locator("main .card:visible")).to_have_count(1)
+    pagina.keyboard.press("Escape")
+    expect(pagina.locator("#loops")).to_be_visible()
+
+
+def test_funciona_offline_depois_do_primeiro_uso(pagina):
+    pagina.evaluate("navigator.serviceWorker.ready")
+    pagina.reload()  # agora com o service worker no controle
+    rodar = pagina.locator("#listas .rodar").first
+    saida = pagina.locator("#listas .saida").first
+    rodar.click()
+    expect(saida).to_be_visible(timeout=CARREGAR_PYTHON)
+
+    pagina.context.set_offline(True)
+    pagina.reload()
+    rodar.click()
+    expect(saida).to_contain_text("len(t) → 4", timeout=CARREGAR_PYTHON)
+
+
+@pytest.mark.parametrize("largura", [360, 768, 1280])
+def test_nada_vaza_para_o_lado(pagina, largura):
+    pagina.set_viewport_size({"width": largura, "height": 800})
+    pagina.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")
+    expect(pagina.locator(".desafio textarea")).to_have_count(16)
+    assert pagina.evaluate("document.documentElement.scrollWidth") <= largura

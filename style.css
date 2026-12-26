@@ -530,6 +530,10 @@ section.hidden {
   display: none;
 }
 
+[id^="desafio-"] {
+  scroll-margin-top: var(--scroll-offset);
+}
+
 section h2 {
   display: flex;
   align-items: center;
@@ -850,7 +854,7 @@ pre {
 
 /* <pre> sem wrapper (antes do JS rodar) mantém o espaçamento */
 .card > pre,
-.side-by-side pre {
+.side-by-side > div > pre {
   margin-top: 0.85rem;
 }
 
@@ -928,9 +932,7 @@ pre code:not([class*="language-"]) {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+  z-index: 1;
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: 7px;
@@ -967,20 +969,322 @@ pre code:not([class*="language-"]) {
   opacity: 1;
 }
 
-.copy-btn svg {
-  flex-shrink: 0;
-}
-
 /* Telas de toque não têm hover: botão discreto sempre visível */
 @media (hover: none) {
   .copy-btn {
     opacity: 0.85;
-    padding: 0.35rem;
   }
 
-  .copy-btn span {
-    display: none;
+  /* Abaixo de 16px o iOS dá zoom na página ao focar o campo */
+  .editor-camadas > * {
+    font-size: 16px;
   }
+}
+
+/* === RODAR E EDITAR === */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.acao {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 0.32rem 0.7rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.acao:hover {
+  color: var(--text);
+  background: var(--surface2);
+  border-color: var(--border-strong);
+}
+
+.acao.rodar {
+  color: var(--accent-green);
+  background: var(--green-soft);
+  border-color: var(--green-border);
+}
+
+.acao.rodar::before {
+  content: '▶' / '';
+  font-size: 0.6rem;
+  margin-right: 0.45rem;
+}
+
+.acao.rodar:hover {
+  border-color: var(--accent-green);
+}
+
+.acao:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.editor {
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+}
+
+.editor:focus-within {
+  border-color: var(--accent-py);
+  box-shadow: 0 0 0 3px var(--tag-py);
+}
+
+/* <pre> e <textarea> na mesma célula: o <pre> dá o tamanho para os dois */
+.editor-camadas {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+}
+
+.editor-camadas > * {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 0.95rem 1.1rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  letter-spacing: normal;
+  tab-size: 4;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.editor-camadas textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  color: transparent;
+  caret-color: var(--text);
+  outline: none; /* o foco aparece em .editor:focus-within */
+}
+
+.editor-camadas textarea::selection {
+  background: var(--tag-py);
+}
+
+.saida {
+  margin-top: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  max-height: 22rem;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--surface2);
+  border-left: 2px solid var(--accent-green);
+  border-radius: 0 8px 8px 0;
+}
+
+.saida:has(.saida-erro, .falhou) {
+  border-left-color: var(--accent-coral);
+}
+
+.saida-texto {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.saida-valor {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.saida-valor b {
+  color: var(--accent-green);
+  font-weight: 500;
+}
+
+.saida-erro strong {
+  color: var(--accent-coral);
+}
+
+.saida-erro p,
+.saida-vazia {
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+}
+
+/* === DESAFIOS === */
+.desafio {
+  display: block;
+  padding: 0;
+}
+
+.card.wide.desafio {
+  background: var(--surface);
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.desafio[open] {
+  padding-bottom: 1.4rem;
+}
+
+.desafio summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.95rem 1.4rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  list-style: none;
+}
+
+.desafio summary::-webkit-details-marker {
+  display: none;
+}
+
+.desafio summary::after {
+  content: '+' / '';
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.desafio[open] summary::after {
+  content: '−' / '';
+}
+
+.desafio-tag {
+  align-self: center;
+  margin-bottom: 0;
+  background: color-mix(in srgb, var(--accent-amber) 13%, transparent);
+  color: var(--accent-amber);
+}
+
+.desafio-titulo {
+  font-weight: 600;
+}
+
+.desafio-nivel {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.desafio-situacao {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-green);
+}
+
+.desafio > :not(summary) {
+  margin-left: 1.4rem;
+  margin-right: 1.4rem;
+}
+
+.desafio-corpo {
+  margin-top: 0.85rem;
+}
+
+.desafio-extra > * {
+  margin-top: 0.85rem;
+}
+
+.veredito {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.veredito.ok {
+  color: var(--accent-green);
+}
+
+.testes {
+  list-style: none;
+  margin-top: 0.3rem;
+}
+
+.testes li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.testes code {
+  font-family: inherit;
+  color: var(--text);
+}
+
+.testes li::before {
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.testes .ok::before {
+  content: '✓' / '';
+  color: var(--accent-green);
+}
+
+.testes .falhou::before {
+  content: '✗' / '';
+  color: var(--accent-coral);
+}
+
+/* Progresso dos desafios */
+.progresso {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  font-size: 0.88rem;
+}
+
+.progresso-texto {
+  color: var(--text-muted);
+}
+
+.progresso-texto strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.progresso a[href] {
+  color: var(--accent-py);
+  text-underline-offset: 3px;
+}
+
+.progresso-trilho {
+  height: 4px;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  background: var(--surface3);
+  border-radius: 999px;
+}
+
+#progresso-barra {
+  width: 0;
+  height: 100%;
+  background: var(--accent-green);
+  border-radius: inherit;
+  transition: width 0.4s;
+}
+
+nav a.feito::after {
+  content: '✓' / '';
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-green);
 }
 
 /* === SEM RESULTADOS === */
@@ -1204,8 +1508,17 @@ footer a:hover {
     gap: 0.75rem;
   }
 
-  .card {
+  .card:not(.desafio) {
     padding: 1.1rem 1.1rem 1.2rem;
+  }
+
+  .desafio summary {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .desafio > :not(summary) {
+    margin-left: 1.1rem;
+    margin-right: 1.1rem;
   }
 
   .side-by-side {
@@ -1234,6 +1547,9 @@ footer a:hover {
   .search-wrapper,
   #theme-toggle,
   .copy-btn,
+  .acoes,
+  .desafio,
+  .progresso,
   .anchor-btn,
   .sidebar,
   .legend-hint {
