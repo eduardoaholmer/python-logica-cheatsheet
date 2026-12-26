@@ -79,7 +79,7 @@ def test_resolver_desafio_guarda_o_progresso(pagina):
     pagina.reload()
     expect(pagina.locator("#progresso-contagem")).to_have_text(f"1 de {TOTAL} desafios resolvidos.")
     expect(desafio).to_have_class(re.compile("resolvido"))
-    expect(pagina.locator('nav a[href="#variaveis"]')).to_have_class(re.compile("feito"))
+    expect(pagina.locator('nav a[href="#variaveis"]')).to_have_attribute("data-feitos", "1/3")
 
 
 def test_busca_filtra_os_cards(pagina):
@@ -136,7 +136,8 @@ def test_link_abre_a_aula_no_trecho_certo(pagina):
 
 
 def test_errar_uma_pergunta_explica_e_leva_ao_trecho_da_aula(pagina):
-    pergunta = json.loads((RAIZ / "perguntas.json").read_text())[0]
+    perguntas = json.loads((RAIZ / "perguntas.json").read_text())
+    pergunta = next(p for p in perguntas if p["secao"] == "loops")
     cartao = pagina.locator("#loops .perguntas")
     cartao.locator("summary").click()
     expect(cartao).not_to_contain_text(pergunta["certa"]["porque"].split("`")[0])
@@ -169,15 +170,15 @@ def test_menu_mostra_quantos_desafios_da_secao_faltam(pagina):
 def test_mexer_na_formula_muda_o_codigo_e_o_resultado(pagina):
     formula = pagina.locator("#loops .formula")
     formula.get_by_role("button", name="Rodar").click()
-    expect(formula).to_contain_text("→ [1, 3, 5, 7, 9]", timeout=CARREGAR_PYTHON)
+    expect(formula).to_contain_text("[1, 3, 5, 7, 9]", timeout=CARREGAR_PYTHON)
 
     formula.get_by_label("passo").fill("3")
     expect(formula.locator("pre")).to_have_text("list(range(1, 10, 3))")
-    expect(formula).to_contain_text("→ [1, 4, 7]")
+    expect(formula).to_contain_text("[1, 4, 7]")
     expect(formula.locator(".regua .dentro")).to_have_text(["1", "4", "7"])
 
     formula.get_by_label("passo").press("ArrowUp")
-    expect(formula).to_contain_text("→ [1, 5, 9]")
+    expect(formula).to_contain_text("[1, 5, 9]")
 
     formula.get_by_role("button", name="Contra a mão").click()
     expect(formula).to_contain_text("Lista vazia")
@@ -185,3 +186,65 @@ def test_mexer_na_formula_muda_o_codigo_e_o_resultado(pagina):
     expect(formula).to_contain_text("ValueError")
     formula.get_by_label("fim").fill("999")
     expect(formula).to_contain_text("de -10 a 20")
+
+
+def rodar_formula(pagina, secao):
+    formula = pagina.locator(f"#{secao} .formula")
+    formula.get_by_role("button", name="Rodar").click()
+    expect(formula.locator(".formula-valor").first).to_be_visible(timeout=CARREGAR_PYTHON)
+    return formula
+
+
+def test_formula_dos_booleanos(pagina):
+    formula = rodar_formula(pagina, "operadores")
+    expect(formula.locator(".atual td")).to_have_text(["True", "False", "False", "True", "False"])
+    formula.get_by_label("b é verdadeiro").check()
+    expect(formula.locator(".atual td")).to_have_text(["True", "True", "True", "True", "False"])
+
+
+def test_formula_do_if_mostra_o_que_nem_foi_lido(pagina):
+    formula = rodar_formula(pagina, "condicionais")
+    expect(formula.locator(".rodou")).to_contain_text("elif nota >= 6")
+    formula.get_by_label("nota").fill("9.5")
+    expect(formula.locator(".rodou")).to_contain_text("if nota >= 9")
+    expect(formula.locator(".ignorado")).to_have_count(2)
+
+
+def test_formula_da_fatia(pagina):
+    formula = rodar_formula(pagina, "strings")
+    expect(formula).to_contain_text("'choc'")
+    formula.get_by_role("button", name="Ao contrário").click()
+    expect(formula.locator("pre")).to_contain_text("s[::-1]")
+    expect(formula).to_contain_text("'etalocohc'")
+    formula.get_by_role("button", name="As 3 últimas").click()
+    expect(formula.locator(".dentro")).to_have_count(3)
+
+
+def test_formula_da_comprehension(pagina):
+    formula = rodar_formula(pagina, "funcoes-avancadas")
+    formula.get_by_label("expressão").select_option("n ** 2")
+    expect(formula).to_contain_text("[4, 16, 36]")
+    formula.get_by_label("condição").select_option("n > 10")
+    expect(formula.locator(".ignorado")).to_have_count(6)
+
+
+def test_formula_da_copia(pagina):
+    formula = rodar_formula(pagina, "pegadinhas")
+    expect(formula).to_contain_text("Uma lista só")
+    formula.get_by_label("como criar b").select_option("b = a.copy()")
+    expect(formula).to_contain_text("Duas listas separadas")
+    expect(formula).to_contain_text("a → [1, 2]")
+
+
+def test_todas_as_aulas_rodam_no_navegador(pagina):
+    abrir = pagina.locator(".aula-abrir")
+    assert abrir.count() == 16
+    for i in range(abrir.count()):
+        abrir.nth(i).click()
+    expect(pagina.locator(".aula-decorar")).to_have_count(16)
+    blocos = pagina.locator(".aula .code-block:has(.rodar)")
+    for i in range(blocos.count()):
+        bloco = blocos.nth(i)
+        bloco.get_by_role("button", name=re.compile("^Rodar")).click()
+        expect(bloco.locator(".saida")).to_be_visible(timeout=CARREGAR_PYTHON)
+        assert bloco.locator(".saida-erro").count() == 0, bloco.locator("pre").inner_text()

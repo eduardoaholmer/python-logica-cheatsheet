@@ -1,0 +1,85 @@
+<div class="aula-parte" id="aula-modulos-pense">
+  <h3>Pense assim</h3>
+  <p>Você não fabrica uma furadeira para pôr um quadro na parede: pega a caixa de ferramentas do armário. O armário do Python já vem cheio, com caixas de matemática, de datas, de sorteio. O <code>import</code> traz a caixa para a sua mesa.</p>
+</div>
+
+<div class="aula-parte" id="aula-modulos-definicao">
+  <h3>Definição</h3>
+  <p>Um módulo é um arquivo <code>.py</code> com código que outros programas podem usar. Os seus arquivos também são módulos: se você criar <code>precos.py</code>, outro arquivo da mesma pasta pode escrever <code>import precos</code>.</p>
+  <p>Eles vêm de três lugares:</p>
+  <ul>
+    <li><strong>Biblioteca padrão:</strong> já vem com o Python. É o caso de <code>math</code>, <code>json</code> e <code>datetime</code>.</li>
+    <li><strong>Instalados por você:</strong> pacotes da comunidade, com <code>pip install</code>. É o caso de <code>requests</code> e <code>pandas</code>.</li>
+    <li><strong>Seus:</strong> os arquivos do próprio projeto.</li>
+  </ul>
+</div>
+
+<div class="aula-parte" id="aula-modulos-formas">
+  <h3>Qual forma de import?</h3>
+  <table>
+    <tr><th>Escreva</th><th>Para usar</th><th>Quando</th></tr>
+    <tr><td><code>import math</code></td><td><code>math.sqrt(9)</code></td><td>quase sempre: dá para ver de onde veio</td></tr>
+    <tr><td><code>from math import sqrt</code></td><td><code>sqrt(9)</code></td><td>usa a mesma função muitas vezes</td></tr>
+    <tr><td><code>import datetime as dt</code></td><td><code>dt.date(2026, 1, 1)</code></td><td>o nome é longo</td></tr>
+  </table>
+  <p>Evite <code>from math import *</code>. Ele despeja dezenas de nomes no seu código, e um deles pode substituir um nome seu sem avisar.</p>
+</div>
+
+<div class="aula-parte" id="aula-modulos-prontas">
+  <h3>Sem e com módulo</h3>
+  <p>Mediana é o valor do meio. Na mão, é preciso lembrar de ordenar e de tratar a quantidade par:</p>
+  <pre><code class="language-python">notas = [9, 5, 7, 6]
+ordem = sorted(notas)
+meio = len(ordem) // 2
+if len(ordem) % 2 == 1:
+    mediana = ordem[meio]
+else:
+    mediana = (ordem[meio - 1] + ordem[meio]) / 2
+print(mediana)  # → 6.5</code></pre>
+  <p>Alguém já escreveu e testou isso:</p>
+  <pre><code class="language-python">from statistics import median
+
+median([9, 5, 7, 6])  # → 6.5</code></pre>
+  <p>Antes de escrever uma função "que todo mundo precisa", procure na biblioteca padrão.</p>
+</div>
+
+<div class="aula-parte" id="aula-modulos-json">
+  <h3>dumps ou loads?</h3>
+  <p>O "s" no fim é de <strong>string</strong>. <code>dumps</code> despeja o dado num texto, para salvar ou enviar. <code>loads</code> carrega o texto de volta:</p>
+  <pre><code class="language-python">import json
+
+json.dumps({"ok": True})    # → '{"ok": true}'
+json.loads('{"ok": true}')  # → {"ok": True}</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-modulos-sorteio">
+  <h3>Qual função de random?</h3>
+  <table>
+    <tr><th>Quero</th><th>Use</th><th>Atenção</th></tr>
+    <tr><td>um número inteiro</td><td><code>randint(1, 6)</code></td><td>aqui o fim <strong>entra</strong></td></tr>
+    <tr><td>um item da lista</td><td><code>choice(lista)</code></td><td>não mexe na lista</td></tr>
+    <tr><td>vários itens sem repetir</td><td><code>sample(lista, 3)</code></td><td>devolve uma lista nova</td></tr>
+    <tr><td>embaralhar tudo</td><td><code>shuffle(lista)</code></td><td>muda a lista e devolve <code>None</code></td></tr>
+  </table>
+</div>
+
+<div class="aula-parte" id="aula-modulos-cuidado">
+  <h3>Cuidado: seu arquivo com nome de módulo</h3>
+  <p>Se você salvar seu exercício como <code>random.py</code>, o <code>import random</code> vai achar o <strong>seu</strong> arquivo primeiro, e <code>random.randint</code> não vai existir nele. O erro é um <code>AttributeError</code> que não faz sentido nenhum.</p>
+  <p>Nunca dê a um arquivo o nome de um módulo que você usa. Para conferir de onde um módulo veio, olhe o <code>__name__</code> e o <code>__file__</code>:</p>
+  <pre><code class="language-python">import json
+
+json.__name__  # → "json"
+json.__file__.endswith("__init__.py")  # → True</code></pre>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-modulos-decorar">
+  <h3>Para decorar</h3>
+  <p><code>import math</code> traz a caixa. <code>from math import sqrt</code> traz só a ferramenta.</p>
+</div>
+
+<div class="aula-parte" id="aula-modulos-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/modules.html" target="_blank" rel="noopener noreferrer">Tutorial oficial: módulos</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/stdlib.html" target="_blank" rel="noopener noreferrer">Tutorial oficial: um passeio pela biblioteca padrão</a></p>
+</div>

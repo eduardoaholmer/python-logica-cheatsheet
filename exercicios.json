@@ -472,6 +472,21 @@
     ]
   },
   {
+    "id": "hipotenusa",
+    "titulo": "Hipotenusa",
+    "secao": "modulos",
+    "nivel": "fácil",
+    "enunciado": "`hipotenusa` recebe os dois lados menores de um triângulo retângulo e devolve o maior: a raiz quadrada de a² + b².",
+    "dica": "`math.sqrt()` calcula a raiz. Não esqueça do `math.` na frente.",
+    "inicial": "import math\n\ndef hipotenusa(a, b):\n    ...",
+    "solucao": "import math\n\ndef hipotenusa(a, b):\n    return math.sqrt(a ** 2 + b ** 2)",
+    "testes": [
+      "hipotenusa(3, 4) == 5.0",
+      "hipotenusa(5, 12) == 13.0",
+      "hipotenusa(8, 15) == 17.0"
+    ]
+  },
+  {
     "id": "dias-entre-datas",
     "titulo": "Dias entre datas",
     "secao": "modulos",
@@ -484,6 +499,36 @@
       "dias_entre(\"2026-12-01\", \"2026-12-25\") == 24",
       "dias_entre(\"2026-12-25\", \"2026-12-01\") == 24",
       "dias_entre(\"2024-02-28\", \"2024-03-01\") == 2"
+    ]
+  },
+  {
+    "id": "idade-completa",
+    "titulo": "Idade completa",
+    "secao": "modulos",
+    "nivel": "difícil",
+    "enunciado": "`idade` recebe a data de nascimento e a de hoje como texto, tipo `\"2004-05-20\"`, e devolve quantos anos completos a pessoa tem. Antes do aniversário, o ano ainda não conta.",
+    "dica": "Subtraia os anos. Depois compare o mês e o dia juntos, como tuplas: `(hoje.month, hoje.day) < (nasc.month, nasc.day)` diz se o aniversário ainda não chegou.",
+    "inicial": "from datetime import date\n\ndef idade(nascimento, hoje):\n    ...",
+    "solucao": "from datetime import date\n\ndef idade(nascimento, hoje):\n    nasc = date.fromisoformat(nascimento)\n    hoje = date.fromisoformat(hoje)\n    anos = hoje.year - nasc.year\n    if (hoje.month, hoje.day) < (nasc.month, nasc.day):\n        anos -= 1\n    return anos",
+    "testes": [
+      "idade(\"2004-05-20\", \"2026-05-20\") == 22",
+      "idade(\"2004-05-20\", \"2026-05-19\") == 21",
+      "idade(\"2004-12-31\", \"2026-01-01\") == 21",
+      "idade(\"2026-01-01\", \"2026-06-01\") == 0"
+    ]
+  },
+  {
+    "id": "salvar-lista",
+    "titulo": "Salvar lista",
+    "secao": "arquivos",
+    "nivel": "fácil",
+    "enunciado": "`salvar` recebe um caminho e uma lista de textos, e grava um item por linha. Todas as linhas terminam com `\\n`, até a última.",
+    "dica": "Abra com `\"w\"` e percorra a lista com `for`, escrevendo o item seguido de `\"\\n\"`.",
+    "inicial": "def salvar(caminho, itens):\n    ...\n\ndef ler(caminho):  # já pronta, os testes usam\n    with open(caminho, encoding=\"utf-8\") as f:\n        return f.read()\n\nopen(\"compras.txt\", \"w\").close()",
+    "solucao": "def salvar(caminho, itens):\n    with open(caminho, \"w\", encoding=\"utf-8\") as f:\n        for item in itens:\n            f.write(item + \"\\n\")\n\ndef ler(caminho):  # já pronta, os testes usam\n    with open(caminho, encoding=\"utf-8\") as f:\n        return f.read()\n\nopen(\"compras.txt\", \"w\").close()",
+    "testes": [
+      "[salvar(\"compras.txt\", [\"pão\", \"café\"]), ler(\"compras.txt\")][1] == \"pão\\ncafé\\n\"",
+      "[salvar(\"compras.txt\", [\"chá\"]), ler(\"compras.txt\")][1] == \"chá\\n\""
     ]
   },
   {
@@ -501,6 +546,50 @@
     ]
   },
   {
+    "id": "gastos-por-categoria",
+    "titulo": "Gastos por categoria",
+    "secao": "arquivos",
+    "nivel": "difícil",
+    "enunciado": "`gastos` lê um CSV com as colunas `categoria` e `valor` e devolve um dicionário com o total de cada categoria. O arquivo `gastos.csv` já é criado para você.",
+    "dica": "`csv.DictReader(f)` entrega cada linha como dicionário. O valor chega como texto: converta com `float()`. Some com o padrão do `.get(chave, 0)`.",
+    "inicial": "import csv\n\nwith open(\"gastos.csv\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"categoria,valor\\nmercado,50.5\\nlazer,30\\nmercado,20\\n\")\n\ndef gastos(caminho):\n    ...",
+    "solucao": "import csv\n\nwith open(\"gastos.csv\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"categoria,valor\\nmercado,50.5\\nlazer,30\\nmercado,20\\n\")\n\ndef gastos(caminho):\n    totais = {}\n    with open(caminho, newline=\"\", encoding=\"utf-8\") as f:\n        for linha in csv.DictReader(f):\n            categoria = linha[\"categoria\"]\n            totais[categoria] = totais.get(categoria, 0) + float(linha[\"valor\"])\n    return totais",
+    "testes": [
+      "gastos(\"gastos.csv\") == {\"mercado\": 70.5, \"lazer\": 30.0}",
+      "erro_de(gastos, \"nao-existe.csv\") == \"FileNotFoundError\""
+    ]
+  },
+  {
+    "id": "dobro-dos-positivos",
+    "titulo": "Dobro dos positivos",
+    "secao": "funcoes-avancadas",
+    "nivel": "fácil",
+    "enunciado": "`dobrar_positivos` devolve uma lista com o dobro de cada número maior que zero. Os outros ficam de fora.",
+    "dica": "Uma comprehension resolve: o que você quer, de onde vem, quais passam.",
+    "inicial": "def dobrar_positivos(nums):\n    ...",
+    "solucao": "def dobrar_positivos(nums):\n    return [n * 2 for n in nums if n > 0]",
+    "testes": [
+      "dobrar_positivos([1, -2, 3]) == [2, 6]",
+      "dobrar_positivos([0, -1]) == []",
+      "dobrar_positivos([5]) == [10]"
+    ]
+  },
+  {
+    "id": "maior-diferenca",
+    "titulo": "Maior diferença",
+    "secao": "funcoes-avancadas",
+    "nivel": "médio",
+    "enunciado": "`maior_diferenca` recebe duas listas do mesmo tamanho, compara item com item e devolve a maior distância entre os pares, sempre positiva.",
+    "dica": "`zip` junta os pares e `abs(a - b)` dá a distância. O `max()` aceita um gerador direto nos parênteses.",
+    "inicial": "def maior_diferenca(a, b):\n    ...",
+    "solucao": "def maior_diferenca(a, b):\n    return max(abs(x - y) for x, y in zip(a, b))",
+    "testes": [
+      "maior_diferenca([1, 5, 3], [2, 1, 3]) == 4",
+      "maior_diferenca([10], [3]) == 7",
+      "maior_diferenca([1, 2], [1, 2]) == 0"
+    ]
+  },
+  {
     "id": "ranking",
     "titulo": "Ranking",
     "secao": "funcoes-avancadas",
@@ -513,6 +602,37 @@
       "ranking([\"Ana\", \"Bruno\", \"Carla\"], [7, 5, 9]) == [\"Carla\", \"Ana\"]",
       "ranking([\"Ana\", \"Bruno\"], [6, 10]) == [\"Bruno\", \"Ana\"]",
       "ranking([\"Ana\"], [3]) == []"
+    ]
+  },
+  {
+    "id": "retangulo",
+    "titulo": "Retângulo",
+    "secao": "classes",
+    "nivel": "fácil",
+    "enunciado": "Crie a classe `Retangulo`, que recebe `base` e `altura`. O método `area()` devolve a área e `quadrado()` diz se os lados são iguais.",
+    "dica": "No `__init__`, guarde os dois com `self.`. Nos métodos, leia de volta com `self.base` e `self.altura`.",
+    "inicial": "class Retangulo:\n    def __init__(self, base, altura):\n        ...\n\n    def area(self):\n        ...\n\n    def quadrado(self):\n        ...",
+    "solucao": "class Retangulo:\n    def __init__(self, base, altura):\n        self.base = base\n        self.altura = altura\n\n    def area(self):\n        return self.base * self.altura\n\n    def quadrado(self):\n        return self.base == self.altura",
+    "testes": [
+      "Retangulo(3, 4).area() == 12",
+      "Retangulo(5, 5).quadrado() == True",
+      "Retangulo(3, 4).quadrado() == False",
+      "Retangulo(2, 7).altura == 7"
+    ]
+  },
+  {
+    "id": "fila-de-musicas",
+    "titulo": "Fila de músicas",
+    "secao": "classes",
+    "nivel": "médio",
+    "enunciado": "Crie a classe `Fila`. `adicionar(musica)` põe no fim e devolve quantas estão na fila. `tocar()` tira e devolve a primeira, ou `None` se a fila estiver vazia.",
+    "dica": "Crie `self.musicas = []` no `__init__`, não fora dele. `self.musicas.pop(0)` tira e devolve a primeira.",
+    "inicial": "class Fila:\n    def __init__(self):\n        ...\n\n    def adicionar(self, musica):\n        ...\n\n    def tocar(self):\n        ...",
+    "solucao": "class Fila:\n    def __init__(self):\n        self.musicas = []\n\n    def adicionar(self, musica):\n        self.musicas.append(musica)\n        return len(self.musicas)\n\n    def tocar(self):\n        if not self.musicas:\n            return None\n        return self.musicas.pop(0)",
+    "testes": [
+      "[(f := Fila()).adicionar(\"A\"), f.adicionar(\"B\")] == [1, 2]",
+      "[(f := Fila()).adicionar(\"A\"), f.adicionar(\"B\"), f.tocar(), f.tocar(), f.tocar()] == [1, 2, \"A\", \"B\", None]",
+      "[Fila().adicionar(\"A\"), Fila().adicionar(\"B\")] == [1, 1]"
     ]
   },
   {
@@ -547,6 +667,55 @@
     ]
   },
   {
+    "id": "saudacao-com-guarda",
+    "titulo": "Saudação com guarda",
+    "secao": "padroes",
+    "nivel": "médio",
+    "enunciado": "Escreva `saudacao(nome: str | None = None) -> str`. Sem nome, ou com nome vazio, devolve `\"Olá, visitante!\"`. Com nome, `\"Olá, Ana!\"`. Anote os tipos.",
+    "dica": "Comece pela guarda: `if not nome` cobre o `None` e o texto vazio de uma vez. Depois dela, o caminho normal não precisa de `else`.",
+    "inicial": "def saudacao(nome=None):\n    ...",
+    "solucao": "def saudacao(nome: str | None = None) -> str:\n    \"\"\"Saúda pelo nome, ou como visitante se ele faltar.\"\"\"\n    if not nome:\n        return \"Olá, visitante!\"\n    return f\"Olá, {nome}!\"",
+    "testes": [
+      "saudacao(\"Ana\") == \"Olá, Ana!\"",
+      "saudacao() == \"Olá, visitante!\"",
+      "saudacao(\"\") == \"Olá, visitante!\"",
+      "saudacao.__annotations__ == {\"nome\": str | None, \"return\": str}"
+    ]
+  },
+  {
+    "id": "em-blocos",
+    "titulo": "Em blocos",
+    "secao": "padroes",
+    "nivel": "difícil",
+    "enunciado": "Escreva `blocos(texto: str, tamanho: int) -> list[str]`, que corta o texto em pedaços do tamanho pedido. O último pode ser menor. Tamanho zero ou negativo lança `ValueError`. Anote os tipos.",
+    "dica": "Trate o tamanho inválido primeiro, com `raise`. Depois, `range(0, len(texto), tamanho)` dá o começo de cada pedaço, e uma fatia corta.",
+    "inicial": "def blocos(texto, tamanho):\n    ...",
+    "solucao": "def blocos(texto: str, tamanho: int) -> list[str]:\n    \"\"\"Corta o texto em pedaços de até `tamanho` letras.\"\"\"\n    if tamanho <= 0:\n        raise ValueError(\"o tamanho precisa ser positivo\")\n    return [texto[i:i + tamanho] for i in range(0, len(texto), tamanho)]",
+    "testes": [
+      "blocos(\"abcdefg\", 3) == [\"abc\", \"def\", \"g\"]",
+      "blocos(\"abcd\", 2) == [\"ab\", \"cd\"]",
+      "blocos(\"\", 5) == []",
+      "erro_de(blocos, \"abc\", 0) == \"ValueError\"",
+      "erro_de(blocos, \"abc\", -1) == \"ValueError\"",
+      "blocos.__annotations__ == {\"texto\": str, \"tamanho\": int, \"return\": list[str]}"
+    ]
+  },
+  {
+    "id": "quase-iguais",
+    "titulo": "Quase iguais",
+    "secao": "pegadinhas",
+    "nivel": "fácil",
+    "enunciado": "`mesmo_preco` diz se dois preços são iguais, mas hoje erra com `0.1 + 0.2` e `0.3`. Conserte.",
+    "dica": "`float` guarda uma aproximação, então `==` falha por uma diferença minúscula. `math.isclose(a, b)` aceita essa diferença.",
+    "inicial": "import math\n\ndef mesmo_preco(a, b):\n    return a == b",
+    "solucao": "import math\n\ndef mesmo_preco(a, b):\n    return math.isclose(a, b)",
+    "testes": [
+      "mesmo_preco(0.1 + 0.2, 0.3) == True",
+      "mesmo_preco(10.0, 10.0) == True",
+      "mesmo_preco(10.0, 10.01) == False"
+    ]
+  },
+  {
     "id": "sem-efeito-colateral",
     "titulo": "Sem estragar a original",
     "secao": "pegadinhas",
@@ -559,6 +728,21 @@
       "com_item([1, 2], 3) == [1, 2, 3]",
       "[com_item(original := [1], 2), original] == [[1, 2], [1]]",
       "com_item([], \"a\") == [\"a\"]"
+    ]
+  },
+  {
+    "id": "mesclar-configuracoes",
+    "titulo": "Mesclar configurações",
+    "secao": "pegadinhas",
+    "nivel": "difícil",
+    "enunciado": "`mesclar` recebe a configuração padrão e a do usuário e devolve uma nova, em que a do usuário vence. Se os dois lados tiverem um dicionário na mesma chave, junte os dois. Nenhum dos originais pode mudar.",
+    "dica": "`padrao.copy()` copia só a primeira camada: o dicionário de dentro continua o mesmo. Copie também os de dentro antes de mexer. `isinstance(valor, dict)` diz se é um dicionário.",
+    "inicial": "def mesclar(padrao, usuario):\n    novo = padrao\n    novo.update(usuario)\n    return novo",
+    "solucao": "def mesclar(padrao, usuario):\n    novo = padrao.copy()\n    for chave, valor in usuario.items():\n        antigo = novo.get(chave)\n        if isinstance(antigo, dict) and isinstance(valor, dict):\n            novo[chave] = {**antigo, **valor}\n        else:\n            novo[chave] = valor\n    return novo",
+    "testes": [
+      "mesclar({\"tema\": \"claro\", \"som\": True}, {\"tema\": \"escuro\"}) == {\"tema\": \"escuro\", \"som\": True}",
+      "mesclar({\"fonte\": {\"cor\": \"preto\", \"tamanho\": 12}}, {\"fonte\": {\"tamanho\": 14}}) == {\"fonte\": {\"cor\": \"preto\", \"tamanho\": 14}}",
+      "[mesclar(p := {\"f\": {\"a\": 1}}, {\"f\": {\"a\": 2}}), p] == [{\"f\": {\"a\": 2}}, {\"f\": {\"a\": 1}}]"
     ]
   }
 ]

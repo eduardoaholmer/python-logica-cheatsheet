@@ -1,0 +1,80 @@
+<div class="aula-parte" id="aula-funcoes-avancadas-pense">
+  <h3>Pense assim</h3>
+  <p>Uma esteira de fábrica leva uma peça de cada vez. Numa estação, uma máquina <strong>transforma</strong> a peça: é o <code>map</code>. Em outra, um fiscal <strong>barra</strong> as que não servem: é o <code>filter</code>. O <code>zip</code> é onde duas esteiras se encontram e as peças saem em pares.</p>
+  <p>E a esteira só anda quando alguém no fim pede a próxima peça.</p>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-avancadas-definicao">
+  <h3>Definição</h3>
+  <p>Estas funções recebem um <strong>iterável</strong>, que é qualquer coisa que o <code>for</code> percorre, e devolvem outro. Duas ideias valem para todas:</p>
+  <ul>
+    <li><strong>Função é um valor.</strong> Em <code>map(dobro, nums)</code>, <code>dobro</code> vai sem parênteses: você entrega a função para o <code>map</code> chamar. Com parênteses, você mesmo a chamaria, antes da hora.</li>
+    <li><strong>Nada é calculado na hora.</strong> <code>map</code>, <code>filter</code>, <code>zip</code> e os geradores entregam um item por vez, quando alguém pede. O <code>list()</code> pede todos.</li>
+  </ul>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-avancadas-transformar">
+  <h3>Sem e com comprehension</h3>
+  <pre><code class="language-python">nums = [1, 2, 3, 4]
+quadrados = []
+for n in nums:
+    if n % 2 == 0:
+        quadrados.append(n ** 2)
+quadrados  # → [4, 16]</code></pre>
+  <p>A comprehension junta as três partes numa linha. Leia assim: <strong>o que</strong> eu quero, <strong>de onde</strong> vem, <strong>quais</strong> passam:</p>
+  <pre><code class="language-python">nums = [1, 2, 3, 4]
+[n ** 2 for n in nums if n % 2 == 0]  # → [4, 16]</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-avancadas-comparacao">
+  <h3>map e filter ou comprehension?</h3>
+  <table>
+    <tr><th></th><th><code>map</code> / <code>filter</code></th><th>comprehension</th></tr>
+    <tr><td>Melhor quando</td><td>a função já existe: <code>map(int, textos)</code></td><td>você escreveria um <code>lambda</code></td></tr>
+    <tr><td>Transforma e filtra junto?</td><td>precisa de um dentro do outro</td><td>sim, na mesma linha</td></tr>
+    <tr><td>Devolve</td><td>um iterador, que se usa uma vez</td><td>uma lista pronta</td></tr>
+  </table>
+  <p>Na dúvida, comprehension. É o que a maioria dos programas em Python usa.</p>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-avancadas-perguntar">
+  <h3>any, all e o gerador</h3>
+  <p><code>any</code> e <code>all</code> respondem uma pergunta sobre a coleção inteira, e param assim que sabem a resposta. O que vai dentro dos parênteses é um <strong>gerador</strong>: uma comprehension sem colchetes, que não monta lista nenhuma:</p>
+  <pre><code class="language-python">precos = [10, 250, 30]
+any(p &gt; 200 for p in precos)  # → True  — parou no 250
+all(p &gt; 0 for p in precos)    # → True
+sum(p * 2 for p in precos)    # → 580</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-avancadas-zip">
+  <h3>O zip corta em silêncio</h3>
+  <p>Se uma lista for mais curta, o <code>zip</code> para nela e não avisa. Quando os tamanhos <strong>têm</strong> que ser iguais, peça para ele cobrar:</p>
+  <pre><code class="language-python">nomes = ["Ana", "Bruno", "Carla"]
+notas = [9, 7]
+list(zip(nomes, notas))  # → [("Ana", 9), ("Bruno", 7)]
+
+try:
+    list(zip(nomes, notas, strict=True))
+except ValueError:
+    print("tamanhos diferentes")  # → tamanhos diferentes</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-avancadas-cuidado">
+  <h3>Cuidado: só dá para usar uma vez</h3>
+  <p>O que <code>map</code>, <code>filter</code> e <code>zip</code> devolvem não é uma lista, é a esteira. Depois que as peças passaram, ela está vazia:</p>
+  <pre><code class="language-python">pares = zip([1, 2], ["a", "b"])
+len(list(pares))  # → 2
+len(list(pares))  # → 0  — já acabou</code></pre>
+  <p>Vai usar mais de uma vez? Guarde como lista: <code>pares = list(zip(...))</code>.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-funcoes-avancadas-decorar">
+  <h3>Para decorar</h3>
+  <p><code>map</code> transforma, <code>filter</code> barra, <code>zip</code> emparelha. E a esteira só passa uma vez.</p>
+</div>
+
+<div class="aula-parte" id="aula-funcoes-avancadas-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/howto/functional.html" target="_blank" rel="noopener noreferrer">Guia oficial: programação funcional</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/datastructures.html#list-comprehensions" target="_blank" rel="noopener noreferrer">Tutorial oficial: compreensões de lista</a></p>
+</div>

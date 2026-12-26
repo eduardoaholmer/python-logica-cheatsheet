@@ -34,12 +34,8 @@ def test_tres_desafios_por_secao_do_facil_ao_dificil():
         (secao, [ex["nivel"] for ex in grupo])
         for secao, grupo in groupby(EXERCICIOS, key=lambda ex: ex["secao"])
     ]
-    secoes = [s for s in ler_pagina().secoes if s["id"] != "resumo"]
-    assert [secao for secao, _ in niveis] == [s["id"] for s in secoes]
-    for (secao, encontrados), dados in zip(niveis, secoes):
-        # Seção sem aula ainda não foi expandida: continua com o desafio original
-        esperado = ["fácil", "médio", "difícil"] if dados["aula"] else encontrados[:1]
-        assert encontrados == esperado, secao
+    secoes = [s["id"] for s in ler_pagina().secoes if s["id"] != "resumo"]
+    assert niveis == [(secao, ["fácil", "médio", "difícil"]) for secao in secoes]
 
 
 def test_ids_unicos_e_niveis_validos():

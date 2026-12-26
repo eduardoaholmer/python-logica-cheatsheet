@@ -1,0 +1,77 @@
+<div class="aula-parte" id="aula-arquivos-pense">
+  <h3>Pense assim</h3>
+  <p>Um arquivo é um caderno. Você abre, lê ou escreve, e fecha. A caneta fica onde parou: quem leu até o fim e quer ler de novo precisa voltar à primeira página.</p>
+  <p>E o modo <code>"w"</code> não é "abrir para escrever". É arrancar todas as folhas e começar um caderno novo.</p>
+</div>
+
+<div class="aula-parte" id="aula-arquivos-definicao">
+  <h3>Definição</h3>
+  <p><code>open()</code> devolve um objeto ligado ao arquivo no disco. O que sai dele é sempre <strong>texto</strong>: até o <code>9</code> de uma nota chega como <code>"9"</code>, e você converte.</p>
+  <p>O <code>encoding="utf-8"</code> diz como os acentos foram gravados. Sem ele, "maçã" pode virar "maÃ§Ã£" em outro computador.</p>
+</div>
+
+<div class="aula-parte" id="aula-arquivos-posicao">
+  <h3>A leitura não volta sozinha</h3>
+  <p>Depois do primeiro <code>read()</code>, a posição está no fim do arquivo. Ler de novo devolve vazio:</p>
+  <pre><code class="language-python">from pathlib import Path
+
+Path("recado.txt").write_text("oi", encoding="utf-8")
+
+with open("recado.txt", encoding="utf-8") as f:
+    primeira = f.read()
+    segunda = f.read()
+
+primeira  # → "oi"
+segunda   # → ""</code></pre>
+  <p>Leia uma vez, guarde numa variável e use a variável.</p>
+</div>
+
+<div class="aula-parte" id="aula-arquivos-with">
+  <h3>Sem e com with</h3>
+  <p>Sem o <code>with</code>, fechar é responsabilidade sua. Se der erro entre o <code>open</code> e o <code>close</code>, o arquivo fica aberto, e o que você escreveu pode não ir para o disco:</p>
+  <pre><code class="language-python">f = open("lista.txt", "w", encoding="utf-8")
+f.write("pão")
+f.close()
+f.closed  # → True</code></pre>
+  <p>Com o <code>with</code>, ele fecha ao sair do bloco, dê certo ou dê errado:</p>
+  <pre><code class="language-python">with open("lista.txt", "w", encoding="utf-8") as f:
+    f.write("pão")
+f.closed  # → True</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-arquivos-comparacao">
+  <h3>Como ler?</h3>
+  <table>
+    <tr><th>Escreva</th><th>Devolve</th><th>Quando</th></tr>
+    <tr><td><code>f.read()</code></td><td>o texto inteiro</td><td>arquivo pequeno</td></tr>
+    <tr><td><code>for linha in f</code></td><td>uma linha por volta</td><td>arquivo de qualquer tamanho</td></tr>
+    <tr><td><code>f.readlines()</code></td><td>lista com todas as linhas</td><td>precisa voltar a elas, e cabem na memória</td></tr>
+  </table>
+  <p>Cada linha chega com o <code>\n</code> no fim. O <code>.strip()</code> tira.</p>
+</div>
+
+<div class="aula-parte" id="aula-arquivos-cuidado">
+  <h3>Cuidado: "w" apaga na hora de abrir</h3>
+  <p>Não é ao escrever: só de abrir com <code>"w"</code>, o conteúdo antigo já se foi. Para acrescentar, é <code>"a"</code>. E o <code>write</code> não pula linha, então o <code>\n</code> é por sua conta:</p>
+  <pre><code class="language-python">with open("diario.txt", "w", encoding="utf-8") as f:
+    f.write("segunda\n")
+
+with open("diario.txt", "a", encoding="utf-8") as f:
+    f.write("terça\n")
+
+with open("diario.txt", encoding="utf-8") as f:
+    print(f.read())
+# → segunda
+# → terça</code></pre>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-arquivos-decorar">
+  <h3>Para decorar</h3>
+  <p><code>"w"</code> recomeça, <code>"a"</code> acrescenta. <code>write</code> não pula linha.</p>
+</div>
+
+<div class="aula-parte" id="aula-arquivos-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener noreferrer">Tutorial oficial: ler e escrever arquivos</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/library/pathlib.html" target="_blank" rel="noopener noreferrer">Referência: pathlib</a></p>
+</div>

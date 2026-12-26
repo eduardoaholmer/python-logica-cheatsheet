@@ -1,0 +1,108 @@
+<div class="aula-parte" id="aula-classes-pense">
+  <h3>Pense assim</h3>
+  <p>Pense na ficha de cadastro de uma academia. A ficha <strong>em branco</strong> diz quais campos existem: nome, plano, vencimento. Cada pessoa recebe uma cópia e preenche com os próprios dados. Rasurar a sua não muda a de ninguém.</p>
+  <p>A classe é a ficha em branco. Cada objeto é uma ficha preenchida.</p>
+</div>
+
+<div class="aula-parte" id="aula-classes-definicao">
+  <h3>Definição</h3>
+  <ul>
+    <li><strong>Classe:</strong> a descrição, escrita com <code>class</code>.</li>
+    <li><strong>Objeto</strong> (ou instância): cada coisa criada a partir dela, com <code>Ficha(...)</code>.</li>
+    <li><strong>Atributo:</strong> um dado do objeto, como <code>ficha.nome</code>.</li>
+    <li><strong>Método:</strong> uma função do objeto, como <code>ficha.renovar()</code>.</li>
+    <li><code>__init__</code>: o método que roda sozinho na criação e preenche os campos.</li>
+  </ul>
+</div>
+
+<div class="aula-parte" id="aula-classes-self">
+  <h3>O que é o self</h3>
+  <p><code>self</code> é <strong>o objeto que está antes do ponto</strong>. O Python passa ele por você. As duas chamadas abaixo são a mesma coisa:</p>
+  <pre><code class="language-python">class Gato:
+    def __init__(self, nome):
+        self.nome = nome
+
+    def miar(self):
+        return f"{self.nome}: miau"
+
+mia = Gato("Mia")
+mia.miar()      # → "Mia: miau"
+Gato.miar(mia)  # → "Mia: miau"</code></pre>
+  <p>Daí saem as duas regras: todo método recebe <code>self</code> primeiro, e todo dado que deve <strong>ficar</strong> no objeto precisa do <code>self.</code> na frente. Um <code>nome = nome</code> dentro do <code>__init__</code> cria uma variável que some quando ele termina.</p>
+</div>
+
+<div class="aula-parte" id="aula-classes-juntos">
+  <h3>Sem e com classe</h3>
+  <p>Com dicionário e função soltos, nada impede alguém de escrever a chave errada ou passar o dicionário errado:</p>
+  <pre><code class="language-python">conta = {"dono": "Ana", "saldo": 100}
+
+def depositar(conta, valor):
+    conta["saldo"] += valor
+
+depositar(conta, 50)
+conta["saldo"]  # → 150</code></pre>
+  <p>Na classe, os dados e o que se faz com eles moram juntos:</p>
+  <pre><code class="language-python">class Conta:
+    def __init__(self, dono, saldo=0):
+        self.dono = dono
+        self.saldo = saldo
+
+    def depositar(self, valor):
+        self.saldo += valor
+
+conta = Conta("Ana", 100)
+conta.depositar(50)
+conta.saldo  # → 150</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-classes-comparacao">
+  <h3>dict, dataclass ou classe?</h3>
+  <table>
+    <tr><th></th><th>Boa quando</th></tr>
+    <tr><td><code>dict</code></td><td>as chaves variam ou vêm de fora, como um JSON</td></tr>
+    <tr><td><code>@dataclass</code></td><td>os campos são fixos, e o objeto só guarda dados</td></tr>
+    <tr><td>classe comum</td><td>o objeto tem regras: saldo não pode ficar negativo</td></tr>
+  </table>
+</div>
+
+<div class="aula-parte" id="aula-classes-heranca">
+  <h3>Herança e super()</h3>
+  <p>A classe filha ganha tudo da mãe. Se ela tiver o próprio <code>__init__</code>, o da mãe <strong>deixa de rodar</strong>, a não ser que você chame com <code>super()</code>:</p>
+  <pre><code class="language-python">class Pessoa:
+    def __init__(self, nome):
+        self.nome = nome
+
+class Aluno(Pessoa):
+    def __init__(self, nome, curso):
+        super().__init__(nome)  # a mãe cuida do nome
+        self.curso = curso
+
+ana = Aluno("Ana", "Python")
+ana.nome   # → "Ana"
+ana.curso  # → "Python"</code></pre>
+  <p>Use herança quando der para dizer "é um": aluno <strong>é uma</strong> pessoa. Carro não é um motor, carro <strong>tem</strong> um motor: aí o motor vira atributo.</p>
+</div>
+
+<div class="aula-parte" id="aula-classes-cuidado">
+  <h3>Cuidado: lista criada fora do __init__</h3>
+  <p>O que fica direto no corpo da classe é <strong>um só</strong>, compartilhado por todos os objetos:</p>
+  <pre><code class="language-python">class Turma:
+    alunos = []  # uma lista para todas as turmas
+
+manha = Turma()
+noite = Turma()
+manha.alunos.append("Ana")
+noite.alunos  # → ["Ana"]  — vazou para a outra turma</code></pre>
+  <p>Cada objeto só tem a própria lista se ela nascer no <code>__init__</code>, com <code>self.alunos = []</code>.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-classes-decorar">
+  <h3>Para decorar</h3>
+  <p>A classe descreve, o objeto existe. <code>self</code> é quem está antes do ponto.</p>
+</div>
+
+<div class="aula-parte" id="aula-classes-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/classes.html#a-first-look-at-classes" target="_blank" rel="noopener noreferrer">Tutorial oficial: uma primeira olhada em classes</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/library/dataclasses.html" target="_blank" rel="noopener noreferrer">Referência: dataclasses</a></p>
+</div>

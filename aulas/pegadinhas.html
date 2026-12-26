@@ -1,0 +1,84 @@
+<div class="aula-parte" id="aula-pegadinhas-pense">
+  <h3>Pense assim</h3>
+  <p>Você pode mandar um documento de dois jeitos. Mandando o <strong>link</strong>, qualquer mudança aparece para os dois, porque o documento é um só. Mandando uma <strong>cópia</strong>, cada um mexe na sua.</p>
+  <p>Em Python, o <code>=</code> manda o link. Quem quer cópia precisa pedir.</p>
+</div>
+
+<div class="aula-parte" id="aula-pegadinhas-definicao">
+  <h3>Definição</h3>
+  <p>Uma variável não contém o valor, ela <strong>aponta</strong> para um objeto. O <code>=</code> faz o nome apontar, e nunca copia. Isso só vira problema com o que pode ser alterado:</p>
+  <table>
+    <tr><th>Não muda (seguro)</th><th>Muda (atenção)</th></tr>
+    <tr><td><code>int</code>, <code>float</code>, <code>bool</code></td><td><code>list</code></td></tr>
+    <tr><td><code>str</code></td><td><code>dict</code></td></tr>
+    <tr><td><code>tuple</code></td><td><code>set</code></td></tr>
+  </table>
+  <p>Com número e texto você nunca percebe, porque toda operação cria um valor novo. Com lista, <code>append</code> altera o objeto que todos estão vendo.</p>
+</div>
+
+<div class="aula-parte" id="aula-pegadinhas-funcao">
+  <h3>A função recebe o link também</h3>
+  <p>Passar uma lista para uma função não faz cópia. Se ela mexer, a sua lista muda:</p>
+  <pre><code class="language-python">def com_frete(precos):
+    precos.append(15)
+    return sum(precos)
+
+carrinho = [100, 50]
+com_frete(carrinho)  # → 165
+carrinho             # → [100, 50, 15]  — a função mexeu no carrinho</code></pre>
+  <p>Uma função de cálculo não deveria deixar rastro. Trabalhe com uma lista nova:</p>
+  <pre><code class="language-python">def com_frete(precos):
+    todos = precos + [15]
+    return sum(todos)
+
+carrinho = [100, 50]
+com_frete(carrinho)  # → 165
+carrinho             # → [100, 50]</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-pegadinhas-rasa">
+  <h3>.copy() copia só a primeira camada</h3>
+  <p>Numa lista de listas, a cópia é nova, mas as listas de dentro continuam sendo as mesmas:</p>
+  <pre><code class="language-python">from copy import deepcopy
+
+original = [[1, 2], [3]]
+rasa = original.copy()
+funda = deepcopy(original)
+
+rasa[0].append(9)
+original  # → [[1, 2, 9], [3]]  — mudou junto
+funda     # → [[1, 2], [3]]</code></pre>
+</div>
+
+<div class="aula-parte" id="aula-pegadinhas-comparacao">
+  <h3>== ou is?</h3>
+  <table>
+    <tr><th></th><th><code>==</code></th><th><code>is</code></th></tr>
+    <tr><td>Pergunta</td><td>têm o mesmo valor?</td><td>são o mesmo objeto?</td></tr>
+    <tr><td>Use com</td><td>números, textos, listas</td><td><code>None</code></td></tr>
+  </table>
+  <p><code>x is None</code> também é melhor que <code>not x</code> quando 0 ou texto vazio são valores válidos: os dois contam como falso, mas não são <code>None</code>.</p>
+</div>
+
+<div class="aula-parte" id="aula-pegadinhas-cuidado">
+  <h3>Cuidado: multiplicar lista de listas</h3>
+  <p>O <code>*</code> repete o link, não a lista. As três linhas do tabuleiro abaixo são a mesma:</p>
+  <pre><code class="language-python">tabuleiro = [[0, 0]] * 3
+tabuleiro[0][0] = 9
+tabuleiro  # → [[9, 0], [9, 0], [9, 0]]</code></pre>
+  <p>A comprehension executa <code>[0, 0]</code> a cada volta e cria uma lista por linha:</p>
+  <pre><code class="language-python">tabuleiro = [[0, 0] for _ in range(3)]
+tabuleiro[0][0] = 9
+tabuleiro  # → [[9, 0], [0, 0], [0, 0]]</code></pre>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-pegadinhas-decorar">
+  <h3>Para decorar</h3>
+  <p><code>=</code> dá outro nome para a mesma coisa. Quer outra coisa? Peça uma cópia.</p>
+</div>
+
+<div class="aula-parte" id="aula-pegadinhas-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/faq/programming.html" target="_blank" rel="noopener noreferrer">Perguntas frequentes oficiais: programação</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/library/copy.html" target="_blank" rel="noopener noreferrer">Referência: cópia rasa e cópia profunda</a></p>
+</div>

@@ -1,4 +1,5 @@
 import json
+import re
 from collections import Counter
 
 import pytest
@@ -50,6 +51,15 @@ def test_so_a_certa_completa_o_codigo(p):
     assert "Dá erro" not in p["mostra"]
     for errada in p["erradas"]:
         assert o_que_aparece(p["codigo"].replace(LACUNA, errada["texto"])) != p["mostra"], errada
+
+
+@do_tipo("complete")
+def test_erro_citado_na_explicacao_acontece_mesmo(p):
+    for errada in p["erradas"]:
+        citado = re.search(r"`(\w+Error)`", errada["porque"])
+        if citado:
+            erro = executar(p["codigo"].replace(LACUNA, errada["texto"]))["erro"]
+            assert erro and erro["tipo"] == citado[1], errada
 
 
 def test_quatro_perguntas_por_aula():

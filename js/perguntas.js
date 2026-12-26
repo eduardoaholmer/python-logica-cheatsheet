@@ -65,7 +65,7 @@ function criarPergunta(p, aoResponder) {
 
   return el(
     'div',
-    { classe: 'pergunta', role: 'group', 'aria-label': p.enunciado.replaceAll('`', '') },
+    { classe: 'pergunta', 'data-id': p.id, role: 'group', 'aria-label': p.enunciado.replaceAll('`', '') },
     el('p', { classe: 'pergunta-enunciado' }, ...comCodigo(p.enunciado)),
     codigo,
     ...(p.mostra ? [el('p', { classe: 'pergunta-mostra' }, 'Deve aparecer: ', el('code', { texto: p.mostra }))] : []),

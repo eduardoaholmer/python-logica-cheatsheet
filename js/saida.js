@@ -1,6 +1,6 @@
 import { el } from './elementos.js';
 
-function blocoDeErro({ tipo, mensagem, linha, dica }) {
+export function blocoDeErro({ tipo, mensagem, linha, dica }) {
   const onde = linha ? ` (linha ${linha})` : '';
   const bloco = el('div', { classe: 'saida-erro' }, el('strong', { texto: tipo }), `${onde}: ${mensagem}`);
   if (dica) bloco.append(el('p', { texto: dica }));

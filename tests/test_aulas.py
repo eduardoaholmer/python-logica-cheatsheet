@@ -6,8 +6,10 @@ PARTES = {"pense", "definicao", "cuidado", "decorar", "alem"}
 todas = pytest.mark.parametrize("secao", AULAS)
 
 
-def test_botao_de_duvida_so_onde_existe_aula():
-    assert {s["id"] for s in ler_pagina().secoes if s["aula"]} == set(AULAS)
+def test_toda_secao_de_conteudo_tem_aula():
+    secoes = ler_pagina().secoes
+    assert {s["id"] for s in secoes if s["id"] != "resumo"} == set(AULAS)
+    assert {s["id"] for s in secoes if s["aula"]} == set(AULAS)  # é o que cria o botão
 
 
 @todas

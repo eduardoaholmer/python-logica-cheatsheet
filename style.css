@@ -135,6 +135,13 @@ body {
 }
 
 /* === FOCUS / UTILITÁRIOS === */
+/* Campos de formulário não herdam isto do body */
+input,
+select,
+textarea {
+  font-variant-ligatures: none;
+}
+
 /* Sem isto, um display: flex na classe venceria o atributo hidden */
 [hidden] {
   display: none !important;
@@ -1591,8 +1598,9 @@ nav a.feito::after {
   color: var(--muted);
 }
 
-.formula-campos input {
-  width: 6rem;
+.formula-campos input[type="number"],
+.formula-campos select {
+  min-width: 6rem;
   min-height: 2.75rem;
   padding: 0 0.75rem;
   font-family: var(--font-mono);
@@ -1601,6 +1609,55 @@ nav a.feito::after {
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 10px;
+}
+
+.formula-campos input[type="number"] {
+  width: 6rem;
+}
+
+.campo-liga {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.formula-campos .campo-liga > span {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.campo-liga input,
+.campo-faixa input {
+  accent-color: var(--accent-py);
+}
+
+.campo-liga input {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.campo-faixa {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 28rem;
+  min-height: 2.75rem;
+}
+
+.campo-faixa input {
+  flex: 1;
+  min-width: 0;
+}
+
+.campo-faixa output {
+  min-width: 2.2rem;
+  font-family: var(--font-mono);
 }
 
 .formula-campos input:invalid {
@@ -1623,6 +1680,91 @@ nav a.feito::after {
 .formula-valor b {
   font-weight: 500;
   color: var(--accent-green);
+}
+
+.formula-valor + .formula-valor {
+  margin-top: 0.1rem;
+}
+
+.formula-tabela {
+  max-width: 34rem;
+  font-family: var(--font-mono);
+}
+
+.formula-tabela th {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+
+.formula-tabela td {
+  color: var(--muted);
+}
+
+.formula-tabela .atual td {
+  font-weight: 700;
+  background: var(--tag-py);
+}
+
+.formula-tabela .atual .sim {
+  color: var(--accent-green);
+}
+
+.formula-tabela .atual .nao {
+  color: var(--accent-coral);
+}
+
+.formula-caminho {
+  list-style: none;
+  max-width: 28rem;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.formula-caminho li {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.45rem 0.8rem;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.formula-caminho code {
+  min-width: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+ol.formula-caminho code {
+  min-width: 8.5rem;
+}
+
+.formula-caminho .rodou {
+  color: var(--text);
+  background: var(--green-soft);
+  border-color: var(--accent-green);
+}
+
+.formula-caminho .ignorado code {
+  text-decoration: line-through;
+}
+
+.formula-caminho li + li {
+  margin-top: 0.25rem;
+}
+
+.lista-na-memoria {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.lista-na-memoria .regua {
+  margin-top: 0;
 }
 
 .formula-nota {
@@ -1662,6 +1804,16 @@ nav a.feito::after {
 .regua .fim {
   border-style: dashed;
   border-color: var(--accent-coral);
+}
+
+.regua.letras span {
+  height: 4.1rem;
+  font-size: 1rem;
+}
+
+.regua.letras small {
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .regua small {

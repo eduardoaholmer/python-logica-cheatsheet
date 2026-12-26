@@ -1,0 +1,77 @@
+<div class="aula-parte" id="aula-padroes-pense">
+  <h3>Pense assim</h3>
+  <p>Duas cozinhas têm os mesmos ingredientes. Numa, os potes têm etiqueta. Na outra, você abre cada um para descobrir o que é sal e o que é açúcar. A comida sai igual, mas só uma delas dá para usar sem o dono por perto.</p>
+  <p>Type hints e docstrings são as etiquetas. Quem mais agradece é você mesmo, daqui a três meses.</p>
+</div>
+
+<div class="aula-parte" id="aula-padroes-definicao">
+  <h3>Definição</h3>
+  <ul>
+    <li><strong>Type hint</strong> anota o tipo esperado: <code>idade: int</code>. O Python guarda a anotação e segue em frente, sem conferir. Quem confere é o editor, enquanto você digita.</li>
+    <li><strong>Docstring</strong> é um texto entre aspas triplas na <strong>primeira linha</strong> da função. Aparece no <code>help()</code> e quando você passa o mouse no editor.</li>
+    <li><strong>Walrus</strong> (<code>:=</code>) guarda um valor e já o usa na mesma expressão.</li>
+  </ul>
+</div>
+
+<div class="aula-parte" id="aula-padroes-etiquetas">
+  <h3>Sem e com etiquetas</h3>
+  <p>O que é <code>d</code>? E o que a função devolve?</p>
+  <pre><code class="language-python">def calc(p, d):
+    return p * (1 - d / 100)
+
+calc(200, 10)  # → 180.0</code></pre>
+  <p>A conta é a mesma, mas agora não precisa ler o corpo para usar:</p>
+  <pre><code class="language-python">def preco_com_desconto(preco: float, porcentagem: float) -&gt; float:
+    """Aplica o desconto. Para 10%, passe 10."""
+    return preco * (1 - porcentagem / 100)
+
+preco_com_desconto(200, 10)  # → 180.0</code></pre>
+  <p>Quando o valor pode faltar, diga isso no tipo: <code>email: str | None = None</code>.</p>
+</div>
+
+<div class="aula-parte" id="aula-padroes-guarda">
+  <h3>Resolver os casos ruins primeiro</h3>
+  <p>Cada exceção com <code>if / else</code> empurra o caso principal mais para dentro. Trate o que não serve no começo e saia:</p>
+  <pre><code class="language-python">def primeira_letra(nome: str | None) -&gt; str:
+    if not nome:
+        return "?"
+    return nome[0].upper()
+
+primeira_letra("ana")  # → "A"
+primeira_letra(None)   # → "?"</code></pre>
+  <p>Isso se chama <strong>cláusula de guarda</strong>. O caminho normal fica reto, sem <code>else</code>.</p>
+</div>
+
+<div class="aula-parte" id="aula-padroes-comparacao">
+  <h3>Comentário, docstring ou nome melhor?</h3>
+  <table>
+    <tr><th>Quero explicar</th><th>Use</th></tr>
+    <tr><td>o que a função faz e como chamar</td><td>docstring</td></tr>
+    <tr><td>que tipo entra e sai</td><td>type hint</td></tr>
+    <tr><td><strong>por que</strong> uma linha estranha existe</td><td>comentário <code>#</code></td></tr>
+    <tr><td>o que uma variável guarda</td><td>um nome melhor, sem comentário</td></tr>
+  </table>
+  <p><code>x += 1  # soma 1</code> não ajuda ninguém. <code>x += 1  # a API conta a partir de 1</code> ajuda.</p>
+</div>
+
+<div class="aula-parte" id="aula-padroes-cuidado">
+  <h3>Cuidado: o hint não converte nem barra</h3>
+  <p>A anotação diz <code>int</code>, mas nada impede de chegar um texto. O Python roda assim mesmo:</p>
+  <pre><code class="language-python">def somar(a: int, b: int) -&gt; int:
+    return a + b
+
+somar(2, 3)      # → 5
+somar("2", "3")  # → "23"</code></pre>
+  <p>Se o valor vem de fora, de um formulário ou arquivo, converta e valide. O hint documenta, não protege.</p>
+</div>
+
+<div class="aula-parte aula-decorar" id="aula-padroes-decorar">
+  <h3>Para decorar</h3>
+  <p>O hint avisa quem lê, não quem executa.</p>
+</div>
+
+<div class="aula-parte" id="aula-padroes-alem">
+  <h3>Para ir além</h3>
+  <p><a href="https://docs.python.org/pt-br/3/library/typing.html" target="_blank" rel="noopener noreferrer">Referência: typing</a></p>
+  <p><a href="https://docs.python.org/pt-br/3/tutorial/controlflow.html#documentation-strings" target="_blank" rel="noopener noreferrer">Tutorial oficial: docstrings</a></p>
+</div>

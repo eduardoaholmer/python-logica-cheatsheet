@@ -59,8 +59,7 @@ def test_virar_o_mes_e_o_ano(pagina, hoje, amanha):
 
 def responder(tela, certo=True):
     """Responde a pergunta que está na tela, seja qual for."""
-    enunciado = tela.locator(".pergunta").get_attribute("aria-label")
-    p = next(p for p in PERGUNTAS.values() if p["enunciado"].replace("`", "") == enunciado)
+    p = PERGUNTAS[tela.locator(".pergunta").get_attribute("data-id")]
     texto = (p["certa"] if certo else p["erradas"][0])["texto"].replace("`", "")
     opcoes = tela.locator(".opcao")
     textos = [o.strip() for o in opcoes.evaluate_all("os => os.map(o => o.textContent)")]
