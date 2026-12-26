@@ -29,6 +29,7 @@ export function agendar(registro, acertou, hoje) {
 
 const registros = ler(CHAVE);
 
+export const lerAgenda = () => registros;
 export const jaRespondida = id => id in registros;
 
 export function anotar(id, acertou) {

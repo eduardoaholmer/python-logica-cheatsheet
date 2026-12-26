@@ -1,54 +1,14 @@
 """Usa a página num Chromium real, com o Pyodide baixado do CDN."""
 
-import functools
 import json
 import re
-import threading
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 from conftest import RAIZ
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import expect
 
 pytestmark = pytest.mark.navegador
 CARREGAR_PYTHON = 60_000
-
-
-class Servidor(SimpleHTTPRequestHandler):
-    def log_message(self, *_):
-        pass
-
-
-@pytest.fixture(scope="module")
-def endereco():
-    servidor = ThreadingHTTPServer(
-        ("127.0.0.1", 0), functools.partial(Servidor, directory=str(RAIZ))
-    )
-    threading.Thread(target=servidor.serve_forever, daemon=True).start()
-    yield f"http://127.0.0.1:{servidor.server_port}/"
-    servidor.shutdown()
-
-
-@pytest.fixture(scope="module")
-def navegador():
-    with sync_playwright() as p:
-        aberto = p.chromium.launch()
-        yield aberto
-        aberto.close()
-
-
-@pytest.fixture
-def pagina(navegador, endereco):
-    contexto = navegador.new_context(viewport={"width": 1280, "height": 800})
-    pagina = contexto.new_page()
-    erros = []
-    pagina.on("pageerror", lambda e: erros.append(str(e)))
-    pagina.on("console", lambda m: erros.append(m.text) if m.type == "error" else None)
-    pagina.goto(endereco)
-    expect(pagina.locator("#progresso")).to_be_visible()
-    yield pagina
-    contexto.close()
-    assert not erros
 
 
 def escrever(area, codigo):

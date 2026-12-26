@@ -24,6 +24,7 @@ const ARQUIVOS = [
   'js/perguntas.js',
   'js/progresso.js',
   'js/python.js',
+  'js/revisao.js',
   'js/saida.js',
   'js/tema.js',
   'js/worker.js',

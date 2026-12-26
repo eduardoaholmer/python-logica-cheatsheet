@@ -4,7 +4,7 @@ import { guardar, ler } from './progresso.js';
 import { rodarPython } from './python.js';
 import { mostrarTestes } from './saida.js';
 
-const CHAVE = 'cola:desafios'; // { [id]: { codigo, resolvido } }
+export const CHAVE = 'cola:desafios'; // { [id]: { codigo, resolvido } }
 
 const progresso = ler(CHAVE);
 

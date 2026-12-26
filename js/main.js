@@ -12,6 +12,7 @@ import {
   updateHeaderHeight,
 } from './navegacao.js';
 import { initPerguntas } from './perguntas.js';
+import { initRevisao } from './revisao.js';
 import { initThemeToggle } from './tema.js';
 
 updateHeaderHeight();
@@ -26,7 +27,7 @@ prepararBlocos(document.querySelector('main'));
 initAulas();
 
 // Uma de cada vez: a ordem aqui é a ordem dos cards no fim da seção
-await initPerguntas().catch(erro => console.error('Perguntas indisponíveis:', erro));
+await initPerguntas().then(initRevisao).catch(erro => console.error('Perguntas indisponíveis:', erro));
 await initDesafios().catch(erro => console.error('Desafios indisponíveis:', erro));
 initSearch(); // indexa os cards uma vez só, então vem depois de todos entrarem na página
 
